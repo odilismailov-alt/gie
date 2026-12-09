@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Куда тебя тянет — тесты на профориентацию</title>
+<meta name="description" content="Тесты на профориентацию для учащихся 5–11 классов.">
+<style>
+:root{
+  --ink:#eef0ff; --muted:#a3a8c9; --dim:#6f74a0;
+  --glass:rgba(255,255,255,.06); --glass-2:rgba(255,255,255,.1); --line:rgba(255,255,255,.12);
+  --violet:#8b5cf6; --blue:#38bdf8;
+  --grad:linear-gradient(135deg,#8b5cf6 0%,#6366f1 45%,#38bdf8 100%);
+  --radius:20px;
+  --font:'Inter','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);line-height:1.55;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse 80% 60% at 15% 10%,rgba(99,102,241,.28),transparent 60%),
+  radial-gradient(ellipse 70% 50% at 90% 85%,rgba(236,72,153,.18),transparent 60%),
+  radial-gradient(ellipse 60% 40% at 70% 20%,rgba(56,189,248,.12),transparent 60%),#05060f;background-attachment:fixed}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+
+/* ===== space ===== */
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#astro{position:fixed;left:0;top:0;width:110px;height:110px;z-index:1;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 18px rgba(139,92,246,.45))}
+#astro svg{width:100%;height:100%;display:block;transition:transform .18s ease}
+#astro.bump svg{transform:scale(.86,1.12)}
+@media(max-width:560px){#astro{width:76px;height:76px}}
+.nav,main,footer{position:relative;z-index:2}
+
+/* ===== layout ===== */
+.nav{display:flex;justify-content:space-between;align-items:center;max-width:860px;width:100%;margin:0 auto;padding:22px 24px 0}
+.logo{font-weight:700;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:1.02rem}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px #8b5cf6;display:inline-block}
+.nav-links{display:flex;gap:6px}
+.link{background:none;border:1px solid transparent;color:var(--muted);cursor:pointer;font-size:.9rem;padding:7px 14px;border-radius:999px;transition:all .2s}
+.link:hover{color:var(--ink);border-color:var(--line);background:var(--glass)}
+
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:52px 24px 64px}
+main.wide{max-width:1100px}
+.view{display:none;animation:in .5s ease both}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.panel{padding:32px}
+@media(max-width:560px){.panel{padding:22px}}
+
+h1{font-size:clamp(2.4rem,6.5vw,3.8rem);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin-bottom:20px}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin-bottom:10px}
+h3{font-size:1.1rem;margin-bottom:10px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:34em;margin-bottom:34px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd;font-weight:600;margin-bottom:18px;padding:6px 12px;border:1px solid rgba(139,92,246,.35);border-radius:999px;background:rgba(139,92,246,.1)}
+
+.facts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.fact{padding:14px 20px;min-width:120px}
+.fact b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.fact span{color:var(--muted);font-size:.85rem}
+
+.form{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:14px}
+@media(max-width:640px){.form{grid-template-columns:1fr}}
+.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:15px 18px;border:1px solid var(--line);background:rgba(10,12,30,.55);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:90px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.22)}
+.field.err input{border-color:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.18)}
+.hint{font-size:.9rem;color:var(--muted);margin:6px 0 28px}
+
+/* ===== buttons ===== */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:999px;border:0;cursor:pointer;font-weight:700;letter-spacing:.01em;color:#fff;
+  background:var(--grad);background-size:160% 160%;background-position:0% 50%;
+  box-shadow:0 10px 30px -8px rgba(99,102,241,.7),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .2s,box-shadow .25s,background-position .5s;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;z-index:-1}
+.btn:hover{transform:translateY(-2px);background-position:100% 50%;box-shadow:0 16px 40px -8px rgba(99,102,241,.9),0 0 0 1px rgba(255,255,255,.15),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:var(--glass);border:1px solid var(--line);box-shadow:none;color:var(--ink);backdrop-filter:blur(10px)}
+.btn.ghost:hover{background:var(--glass-2);border-color:rgba(255,255,255,.3);box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+.btn.small{padding:10px 18px;font-size:.88rem}
+
+/* ===== choose test ===== */
+.who{color:var(--muted);margin-bottom:26px}
+.who b{color:var(--ink)}
+.tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;max-width:720px}
+.tcard{position:relative;text-align:left;padding:24px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.tcard:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.1);box-shadow:0 18px 40px -18px rgba(139,92,246,.8)}
+.tcard.rec{border-color:rgba(139,92,246,.7);background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(56,189,248,.08))}
+.tcard .grade{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tcard h3{font-size:1.15rem;margin:0;line-height:1.3}
+.tcard p{font-size:.9rem;color:var(--muted)}
+.tcard .meta2{margin-top:auto;padding-top:8px;font-size:.82rem;color:var(--dim)}
+.badge{position:absolute;top:16px;right:16px;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--grad);color:#fff;box-shadow:0 0 14px rgba(139,92,246,.6)}
+
+/* ===== test ===== */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.top b{color:var(--ink)}
+.top-r{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:.82rem;color:var(--muted);font-weight:600;transition:all .2s}
+.seg button.on{background:var(--grad);color:#fff}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;margin-bottom:44px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:6px;box-shadow:0 0 14px #8b5cf6;transition:width .45s ease}
+.ttitle{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.qtitle{font-size:1.15rem;font-weight:600;color:#c4b5fd;margin-bottom:18px}
+.prompt{font-size:clamp(1.35rem,3.4vw,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;padding:30px;margin-bottom:18px}
+.opts{display:grid;gap:14px}
+.opts.row{grid-template-columns:repeat(var(--n),1fr)}
+@media(max-width:560px){.opts.row{grid-template-columns:1fr}}
+.opt{display:flex;gap:18px;align-items:flex-start;text-align:left;width:100%;padding:24px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:var(--radius);cursor:pointer;transition:border-color .2s,transform .2s,background .2s,box-shadow .2s}
+.opts.row .opt{align-items:center;justify-content:center;padding:20px;font-weight:700;font-size:1.15rem}
+.opt:hover{border-color:rgba(139,92,246,.6);transform:translateY(-2px);background:rgba(139,92,246,.1);box-shadow:0 14px 34px -14px rgba(139,92,246,.7)}
+.opt.sel{border-color:var(--violet);background:rgba(139,92,246,.2);box-shadow:0 0 0 4px rgba(139,92,246,.18),0 14px 34px -14px rgba(139,92,246,.8)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-size:.9rem;font-weight:700;color:var(--muted);background:rgba(255,255,255,.04);transition:all .2s}
+.opt.sel .k,.opt:hover .k{background:var(--grad);border-color:transparent;color:#fff}
+.opt .t{font-size:1.1rem;line-height:1.45;padding-top:5px}
+.opts.row .opt .t{padding-top:0;font-size:1.1rem}
+.or{text-align:center;color:var(--dim);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.kbd{font-size:.8rem;color:var(--dim)}
+@media(max-width:560px){.kbd{display:none}.opt{padding:18px}.prompt{padding:22px}}
+
+/* ===== survey ===== */
+.sq{padding:24px;margin-bottom:14px;transition:border-color .2s}
+.sq.err{border-color:#f87171}
+.sq h3{font-size:1.08rem;line-height:1.4;margin-bottom:14px}
+.sq h3 span{color:var(--muted);font-weight:500;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.93rem;transition:all .2s}
+.chip:hover span{border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.1)}
+.chip input:checked+span{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px -6px rgba(139,92,246,.8)}
+.chip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.other{margin-top:12px;display:none}
+.other.on{display:block}
+.sq .field+.field{margin-top:10px}
+.sq .need{font-size:.82rem;color:#fca5a5;margin-top:10px;display:none}
+.sq.err .need{display:block}
+
+/* ===== result ===== */
+.meta{color:var(--muted);margin-bottom:26px}
+.hero{padding:30px;margin-bottom:22px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(56,189,248,.12));border:1px solid rgba(139,92,246,.4)}
+.hero h2{font-size:clamp(1.7rem,4vw,2.3rem)}
+.hero p{color:#d4d6f0}
+.hero .big{font-size:3.2rem;font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0 10px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:.88rem}
+.bars{display:grid;gap:18px;padding:28px;margin-bottom:8px}
+.row .l{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;margin-bottom:8px;color:var(--muted)}
+.row .l b{font-variant-numeric:tabular-nums;color:var(--ink);flex:none}
+.track{height:10px;background:rgba(255,255,255,.07);border-radius:10px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:rgba(163,168,201,.45);border-radius:10px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row.lead1 .l{color:var(--ink);font-weight:600}
+.row.lead1 .track i{background:var(--grad);box-shadow:0 0 14px #8b5cf6}
+.note{font-size:.85rem;color:var(--muted);padding:16px 18px;margin-top:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
+.saved{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:#6ee7b7;margin-top:14px}
+
+/* ===== about ===== */
+.types{list-style:none;margin:22px 0}
+.types li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.types li:first-child{border-top:1px solid var(--line)}
+.types b{flex:none;min-width:34px;height:34px;padding:0 8px;border-radius:10px;display:grid;place-items:center;background:var(--grad);font-size:.85rem}
+.types span{color:var(--muted)}
+.types strong{display:block}
+
+/* ===== admin ===== */
+.login{max-width:420px;margin:40px auto 0;text-align:center}
+.login .field{text-align:left;margin:22px 0 16px}
+.sb-note{font-size:.85rem;color:var(--muted);margin:0 0 6px}.sb-note.ok{color:#86efac}.sb-note.warn{color:#fcd34d}
+.err-msg{color:#fca5a5;font-size:.88rem;min-height:1.3em;margin-bottom:10px}
+.admin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.klass{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}
+.field select{width:100%;padding:15px 14px;border:1px solid var(--line);background:rgba(10,12,30,.55);border-radius:14px;color:var(--ink);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.field select option{background:#11132a}
+.field select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.22)}
+.field.err select{border-color:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.18)}
+.search{display:flex;align-items:center;gap:12px;padding:6px 8px 6px 18px;margin-bottom:10px;color:var(--muted);border-radius:16px}
+.search input{flex:1;border:0;background:none;padding:12px 0;font-size:1rem;color:var(--ink);outline:none;min-width:0}
+.search:focus-within{border-color:var(--violet);box-shadow:0 0 0 4px rgba(139,92,246,.2)}
+.found{font-size:.85rem;color:var(--muted);margin:0 4px 22px}
+.city-block{margin-bottom:34px}
+.city-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 4px 14px}
+.city-head h2{margin:0;font-size:1.5rem}
+.city-head span{color:var(--muted);font-size:.88rem}
+.sub{border-top:1px solid var(--line)}
+.sub-head{display:flex;align-items:center;gap:14px;padding:14px 22px;background:rgba(255,255,255,.025)}
+.sub-head .cls{flex:none;min-width:44px;height:30px;padding:0 10px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.9rem;background:rgba(139,92,246,.25);border:1px solid rgba(139,92,246,.5)}
+.sub-head b{display:block;font-size:.98rem}
+.sub-head div span{font-size:.8rem;color:var(--muted)}
+.sub-head .dl{margin-left:auto;padding:8px 14px;font-size:.82rem}
+.sub .wrap{border-top:1px solid var(--line)}
+.school{margin-bottom:16px;overflow:hidden}
+.school summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 22px;transition:background .2s}
+.school summary::-webkit-details-marker{display:none}
+.school summary:hover{background:rgba(255,255,255,.04)}
+.school summary .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--grad);font-weight:800;font-size:.9rem;box-shadow:0 0 16px rgba(139,92,246,.5)}
+.school summary h3{margin:0;font-size:1.15rem}
+.school summary .city{font-size:.85rem;color:var(--muted)}
+.school summary .cnt{color:var(--muted);font-size:.88rem;margin-left:auto}
+.school summary .xl{padding:9px 16px;font-size:.85rem;background:linear-gradient(135deg,#10b981,#34d399 55%,#38bdf8);box-shadow:0 8px 22px -8px rgba(16,185,129,.7)}
+.school summary .xl:hover{box-shadow:0 12px 30px -8px rgba(16,185,129,.9)}
+@media(max-width:560px){.school summary{flex-wrap:wrap}.school summary .cnt{margin-left:0}.school summary .xl{order:5;width:100%}}
+.school summary .chev{transition:transform .2s;color:var(--muted)}
+.school[open] summary .chev{transform:rotate(90deg)}
+.wrap{overflow-x:auto;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
+th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600;white-space:nowrap}
+td{vertical-align:top}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:rgba(139,92,246,.12)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td .pill{display:inline-block;padding:4px 10px;border-radius:10px;line-height:1.4;background:rgba(139,92,246,.22);border:1px solid rgba(139,92,246,.45);font-weight:600;font-size:.82rem}
+.empty{padding:44px;text-align:center;color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;background:rgba(3,4,12,.7);backdrop-filter:blur(6px);overflow-y:auto}
+.modal.on{display:flex;animation:in .3s ease both}
+.sheet{width:100%;max-width:860px;padding:30px;background:rgba(17,19,40,.94)}
+@media(max-width:560px){.sheet{padding:20px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.x{background:var(--glass);border:1px solid var(--line);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:1.2rem;flex:none}
+.x:hover{background:var(--glass-2)}
+.mini-scores{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:14px 0 24px}
+.ms{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.ms.hi{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.6)}
+.ms b{display:block;font-size:1.3rem}
+.ms span{font-size:.75rem;color:var(--muted);line-height:1.3;display:block}
+.ans{display:grid;gap:10px}
+.qa{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.qa .qn{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.qa .c{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:10px;color:var(--dim);font-size:.93rem}
+.qa .c.pick{color:var(--ink);background:rgba(139,92,246,.18)}
+.qa .c .m{flex:none;width:20px;text-align:center}
+.qa .c .ty,.qa .yn .ty{margin-left:auto;flex:none;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.qa .c.pick .ty{background:var(--grad);border-color:transparent;color:#fff}
+.qa .yn{display:flex;gap:12px;align-items:flex-start}
+.qa .yn .q{flex:1;font-size:.93rem}
+.qa .yn .a{flex:none;font-weight:700;font-size:.82rem;padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.qa .yn .a.yes{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.45);color:#a7f3d0}
+.qa .yn .a.no{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.35);color:#fecaca}
+.qa .yn .a.mid{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde68a}
+.qa .sel-list{display:flex;flex-wrap:wrap;gap:6px}
+.qa .sel-list span{padding:4px 12px;border-radius:999px;background:var(--grad);font-size:.85rem}
+.qa .txt{font-size:.93rem;white-space:pre-wrap}
+.qa .none{color:var(--dim);font-size:.9rem}
+
+footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
+
+@media (prefers-reduced-motion:reduce){.view,.modal.on{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<div id="astro" aria-hidden="true">
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd3ea"/></linearGradient>
+  </defs>
+  <path d="M30 84 C10 96 6 112 -4 118" stroke="#a5b4fc" stroke-width="2" fill="none" stroke-dasharray="3 4" opacity=".6"/>
+  <rect x="34" y="44" width="52" height="44" rx="12" fill="#9aa0c4"/>
+  <rect x="44" y="82" width="14" height="24" rx="7" fill="url(#suit)"/>
+  <rect x="62" y="82" width="14" height="24" rx="7" fill="url(#suit)" transform="rotate(-14 69 84)"/>
+  <rect x="42" y="100" width="18" height="9" rx="4.5" fill="#8b5cf6"/>
+  <rect x="66" y="98" width="18" height="9" rx="4.5" fill="#8b5cf6" transform="rotate(-14 75 102)"/>
+  <rect x="40" y="52" width="40" height="38" rx="14" fill="url(#suit)"/>
+  <rect x="51" y="62" width="18" height="12" rx="3" fill="#e0e3f5" stroke="#b7bce0"/>
+  <circle cx="56" cy="68" r="2" fill="#f472b6"/><circle cx="63" cy="68" r="2" fill="#38bdf8"/>
+  <rect x="22" y="52" width="24" height="12" rx="6" fill="url(#suit)" transform="rotate(-30 34 58)"/>
+  <rect x="76" y="56" width="24" height="12" rx="6" fill="url(#suit)" transform="rotate(25 88 62)"/>
+  <circle cx="22" cy="47" r="6" fill="#8b5cf6"/><circle cx="99" cy="70" r="6" fill="#8b5cf6"/>
+  <circle cx="60" cy="36" r="24" fill="url(#suit)"/>
+  <ellipse cx="62" cy="37" rx="17" ry="14" fill="url(#visor)"/>
+  <ellipse cx="55" cy="31" rx="6" ry="3.5" fill="#fff" opacity=".7" transform="rotate(-25 55 31)"/>
+  <circle cx="71" cy="42" r="1.6" fill="#fff" opacity=".55"/>
+  <rect x="57" y="8" width="6" height="6" rx="2" fill="#cfd3ea"/><circle cx="60" cy="6" r="3" fill="#f472b6"/>
+</svg>
+</div>
+
+<nav class="nav">
+  <button class="logo" onclick="go('intro')" aria-label="На главную"><i></i>Профориентация</button>
+  <div class="nav-links">
+    <button class="link" onclick="go('about')">О тестах</button>
+    <button class="link" onclick="go('admin')">Админ-панель</button>
+  </div>
+</nav>
+
+<main id="main">
+  <!-- INTRO -->
+  <section class="view on" id="v-intro">
+    <div class="eyebrow">✦ Тесты на профориентацию · 5–11 классы</div>
+    <h1>Куда тебя тянет<br><em>на самом деле?</em></h1>
+    <p class="lead">Ответь на короткие вопросы и узнай, какие занятия и профессии тебе ближе всего. Выбери свой класс — и сразу попадёшь в нужный тест.</p>
+    <div class="facts">
+      <div class="fact glass"><b>5</b><span>тестов</span></div>
+      <div class="fact glass"><b>10–15 мин</b><span>на прохождение</span></div>
+      <div class="fact glass"><b>RU / UZ</b><span>два языка</span></div>
+    </div>
+    <div class="form">
+      <div class="field" id="f-fio"><label for="fio">Фамилия и имя</label><input id="fio" autocomplete="name" placeholder="Иванов Иван"></div>
+      <div class="field" id="f-klass"><label for="grade">Класс</label><div class="klass"><select id="grade"><option value="">Выбери класс</option><option value="5">5 класс</option><option value="6">6 класс</option><option value="7">7 класс</option><option value="8">8 класс</option><option value="9">9 класс</option><option value="10">10 класс</option><option value="11">11 класс</option></select><input id="letter" maxlength="2" placeholder="Буква (А, Б…)" aria-label="Буква класса"></div></div>
+      <div class="field" id="f-school"><label for="school">Школа (номер)</label><input id="school" inputmode="text" placeholder="Например: 23"></div>
+      <div class="field" id="f-city"><label for="city">Город</label><input id="city" autocomplete="address-level2" placeholder="Например: Ангрен"></div>
+    </div>
+    <p class="hint">Правильных ответов нет — отвечай честно и по первому впечатлению.</p>
+    <button class="btn" onclick="start()">Дальше <span class="arr" aria-hidden="true">→</span></button>
+  </section>
+
+  <!-- CHOOSE TEST -->
+  <section class="view" id="v-choose">
+    <div class="eyebrow">✦ Выбери тест</div>
+    <h2>Выбери один из двух тестов</h2>
+    <p class="who" id="who"></p>
+    <div class="tests" id="tests"></div>
+    <div class="actions"><button class="btn ghost small" onclick="go('intro')">← Изменить данные</button></div>
+  </section>
+
+  <!-- TEST -->
+  <section class="view" id="v-test">
+    <div class="top">
+      <span>Вопрос <b id="qnum">1</b> из <b id="qtotal">20</b></span>
+      <div class="top-r"><div class="seg" id="seg1"></div><button class="link" onclick="if(confirm('Прервать тест? Ответы не сохранятся.'))exitTest()">Выйти</button></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="ttitle" id="ttitle"></div>
+    <div class="qtitle" id="qtitle"></div>
+    <div id="qbody"></div>
+    <div class="foot">
+      <button class="btn ghost small" id="back" onclick="back()">← Назад</button>
+      <span class="kbd" id="kbd"></span>
+    </div>
+  </section>
+
+  <!-- SURVEY -->
+  <section class="view" id="v-survey">
+    <div class="top">
+      <span id="stitle"></span>
+      <div class="top-r"><div class="seg" id="seg2"></div><button class="link" onclick="if(confirm('Прервать анкету? Ответы не сохранятся.'))exitTest()">Выйти</button></div>
+    </div>
+    <p class="hint" id="sinstr" style="margin-bottom:22px"></p>
+    <div id="sbody"></div>
+    <div class="actions"><button class="btn" onclick="submitSurvey()">Отправить анкету <span class="arr" aria-hidden="true">→</span></button></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="view" id="v-result">
+    <div class="eyebrow">✦ Твой результат</div>
+    <p class="meta" id="meta"></p>
+    <div class="hero glass" id="hero"></div>
+    <div class="bars glass" id="bars"></div>
+    <div class="saved">✓ Результат отправлен в админ-панель</div>
+    <div class="actions">
+      <button class="btn" id="otherTest" onclick="renderChoose();go('choose')">Пройти второй тест <span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn ghost" onclick="reset()">Новый ученик</button>
+    </div>
+    <p class="note glass">Результат ориентировочный: интересы в твоём возрасте ещё формируются. Обсуди его с педагогом-психологом, родителями и друзьями, а лучше — попробуй себя в кружках и секциях выбранного направления.</p>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="view" id="v-admin">
+    <div id="adm-login" class="login glass panel">
+      <div class="eyebrow">✦ Вход для педагога</div>
+      <h2>Админ-панель</h2>
+      <p style="color:var(--muted)">Введите пароль, чтобы увидеть результаты учеников.</p>
+      <div class="field"><label for="pwd">Пароль</label><input id="pwd" type="password" autocomplete="current-password" placeholder="••••••"></div>
+      <div class="err-msg" id="pwdErr"></div>
+      <button class="btn" style="width:100%" onclick="login()">Войти <span class="arr" aria-hidden="true">→</span></button>
+    </div>
+    <div id="adm-body" style="display:none">
+      <div class="admin-head">
+        <div><div class="eyebrow">✦ Админ-панель</div><h2>Результаты по школам</h2><p style="color:var(--muted);font-size:.9rem">Нажмите на ученика, чтобы увидеть все его ответы. Отчёты скачиваются по городу, школе или отдельно по каждому классу и методике.</p></div>
+        <div style="display:flex;gap:8px"><button class="btn ghost small" onclick="refreshAdmin()">↻ Обновить</button><button class="btn ghost small" onclick="logout()">Выйти</button></div>
+      </div>
+      <div class="search glass"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="adSearch" type="search" placeholder="Поиск: город, школа, класс, ученик или тест — например «Ангрен 23 7А»" oninput="renderAdmin()" aria-label="Поиск по школам"></div>
+      <p class="sb-note" id="sbNote"></p>
+      <p class="found" id="adFound"></p>
+      <div id="schools"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="v-about">
+    <div class="glass panel">
+      <div class="eyebrow">✦ О тестах</div>
+      <h2>Какие тесты есть на сайте</h2>
+      <ul class="types" id="aboutList"></ul>
+      <p style="color:var(--muted);font-size:.9rem">Для педагога: результаты помогают начать разговор о профессиях, но не являются диагнозом. Сочетайте их с беседой и наблюдением, обсудите с учеником, какие кружки и предметы помогут развить его склонности.</p>
+      <div class="actions"><button class="btn" onclick="go('intro')">Пройти тест <span class="arr" aria-hidden="true">→</span></button></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div class="sheet-head">
+      <div><h2 id="mName"></h2><p id="mMeta" style="color:var(--muted)"></p></div>
+      <button class="x" onclick="closeModal()" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<footer>Тесты на профориентацию · для образовательных учреждений</footer>
+
+<script>
+/* ================= DATA FROM DOCUMENTS ================= */
+const DOC={"g9":{"uz":["Математика ва физика соҳасидаги янгиликлардан хабардор бўлиш.","Ўсимликлар ва ҳайвонлар ҳаёти ҳақида кўрсатувлар томоша қилиш.","Электр асбоб-ускуналарининг тузилишига қизиқиш.","Техникага оид илмий-оммабоп журналларни ўқиш.","Турли миллатга мансуб инсонларнинг турмуш тарзига қизиқиш.","Театр, концерт ва кўргазмаларга бориб туриш.","Мамлакатимиз ва чет давлатлардаги воқеа-ҳодисаларга қизиқиш.","Тиббиёт ходимларининг фаолиятига қизиқиш.","Уйда, мактабда ва синфда саранжом-саришталикка риоя қилиш.","Уруш воқеалари ва жанглар тарихи ҳақида китоблар ўқиш, филъмлар томоша қилиш.","Математик масалаларни ечиш.","Кимё ва биология соҳасидаги янгиликларга қизиқиш.","Маиший электротехника асбобларини таъмирлаш.","Фан-техника ютуқларига оид кўргазмаларга бориб туриш.","Ўрганилмаган (кашф этилган лекин тўлиқ ўрганилмаган) жойларда бўлиш. Саёҳатларга бориш.","Янги китоблар, филъмлар ҳамда концертлар ҳақидаги мақолаларни ўқиш.","Мактабдаги жамоат ишларида фаол қатнашиш.","Синфдошларига ўқув материалларини ўзлаштиришга кўмаклашиш.","Уй рўзғор ишларини мустақил бажариш.","Кун тартибига, соғлом турмуш тарзига риоя қилиш.","Физикадан тажриба ўтказиш.","Ҳайвонларни ва ўсимликларни парвариш қилиш.","Электроника ва радиотехника соҳасига оид адабиётларни ўқиш.","Соат механизмларини ва велосипед қисмларини йиғиш ва таъмирлаш.","Тошлар ва минераллардан коллекция тўплаш.","Шер, эртак ва ҳикоялар ёзиш, кундалик юритиш.","Таниқли сиёсатшунослар ҳаёти ва ижодига қизиқиш, тарихий китобларни ўқиш.","Кичик ёшдаги ўқувчиларни дарс тайёрлашига ёрдамлашиш, улар билан ўйнаш.","Озиқ-овқат маҳсулотларини сотиб олиш, сарф-харажатларни ҳисоблаш.","Ҳарбий ўйинлар ўйнаш.","Дарсдан ташқари физика ва математика фанларидан қўшимча шуғулланиш.","Табиат ҳодисаларини тушунтириш ва изоҳлаш.","Компъютер қисмларини йиғиш ва таъмирлаш.","Компютерда чизмалар, схемалар, графиклар чизиш.","Геологик ва географик экспедесияларда иштирок этиш.","Ўқиган китоблари ва кўрган филъмлар ҳақида дўстларига сўзлаб бериш.","Мамлакатимиз ва чет давлатлардаги сиёсий воқеаларни кузатиш.","Ёш болалар ва яқинлари бемор бўлганда уларни парваришлаш.","Даромад келтирадиган бизнес-режаларни тузиш.","Жисмоний тарбия ва спорт билан шуғулланиш.","Физика-математика фан олимпиадаларида қатнашиш.","Кимё ва биологиядан лаборатория тажрибаларини ўтказиш.","Электр асбоб-ускуналарнинг ишлаш тартибини тушуниш.","Турли механизмларнинг қай йўсинда ишлашига қизиқиш.","Географик ва геологик хариталар билан ишлаш.","Саҳна кўринишлари ва концертларда иштирок этиш.","Бошқа давлатларнинг сиёсати ва иқтисодиётига қизиқиш.","Инсонларнинг хулқ-атвори ва организминиг тузилишини ўрганиш.","Оила бюджетини режалаштиришда иштирок этиш.","Спорт мусобақаларида қатнашиш."],"ru":["Узнавать об открытиях в области физики и математики.","Смотреть передачи о жизни растений и животных.","Выяснять устройство электроприборов.","Читать научно-популярные технические журналы.","Смотреть передачи о жизни людей в разных странах.","Бывать на выставках, концертах, спектаклях.","Обсуждать и анализировать события в стране и за рубежом.","Наблюдать за работой медсестры, врача.","Создавать уют и порядок в доме, классе, школе.","Читать книги и смотреть фильмы о войнах и сражениях.","Заниматься математическими расчетами и вычислениями.","Узнавать об открытиях в области химии и биологии.","Ремонтировать бытовые электроприборы.","Посещать технические выставки, знакомиться с достижениями науки и техники.","Ходить в походы, бывать в новых неизведанных местах.","Читать отзывы и статьи о книгах, фильмах, концертах.","Участвовать в общественной жизни школы, города.","Объяснять одноклассникам учебный материал.","Самостоятельно выполнять работу по хозяйству.","Соблюдать режим, вести здоровый образ жизни.","Проводить опыты по физике.","Ухаживать за животными растениями.","Читать статьи об электронике и радиотехнике.","Собирать и ремонтировать часы, замки, велосипеды.","Коллекционировать камни, минералы.","Вести дневник, сочинять стихи и рассказы.","Читать биографии известных политиков, книги по истории.","Играть с детьми, помогать делать уроки младшим.","Закупать продукты для дома, вести учет расходов.","Участвовать в военных играх, походах.","Заниматься физикой и математикой сверх школьной программы.","Замечать и объяснять природные явления.","Собирать и ремонтировать компьютеры.","Строить чертежи, схемы, графики, в том числе на компьютере.","Участвовать в географических, геологических экспедициях.","Рассказывать друзьям о прочитанных книгах, увиденных фильмах и спектаклях.","Следить за политической жизнью в стране и за рубежом.","Ухаживать за маленькими детьми или близкими, если они заболели.","Искать и находить способы зарабатывания денег.","Заниматься физической культурой и спортом.","Участвовать в физико-математических олимпиадах.","Выполнять лабораторные опыты по химии и биологии.","Разбираться в принципах работы электроприборов.","Разбираться в принципах работы различных механизмов.","«Читать» географические и геологические карты.","Участвовать в спектаклях, концертах.","Изучать политику и экономику других стран.","Изучать причины поведения людей, строение человеческого организма.","Вкладывать заработанные деньги в домашний бюджет.","Участвовать в спортивных соревнованиях."]},"g8":{"uz":["Узоқ вақт ҳаракатли ўйинлар ўйнаш?","Ҳар-хил ўйинларни ўйлаб топиш?","Шашка, шахмат ўйнаш?","Ичида нима борлигини билиш учун ўйинчоқларни синдириш?","Шеър ўқиш ёки қўшиқ айтиш?","Бегоналар билан гаплашиш ёки саволлар бериш?","Мусиқа тинглаш ва рақсга тушиш?","Расм чизиш ёки бошқалар чизаётганда томоша қилиш?","Эртак тинглаш, ўзинг эртак ёки воқеалар ўйлаб топиш?","Жисмоний тарбия дарсларида ёки спорт мактабларида, сексияларда шуғулланиш ?","Ўз ихтиёринг билан бирор бир ишни ташкиллаштириш масъулиятини олиш?","Математик вазифаларни ечишда болаларга ёрдам бериш?","Буюк кашфиётлар ҳақида ўқиш?","Бадиий ҳаваскорлик тўгаракларида қатнашиш?","Муаммоларни ҳал қилишда одамларга ёрдам бериш?","Санъат ҳақида бирор бир янгиликларни ўқиш ёки билиш?","Тасвирий санъат тўгаракларида шуғулланиш?","Эркин мавзуда иншо ёзиш?","Спорт мусобақаларида қатнашишдан?","Одамларга ишни тақсимлаб бериш малаканг борлигидан?","Мураккаб математик масалаларни еча олишингдан?","Электр ва радио асбобларни тузата олишингдан?","Саҳнада ўзингни эркин тута олишингдан?","Одамлар билан мулоқот қилишингдан?","Янги мусиқий асбоблар ва мусиқа асарлари билан танишлигингдан?","Бадиий кўргазмаларга ташриф буюрганингда?","Бирор бир кўрган ёки ўқиган воқеалардан?","Узоқ муддатли жисмоний машқлар?","Сенинг ташаббусинг ва қатъиятлигинг талаб қиланадиган ишлар?","Математик топишмоқларни эчиш?","Бирор-бир буюмнинг моделини тайёрлаш?","Спектаклни саҳналаштиришда иштирок этиш?","Одамларга ёрдам бериш, ҳамдард бўлиш?","Бирор-бир мусиқа асбобини чалиш?","Қалам ёки бўёқларда расм чизиш?","Шеър, ҳикоя ёзиш ёки кундалик юритиш?","Спорт ёки жисмоний меҳнат билан?","Ғайрат билан меҳнат қилиш?","Чизмачилик билан шуғулланиш ёки шахмат ўйнаш?","Механизм ва асбоблар билан ишлаш?","Беморлар, ўзингдан кичиклар ҳақида ғамҳўрлик қилиш?","Севимли китоб қаҳрамонлари тақдири ҳақида ўйлаш?","Мусиқий асарларни ижро этиш?","Расм чизиш, лойдан бирор бир нарса ясаш?","Маъруза қилишга тайёрланиш?"],"ru":["Играть подвижные игры?","Придумывать разные игры?","Играеть в шахматы, шашки,","Разбивать игрушки, чтобы узнать, что внутри?","Читать стихи или петь?","Разговаривать с незнакомцами или задавать вопросы?","Слушать музыку и танцевать?","Рисовать или смотреть, как рисуют другие?","Слушать сказку, придумывать свою сказку или рассказ?","Заниматься в классах физкультуры или спортшколах, секциях?","Взять на себя ответственность за организацию бизнеса на общественных началах?","Помогать детям решать математические задачи?","Читать о великих открытиях?","Участвовать в кружках художественной самодеятельности?","Помогать людям решать проблемы?","Читать или узнавать новости об искусстве?","Заниматься в кружках изящных искусств?","Писать эссе на свободную  тему?","От участия в спортивных соревнованиях?","Потому что у вас есть возможность распределять работу людям?","Можешь решать сложные математические задачи?","Можешь отремонтировать электрическое и радиооборудование?","От способности чувствовать себя свободно на сцене?","От общения с людьми?","Много знаешь о музыкальных инструментах и музыкальных произведениях?","От посещения художественных выставок?","От разных событиях которые видели или читали?","Долгосрочные упражнения?","Вещи, требующие вашей инициативы и настойчивости?","Решать математические головоломки?","Изготовление модели предмета?","Участвовать в постановке спектакля?","Помогать людям, сопереживать?","Играть на каком-нибудь музыкальном инструменте?","Рисование карандашами или красками?","Поэзия, написание рассказов или ведение дневника?","Спорт или физический труд?","Работать усердно?","Рисовать или играть в шахматы?","Работать с механизмами и инструментами?","Забота о малышах и уход за больными?","Задумываться о судьбах любимых книжных героев?","Исполнять музыкальные произведения?","Рисование, лепка из глины?","Подготовка к выступлению с докладом?"],"huz":{"0":"Болалигингдан сен жуда яхши кўриб бажарадиган ишларинг:","9":"Сенга ҳозир ёқадими:","18":"Катта қониқиш ҳосил қиласанми:","27":"Сени кўпроқ жалб этади:","36":"Сенга узоқ вақт шуғулланиш ёқади:"},"hru":{"0":"Чем вы любили заниматься в детстве:","9":"Тебе это нравится сейчас:","18":"Вы очень довольны:","27":"Что вас привлекает больше всего:","36":"Вас долго привлекает:"}},"g7":{"uz":["O‘rtoqlaringiz har doim ham sizning fikringizga qo‘shilishadimi?","Turli vaziyatlardan chiqish yo‘llarini topa olasizmi?","Sizga jamoatchilik ishlari bilan shug‘ullanish yoqadimi?","Agar maqsadlaringizni amalga oshirish yo‘lida qiyinchilikka duch kelsangiz ulardan voz kechasizmi?","Siz har xil o‘yin va xursandchilik tadbirlarini o‘ylab topishni va tashkil etishni yoqtirasizmi?","Siz ko‘p hollarda bugun bajarilishi kerak bo‘lgan ishlarni boshqa kunga ko‘chirasizmi","Siz o‘rtoqlaringiz uchun turli qiziqarli tadbirlarni tashkil eta olasizmi","Sizni o‘rtoqlaringiz bilan kelishmay qolishingiz ularning bergan va’dalarini bajarmasligi oqibatida bo‘lmasligi rostmi","Siz ko‘p hollarda topshiriqlarni bajarishda tashabbus ko‘rsatasizmi","Notanish vaziyatlarga yaxshi ko‘nikib ketmasligingiz rostmi","Boshlagan ishingizni tugata olmasangiz asabiylashasizmi","O‘rtoqlaringiz bilan ko‘p muloqot sizni charchatib qo‘yishi rostmi","O‘rtoqlaringiz uchun ularga tegishli muammollarni yechishda ko‘pincha tashabbus ko‘rsatasizmi","O‘zingizni haqligingizni isbotlash siz uchun unchalik muhim emasmi","Maktabdagi (sinfdagi) jamoat ishlarida qatnashasizmi","Agar do‘stlaringiz tomonidan Sizning fikringiz yoki qaroringiz qabul qilinmasa ularni himoya qilishga harakat qilmasligingiz rostmi","O‘rtoqlaringiz uchun har xil tadbirlarni tashkil etish uchun chin dildan kirishasizmi","Uchrashuvlarga siz ko‘pincha kechikasizmi","Siz ko‘pincha hammaning diqqat markazida bo‘lasizmi","Siz o‘zingizni notanish jamoada noqulay tutishingiz rostmi"],"ru":["Ваши друзья с вами всегда согласны?","Можете ли вы найти выход из разных ситуаций?","Вам нравится общественная работа?","Если у вас возникнут трудности с достижением ваших целей, откажетесь ли вы от них?","Вам нравится организовывать различные игры и веселые мероприятия?","Часто ли вы переносите работу, которую необходимо выполнить сегодня","Можете ли вы организовать различные веселые мероприятия для своих друзей","Правда ли, что ваше несогласие с друзьями не связано с тем, что они не выполняют своих обещаний","Вы часто проявляете инициативу при выполнении заданий","Правда ли, что вы не привыкли к незнакомым ситуациям","Вы расстроены, если не можете закончить то, что начали?","Правда ли, что общение с друзьями может быть утомительным?","Вы часто проявляете инициативу для решения проблем своих друзей","Разве тебе не важно доказать, что ты прав?","Участвуете ли вы в школьных (классных) общественных работах","Правда ли, что вы не пытаетесь защитить своих друзей, если они не согласны с вами?","Вы действительно хотите организовать различные мероприятия для своих друзей","Вы часто опаздываете на встречи","Вы часто в центре внимания","Правда ли, что вы чувствуете себя некомфортно в незнакомой среде"]}};
+const fixQ=s=>/[?.!]$/.test(s)?s:s+'?';
+
+/* --- Klimov (ДДО) --- */
+const KL_Q=[
+["Ухаживать за животными","Обслуживать машины, приборы (следить, регулировать)"],
+["Помогать больным людям, лечить их","Составлять таблицы, схемы, программы для вычислительных машин"],
+["Следить за качеством книжных иллюстраций, плакатов, художественных открыток, грампластинок","Следить за состоянием и развитием растений"],
+["Обрабатывать материалы (дерево, ткань, металл, пластмассу и т.п.)","Доводить товары до потребителя (рекламировать, продавать)"],
+["Обсуждать научно-популярные книги, статьи","Обсуждать художественные книги (или пьесы, концерты)"],
+["Выращивать молодняк животных какой-либо породы","Тренировать товарищей (или младших) в выполнении каких-либо действий (трудовых, учебных, спортивных)"],
+["Копировать рисунки, изображения (или настраивать музыкальные инструменты)","Управлять каким-либо грузовым (подъёмным или транспортным) средством – подъёмным краном, трактором, тепловозом и др."],
+["Сообщать, разъяснять людям какие-либо сведения (в справочном бюро, на экскурсии и т.д.)","Художественно оформлять выставки, витрины (или участвовать в подготовке пьес, концертов)"],
+["Ремонтировать вещи, изделия (одежду, технику), жилище","Искать и исправлять ошибки в текстах, таблицах, рисунках"],
+["Лечить животных","Выполнять вычисления, расчёты"],
+["Выводить новые сорта растений","Конструировать, проектировать новые виды промышленных изделий (машины, одежду, дома, продукты питания и т.п.)"],
+["Разбирать споры, ссоры между людьми, убеждать, разъяснять, наказывать, поощрять","Разбираться в чертежах, схемах, таблицах (проверять, уточнять, приводить в порядок)"],
+["Наблюдать, изучать работу кружков художественной самодеятельности","Наблюдать, изучать жизнь микробов"],
+["Обслуживать, налаживать медицинские приборы, аппараты","Оказывать людям медицинскую помощь при ранениях, ушибах, ожогах и т.п."],
+["Составлять точные описания – отчёты о наблюдаемых явлениях, событиях, измеряемых объектах и др.","Художественно описывать, изображать события (наблюдаемые и представляемые)"],
+["Делать лабораторные анализы в больнице","Принимать, осматривать больных, беседовать с ними, назначать лечение"],
+["Красить или расписывать стены помещений, поверхность изделий","Осуществлять монтаж зданий или сборку машин, приборов"],
+["Организовывать культпоходы сверстников или младших в театры, музеи, на экскурсии, в туристические походы и т.п.","Играть на сцене, принимать участие в концертах"],
+["Изготовлять по чертежам детали, изделия (машины, одежду), строить здания","Заниматься черчением, копировать чертежи, карты"],
+["Вести борьбу с болезнями растений, с вредителями леса, сада","Работать на клавишных машинах (компьютере, пишущей машинке и т.п.)"]];
+const KL_KEYS={P:['1a','3b','6a','10a','11a','13b','16a','20a'],T:['1b','4a','7b','9a','11b','14a','17b','19a'],C:['2a','4b','6b','8a','12a','14b','16b','18a'],Z:['2b','5a','9b','10b','12b','15a','19b','20b'],X:['3a','5b','7a','8b','13a','15b','17a','18b']};
+const KL_TYPE_OF={};Object.entries(KL_KEYS).forEach(([t,ks])=>ks.forEach(k=>KL_TYPE_OF[k]=t));
+
+/* --- scales --- */
+const SC_KL=[
+ {id:'P',s:'П',name:'Человек – природа',desc:'Тебе интересны живые организмы, растения, животные и природные процессы.',ex:['Биолог','Ветеринар','Агроном','Эколог','Лесник','Зоотехник','Садовник','Фермер','Геолог']},
+ {id:'T',s:'Т',name:'Человек – техника',desc:'Тебя привлекают технические системы, машины, механизмы и материалы.',ex:['Инженер','Механик','Водитель','Электрик','Конструктор','Слесарь','Строитель','Лётчик']},
+ {id:'C',s:'Ч',name:'Человек – человек',desc:'Тебе интересно работать с людьми: помогать, учить, объяснять, организовывать.',ex:['Учитель','Врач','Психолог','Продавец','Менеджер','Юрист','Воспитатель','Журналист']},
+ {id:'Z',s:'З',name:'Человек – знаковая система',desc:'Тебе нравится работать с цифрами, кодами, текстами, схемами и формулами.',ex:['Программист','Бухгалтер','Экономист','Переводчик','Редактор','Чертёжник','Математик']},
+ {id:'X',s:'Х',name:'Человек – художественный образ',desc:'Тебя тянет к творчеству, эстетике и художественным образам.',ex:['Художник','Дизайнер','Актёр','Музыкант','Режиссёр','Фотограф','Архитектор','Писатель']}];
+const SC_G9=[
+ {s:'ФМ',name:'Физика и математика',desc:'Тебе интересны точные науки, расчёты и законы природы.',ex:['Инженер','Программист','Математик','Физик','Аналитик']},
+ {s:'ХБ',name:'Химия и биология',desc:'Тебя увлекают живая природа, вещества и опыты.',ex:['Биолог','Химик','Врач-лаборант','Фармацевт','Эколог']},
+ {s:'РЭ',name:'Радиотехника и электроника',desc:'Тебе интересно, как устроены электроприборы, компьютеры и связь.',ex:['Инженер-электроник','Радиотехник','Электрик','Инженер связи','Специалист по IT-оборудованию']},
+ {s:'МК',name:'Механика и конструирование',desc:'Тебе нравится разбираться в механизмах, чертить и собирать.',ex:['Конструктор','Механик','Автомеханик','Инженер-машиностроитель','Технолог']},
+ {s:'ГГ',name:'География и геология',desc:'Тебя тянет к путешествиям, картам, камням и природе Земли.',ex:['Геолог','Географ','Картограф','Метеоролог','Гид-путешественник']},
+ {s:'ЛИ',name:'Литература и искусство',desc:'Тебе близки книги, сцена, творчество и искусство.',ex:['Журналист','Писатель','Актёр','Дизайнер','Редактор']},
+ {s:'ИП',name:'История и политика',desc:'Тебе интересны события в стране и мире, история и общество.',ex:['Историк','Политолог','Юрист','Дипломат','Журналист-международник']},
+ {s:'ПМ',name:'Педагогика и медицина',desc:'Тебе хочется помогать людям: учить, лечить, заботиться.',ex:['Учитель','Врач','Психолог','Медсестра','Воспитатель']},
+ {s:'ПД',name:'Предпринимательство и домоводство',desc:'Тебе интересны деньги, бизнес и умение вести хозяйство.',ex:['Предприниматель','Менеджер','Экономист','Бухгалтер','Повар']},
+ {s:'СВ',name:'Спорт и военное дело',desc:'Тебе нравятся спорт, движение, дисциплина и командные игры.',ex:['Спортсмен','Тренер','Военный','Спасатель','Полицейский']}];
+const SC_G8=[
+ {s:'Сп',name:'Физические (спортивные)',desc:'Тебе нравятся движение, спорт и физическая активность.',ex:['Спортсмен','Тренер','Спасатель','Военный','Инструктор']},
+ {s:'Орг',name:'Организаторские',desc:'Ты умеешь брать инициативу и организовывать людей и дела.',ex:['Руководитель','Менеджер','Предприниматель','Организатор мероприятий','Администратор']},
+ {s:'Мат',name:'Математические',desc:'Тебе даются логика, расчёты и сложные задачи.',ex:['Математик','Программист','Экономист','Аналитик','Инженер']},
+ {s:'Тех',name:'Конструирование и техника',desc:'Тебя тянет к механизмам, моделям и технике.',ex:['Инженер','Конструктор','Механик','Электрик','Робототехник']},
+ {s:'Арт',name:'Артистические',desc:'Тебе нравится выступать, играть роли и быть на сцене.',ex:['Актёр','Ведущий','Режиссёр','Блогер','Аниматор']},
+ {s:'Ком',name:'Коммуникативные',desc:'Тебе легко общаться с людьми и помогать им.',ex:['Психолог','Учитель','Врач','Социальный работник','Журналист']},
+ {s:'Муз',name:'Музыкальные',desc:'Музыка — твоя сильная сторона.',ex:['Музыкант','Певец','Звукорежиссёр','Композитор','Учитель музыки']},
+ {s:'Худ',name:'Художественные',desc:'Тебе близки рисование, лепка и изобразительное искусство.',ex:['Художник','Дизайнер','Архитектор','Иллюстратор','Мультипликатор']},
+ {s:'Фил',name:'Филологические',desc:'Тебе нравятся книги, слова, истории и выступления.',ex:['Журналист','Писатель','Филолог','Переводчик','Редактор']}];
+
+/* --- org abilities (7): key — «да» on these, «нет» on the rest --- */
+const ORG_YES=[1,2,3,5,7,8,9,11,13,15,17,19];
+const orgLevel=n=>n>=15?'высокий уровень организаторских способностей':n>=13?'средний уровень организаторских способностей':'низкий уровень организаторских способностей';
+
+/* --- survey 5–6 --- */
+const OTHER={uz:'Boshqa',ru:'Другое'};
+const SURVEY=[
+ {type:'multi',uz:'Maktabda qaysi fanlarni o‘rganish sizga ko‘proq yoqadi?',ru:'Какие предметы в школе тебе больше всего нравится изучать?',other:true,
+  o:[['Matematika','Математика'],['Ona tili va adabiyot','Родной язык и литература'],['Tarix','История'],['Chet tili','Иностранный язык'],['Informatika','Информатика'],['Biologiya','Биология'],['Kimyo','Химия'],['Fizika','Физика'],['Musiqa','Музыка'],['Tasviriy san’at','Изобразительное искусство'],['Jismoniy tarbiya','Физкультура']]},
+ {type:'multi',uz:'Bo‘sh vaqtingizda nimalar bilan shug‘ullanishni yoqtirasiz?',ru:'Чем ты любишь заниматься в свободное время?',other:true,
+  o:[['Kitob o‘qish','Читать книги'],['Sport','Спорт'],['Rasm chizish','Рисовать'],['Qo‘shiq aytish / cholg‘u','Петь / играть на инструменте'],['Kompyuter va IT','Компьютер и IT'],['Video / montaj / dizayn','Видео / монтаж / дизайн'],['Tabiat va hayvonlar','Природа и животные'],['Pazandachilik / hunar','Кулинария / рукоделие']]},
+ {type:'multi',uz:'O‘zingizda qaysi qobiliyat kuchliroq deb o‘ylaysiz?',ru:'Какая способность, по-твоему, у тебя сильнее всего?',
+  o:[['Hisoblash va mantiq','Счёт и логика'],['Chiroyli gapirish','Умение красиво говорить'],['Rasm / chizma chizish','Рисование / черчение'],['Texnika va kompyuter','Техника и компьютер'],['Musiqa va ijod','Музыка и творчество'],['Sport','Спорт'],['Tashkilotchilik','Организаторские'],['Tinglash va yordam','Умение слушать и помогать'],['Hali bilmayman','Пока не знаю']]},
+ {type:'multi',uz:'Yangi narsani o‘rganishda qaysi usul sizga ko‘proq yoqadi?',ru:'Как тебе больше нравится узнавать новое?',
+  o:[['O‘qib o‘rganish','Читая'],['Amalda bajarib ko‘rish','Делая на практике'],['Video orqali','По видео'],['Ustozdan so‘rab','Спрашивая учителя'],['Do‘stlar bilan birgalikda','Вместе с друзьями'],['Tajriba qilib ko‘rish','Проводя опыты']]},
+ {type:'multi',uz:'Quyidagi faoliyatlardan qaysi biri sizga eng qiziq?',ru:'Какая из этих сфер тебе интереснее всего?',other:true,
+  o:[['Kompyuter / IT','Компьютер / IT'],['Tibbiyot','Медицина'],['Texnika va muhandislik','Техника и инженерия'],['San’at va ijod','Искусство и творчество'],['Sport','Спорт'],['Ta’lim va pedagogika','Образование и педагогика'],['Huquq va davlat xizmati','Право и госслужба'],['Biznes va tadbirkorlik','Бизнес и предпринимательство'],['Tabiat va ekologiya','Природа и экология'],['Media / jurnalistika','Медиа / журналистика']]},
+ {type:'text3',uz:'Kelajakda qaysi kasb yoki kasblarga qiziqasiz?',ru:'Какие профессии тебя интересуют в будущем?'},
+ {type:'multi',uz:'Bu kasbga qiziqishingizga nima sabab bo‘lgan?',ru:'Почему тебя заинтересовала эта профессия?',other:true,
+  o:[['Bu kasb menga yoqadi','Мне нравится эта профессия'],['Tanishim shu kasbda ishlaydi','Знакомый работает по этой профессии'],['Bolaligimdan xohlayman','Хочу этого с детства'],['Daromadi yaxshi deb o‘ylayman','Думаю, там хорошо платят'],['Odamlarga yordam berish','Хочу помогать людям'],['Hali aniq bilmayman','Пока точно не знаю']]},
+ {type:'multi',uz:'Siz ko‘proq qanday ishni bajarishni xohlaysiz?',ru:'Какую работу тебе больше хочется выполнять?',
+  o:[['Odamlar bilan ishlash','Работать с людьми'],['Kompyuter bilan ishlash','Работать с компьютером'],['Texnika va qurilmalar','Техника и устройства'],['Hayvonlar va tabiat','Животные и природа'],['Bolalar bilan ishlash','Работать с детьми'],['Ijodiy ishlar','Творческая работа'],['Mustaqil ishlash','Работать самостоятельно'],['Jamoa bilan ishlash','Работать в команде']]},
+ {type:'multi',uz:'Qaysi to‘garak yoki klub sizni ko‘proq qiziqtiradi?',ru:'Какой кружок или клуб тебе интереснее всего?',other:true,
+  o:[['IT / robototexnika','IT / робототехника'],['Xorijiy tillar','Иностранные языки'],['Debat','Дебаты'],['Sport','Спорт'],['Musiqa','Музыка'],['Teatr','Театр'],['Rasm / dizayn','Рисование / дизайн'],['Kitobxonlik','Чтение книг'],['Ekologiya','Экология']]},
+ {type:'text',uz:'Maktabda yangi to‘garak ochilsa, qaysi yo‘nalishda bo‘lishini xohlardingiz?',ru:'Если в школе откроют новый кружок, какого направления ты бы хотел(а)?'},
+ {type:'multi',uz:'O‘zingizni kelajakda qanday inson sifatida tasavvur qilasiz?',ru:'Каким человеком ты видишь себя в будущем?',other:true,
+  o:[['Yaxshi mutaxassis','Хороший специалист'],['Tadbirkor','Предприниматель'],['Olim','Учёный'],['Ijodkor','Творческий человек'],['Sportchi','Спортсмен'],['Rahbar','Руководитель'],['O‘qituvchi','Учитель']]},
+ {type:'multi',uz:'Sizga kasb tanlashda kimning maslahati ko‘proq ta’sir qiladi?',ru:'Чей совет больше всего влияет на твой выбор профессии?',other:true,
+  o:[['Ota-onam','Родители'],['O‘qituvchim','Учитель'],['Sinfdoshlarim / do‘stlarim','Одноклассники / друзья'],['Maktab maslahatchisi','Школьный консультант'],['Psixolog','Психолог'],['O‘zim mustaqil tanlayman','Выбираю сам(а)']]},
+ {type:'single',uz:'Kelajakdagi kasbingiz haqida ma’lumot olishni xohlaysizmi?',ru:'Хочешь узнать больше о своей будущей профессии?',
+  o:[['Ha','Да'],['Yo‘q','Нет'],['Hali o‘ylab ko‘rmaganman','Ещё не думал(а) об этом']],
+  follow:{uz:'Agar «Ha» bo‘lsa, qaysi kasb haqida?',ru:'Если «Да» — о какой профессии?'}},
+ {type:'text',uz:'Siz maktab hayotini yaxshilash uchun qanday yangi g‘oya yoki tashabbus taklif qilgan bo‘lardingiz?',ru:'Какую идею или инициативу ты бы предложил(а), чтобы сделать школьную жизнь лучше?'},
+ {type:'text',uz:'O‘zingiz haqingizda biz bilishimiz kerak deb hisoblagan boshqa qiziqishingiz, qobiliyatingiz yoki orzuingiz bormi?',ru:'Есть ли у тебя другие интересы, способности или мечты, о которых нам стоит знать?'}];
+
+/* ================= TESTS ================= */
+const YN={ru:['Да','Нет'],uzc:['Ҳа','Йўқ']};
+const TESTS={
+ survey56:{grades:[5,6],gradeLabel:'5–6 классы',title:'Мои интересы и будущая профессия',desc:'Анкета об увлечениях, любимых предметах и профессиях мечты.',count:15,time:'10 мин',langs:['uz','ru'],kind:'survey',
+   instr:{uz:'Savollarga o‘zingizning haqiqiy fikringiz asosida javob bering. To‘g‘ri yoki noto‘g‘ri javob yo‘q. Bir nechta javobni tanlash mumkin.',ru:'Отвечай так, как думаешь на самом деле. Правильных и неправильных ответов нет. Можно выбрать несколько вариантов.'}},
+ org7:{grades:[7],gradeLabel:'7 класс',title:'Организаторские способности',desc:'Умеешь ли ты вести за собой людей и организовывать дела.',count:20,time:'5 мин',langs:['ru','uz'],kind:'abc',
+   head:{ru:'Выбери ответ, который подходит тебе',uz:'O‘zingizga mos bo‘lgan javobni tanlang'},
+   opts:{ru:['Да','Иногда','Нет'],uz:['Ha','Ba’zan','Yo‘q']},
+   q:(i,l)=>fixQ(DOC.g7[l][i])},
+ klimov:{grades:[7,8,9,10,11],gradeLabel:'7 класс и старше',title:'Опросник Климова (ДДО)',desc:'Какой тип профессий тебе ближе: природа, техника, люди, знаки или творчество.',count:20,time:'10 мин',langs:['ru'],kind:'pair',scales:SC_KL,
+   head:{ru:'Что тебе больше нравится?'}},
+ abil8:{grades:[8],gradeLabel:'8 класс',title:'Интересы, способности и стремления',desc:'9 направлений: от спорта и математики до музыки и литературы.',count:45,time:'10 мин',langs:['ru','uz'],kind:'yn',scales:SC_G8,
+   head:(i,l)=>{const h=DOC.g8[l==='uz'?'huz':'hru'];return h[String(Math.floor(i/9)*9)]},
+   q:(i,l)=>DOC.g8[l][i],scaleOf:i=>i%9,max:5},
+ golom:{grades:[9],gradeLabel:'9 класс',title:'Карта интересов',desc:'10 сфер интересов по методике Голомштока в модификации Резапкиной.',count:50,time:'15 мин',langs:['ru','uz'],kind:'yn',scales:SC_G9,
+   head:(i,l)=>l==='uz'?'Бу сизга ёқадими?':'Нравится ли тебе это?',
+   q:(i,l)=>DOC.g9[l][i],scaleOf:i=>i%10,max:5}
+};
+const ORDER=['survey56','org7','klimov','abil8','golom'];
+
+/* ================= HELPERS ================= */
+const STORE='ddo_results',ADMIN_PWD='admin';
+/* ================= SUPABASE ================= */
+const SB_URL='https://vbmziwmbaaeuurubbviv.supabase.co',SB_KEY='sb_publishable_s94D8HgNNi-iHW29-wIoxQ_FtfI2OLz';
+const SB_H={apikey:SB_KEY,'Content-Type':'application/json'};
+let REMOTE=null,SB_NOTE='';
+function readLocal(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return[]}}
+let syncing=false;
+async function syncPending(){ // send results saved on this device that have not reached the server yet
+  if(syncing||!navigator.onLine)return;syncing=true;
+  try{
+    for(const r of readLocal().filter(x=>!x.synced)){
+      const {synced,...data}=r;
+      const res=await fetch(SB_URL+'/rest/v1/results',{method:'POST',headers:{...SB_H,Prefer:'return=minimal'},body:JSON.stringify({id:r.id,data})});
+      if(!(res.ok||res.status===409))break;
+      const all=readLocal(),x=all.find(y=>y.id===r.id);if(x){x.synced=true;localStorage.setItem(STORE,JSON.stringify(all))}
+    }
+  }catch(e){}finally{syncing=false}
+}
+async function fetchRemote(pwd){ // all results from every device; throws 'pwd' / 'setup' / 'net'
+  const out=[];
+  for(let off=0;;off+=1000){
+    let res;
+    try{res=await fetch(`${SB_URL}/rest/v1/rpc/admin_results?offset=${off}&limit=1000`,{method:'POST',headers:SB_H,body:JSON.stringify({p_pwd:pwd})})}
+    catch(e){throw 'net'}
+    if(!res.ok){const j=await res.json().catch(()=>({}));throw j.code==='28P01'?'pwd':(res.status===404||j.code==='PGRST202')?'setup':'net'}
+    const rows=await res.json();out.push(...rows);
+    if(rows.length<1000)return out;
+  }
+}
+addEventListener('online',syncPending);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANG_NAME={ru:'Русский',uz:'O‘zbekcha'};
+let S={test:null,lang:'ru',i:0,answers:[],startedAt:0,busy:false};
+
+function go(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+  $('v-'+v).classList.add('on');
+  $('main').classList.toggle('wide',v==='admin');
+  if(v==='admin')openAdmin();
+  window.scrollTo({top:0});
+}
+const gradeVal=()=>parseInt($('grade').value)||0;
+function student(){return{fio:$('fio').value.trim(),klass:gradeVal()?gradeVal()+$('letter').value.trim().toUpperCase():'',school:$('school').value.trim(),city:normCity($('city').value)}}
+// «г. Ангрен», «город ангрен», «Angren sh.» → «Ангрен» / «Angren»
+function normCity(c){
+  c=String(c||'').trim().replace(/^(г\.|г\s|город\s+|sh\.\s*|shahri\s+)\s*/i,'').replace(/\s+(sh\.?|shahri|шаҳри|г\.?)$/i,'').replace(/\s+/g,' ').trim();
+  return c?c[0].toUpperCase()+c.slice(1):'';
+}
+function schoolKey(s,city){
+  s=String(s||'').trim();city=normCity(city);
+  const ck=translit(city).toLowerCase().replace(/x/g,'h');
+  const c=city?{key:ck,label:'г. '+city,sort:[0,ck]}:{key:'~',label:'город не указан',sort:[1,'']};
+  let sc;
+  if(!s)sc={key:'~',name:'Школа не указана',ic:'?',sort:[2,0,'']};
+  else{const m=s.match(/\d+/);
+    sc=m?{key:'n'+parseInt(m[0]),name:'Школа №'+parseInt(m[0]),ic:parseInt(m[0]),sort:[0,parseInt(m[0]),'']}
+        :{key:'t'+s.toLowerCase(),name:s,ic:s[0].toUpperCase(),sort:[1,0,s.toLowerCase()]}}
+  return{key:c.key+'|'+sc.key,cityKey:c.key,cityRaw:city,name:sc.name,city:c.label,label:`${sc.name} · ${c.label}`,ic:sc.ic,sort:[...c.sort,...sc.sort]};
+}
+const cmpSort=(a,b)=>{for(let i=0;i<a.length;i++){const d=typeof a[i]==='number'?a[i]-b[i]:a[i].localeCompare(b[i],'ru');if(d)return d}return 0};
+
+/* ================= START / CHOOSE ================= */
+function start(){
+  let first=null;
+  [['fio','fio'],['klass','grade'],['school','school'],['city','city']].forEach(([f,id])=>{const bad=!$(id).value.trim();$('f-'+f).classList.toggle('err',bad);if(bad&&!first)first=$(id)});
+  if(first){first.focus();return}
+  const ids=testsFor(gradeVal());
+  if(ids.length===1)pick(ids[0]);else{renderChoose();go('choose')}
+}
+// 5–6 → анкета; 7/8/9 → тест своего класса или Климов; 10–11 → Климов
+function testsFor(g){return g<=6?['survey56']:g===7?['org7','klimov']:g===8?['abil8','klimov']:g===9?['golom','klimov']:['klimov']}
+function exitTest(){const ids=testsFor(gradeVal());go(ids.length>1?'choose':'intro')}
+function renderChoose(){
+  const st=student(),g=gradeVal();
+  $('who').innerHTML=`<b>${esc(st.fio)}</b> · ${esc(st.klass)} класс · ${esc(schoolKey(st.school,st.city).label)}`;
+  const ids=testsFor(g),rec=id=>id!=='klimov';
+  $('tests').innerHTML=ids.map(id=>{const t=TESTS[id];return `<button class="tcard glass ${rec(id)?'rec':''}" onclick="pick('${id}')">
+    ${rec(id)?`<span class="badge">Тест ${g} класса</span>`:''}
+    <span class="grade">${id==='klimov'?'Для 7–11 классов':t.gradeLabel}</span><h3>${t.title}</h3><p>${t.desc}</p>
+    <span class="meta2">${t.count} вопросов · ${t.time} · ${t.langs.map(l=>l.toUpperCase()).join(' / ')}</span></button>`}).join('');
+}
+function pick(id){
+  const t=TESTS[id];S.test=id;S.startedAt=Date.now();
+  if(!t.langs.includes(S.lang))S.lang=t.langs[0];
+  if(t.kind==='survey'){S.answers=SURVEY.map(()=>({sel:[],other:'',text:['','',''],follow:''}));renderSurvey();go('survey');return}
+  S.i=0;S.answers=[];go('test');showQ();
+}
+function renderSeg(el,onchange){
+  const t=TESTS[S.test];
+  if(t.langs.length<2){el.style.display='none';return}
+  el.style.display='inline-flex';
+  el.innerHTML=t.langs.map(l=>`<button class="${l===S.lang?'on':''}" onclick="(${onchange})('${l}')">${LANG_NAME[l]}</button>`).join('');
+}
+
+/* ================= QUESTION RUNNER ================= */
+function optionsFor(t,i){
+  if(t.kind==='pair')return[{k:'a',lbl:'А',t:KL_Q[i][0]},{k:'b',lbl:'Б',t:KL_Q[i][1]}];
+  if(t.kind==='yn'){const w=S.lang==='uz'?YN.uzc:YN.ru;return[{k:'a',lbl:'1',t:w[0]},{k:'b',lbl:'2',t:w[1]}]}
+  if(t.kind==='abc'){const w=t.opts[S.lang];return w.map((x,j)=>({k:'abc'[j],lbl:String(j+1),t:x}))}
+}
+function showQ(){
+  const t=TESTS[S.test],i=S.i;S.busy=false;
+  renderSeg($('seg1'),"l=>{S.lang=l;showQ()}");
+  $('qnum').textContent=i+1;$('qtotal').textContent=t.count;
+  $('bar').style.width=(i/t.count*100)+'%';
+  $('ttitle').textContent=t.title;
+  const head=typeof t.head==='function'?t.head(i,S.lang):t.head[S.lang];
+  $('qtitle').textContent=head||'';
+  const opts=optionsFor(t,i);
+  let html='';
+  if(t.kind==='pair'){
+    html=`<div class="opts">${opts.map((o,j)=>`${j?'<div class="or">или</div>':''}<button class="opt ${S.answers[i]===o.k?'sel':''}" onclick="choose('${o.k}')"><span class="k">${o.lbl}</span><span class="t">${esc(o.t)}</span></button>`).join('')}</div>`;
+    $('kbd').textContent='Клавиши: А / Б · ← назад';
+  }else{
+    html=`<div class="prompt glass">${esc(t.q(i,S.lang))}</div>
+      <div class="opts row" style="--n:${opts.length}">${opts.map(o=>`<button class="opt ${S.answers[i]===o.k?'sel':''}" onclick="choose('${o.k}')"><span class="t">${esc(o.t)}</span></button>`).join('')}</div>`;
+    $('kbd').textContent=`Клавиши: ${opts.map((_,j)=>j+1).join(' / ')} · ← назад`;
+  }
+  $('qbody').innerHTML=html;
+  $('back').style.visibility=i?'visible':'hidden';
+}
+function choose(k){
+  if(S.busy)return;S.busy=true;
+  const t=TESTS[S.test];S.answers[S.i]=k;
+  document.querySelectorAll('#qbody .opt').forEach(b=>b.classList.toggle('sel',b.getAttribute('onclick')===`choose('${k}')`));
+  setTimeout(()=>{if(S.i<t.count-1){S.i++;showQ()}else{$('bar').style.width='100%';finishTest()}},240);
+}
+function back(){if(S.i>0&&!S.busy){S.i--;showQ()}}
+
+/* ================= SCORING ================= */
+function scoreRecord(test,answers){
+  const t=TESTS[test];
+  if(test==='klimov'){
+    const scores=SC_KL.map(sc=>KL_KEYS[sc.id].filter(k=>answers[parseInt(k)-1]===k.slice(-1)).length);
+    return{scores,max:8};
+  }
+  if(t.kind==='yn'){
+    const scores=t.scales.map(()=>0);answers.forEach((a,i)=>{if(a==='a')scores[t.scaleOf(i)]++});
+    return{scores,max:t.max};
+  }
+  if(test==='org7'){
+    let total=0;answers.forEach((a,i)=>{if(ORG_YES.includes(i+1)?a==='a':a==='c')total++});
+    return{total,max:20};
+  }
+  return{};
+}
+const topIdx=sc=>{const m=Math.max(...sc);return sc.map((v,i)=>v===m?i:-1).filter(i=>i>=0)};
+
+function saveRecord(extra){
+  const st=student(),now=new Date();
+  const rec={id:now.getTime()*1000+Math.floor(Math.random()*1000),...st,date:now.toISOString(),durationSec:Math.round((now-S.startedAt)/1000),test:S.test,lang:S.lang,...extra};
+  const all=readLocal();all.push(rec);localStorage.setItem(STORE,JSON.stringify(all));
+  syncPending();
+  return rec;
+}
+function finishTest(){
+  const answers=[...S.answers];
+  const rec=saveRecord({answers,...scoreRecord(S.test,answers)});
+  showResult(rec);
+}
+
+/* ================= RESULT (student) ================= */
+function showResult(r){
+  const t=TESTS[r.test];
+  $('meta').textContent=`${r.fio} · ${r.klass} класс · ${schoolKey(r.school,r.city).label} · ${t.title}`;
+  let hero='',bars='';
+  if(r.scores){
+    const sc=t.scales,top=topIdx(r.scores),m=Math.max(...r.scores);
+    if(r.test==='golom'&&m<=2)hero+=`<p style="margin-bottom:12px"><em>Ни в одной сфере пока не больше двух баллов — интересы ещё слабо выражены. Это нормально: попробуй разные кружки и занятия.</em></p>`;
+    else if(top.length>1)hero+=`<p style="margin-bottom:12px"><em>Несколько направлений набрали поровну — у тебя разносторонние интересы.</em></p>`;
+    hero+=top.map((i,n)=>`${n?'<div style="height:26px"></div>':''}<h2>${sc[i].name}</h2><p>${sc[i].desc}</p><div class="tags">${sc[i].ex.map(e=>`<span class="tag">${e}</span>`).join('')}</div>`).join('');
+    if(t.max===5&&m===5)hero+=`<p style="margin-top:16px;font-size:.9rem">5 баллов из 5 — ярко выраженный интерес.</p>`;
+    bars=sc.map((s,i)=>`<div class="row ${top.includes(i)?'lead1':''}"><div class="l"><span>${s.name}</span><b>${r.scores[i]} / ${r.max}</b></div><div class="track"><i data-w="${r.scores[i]/r.max*100}"></i></div></div>`).join('');
+  }else if(r.test==='org7'){
+    hero=`<p>Твой результат</p><div class="big">${r.total} / 20</div><h2 style="font-size:1.5rem">${orgLevel(r.total)[0].toUpperCase()+orgLevel(r.total).slice(1)}</h2>
+      <p style="margin-top:8px">${r.total>=15?'Ты легко берёшь инициативу и умеешь увлечь других. Попробуй себя старостой, в школьном самоуправлении или в организации мероприятий.':r.total>=13?'У тебя есть задатки организатора. Чаще бери на себя небольшие поручения — навык быстро растёт с практикой.':'Пока тебе комфортнее, когда организует кто-то другой. Это нормально — организаторские навыки можно развить, начиная с маленьких дел.'}</p>`;
+    bars=`<div class="row lead1"><div class="l"><span>Организаторские способности</span><b>${r.total} / 20</b></div><div class="track"><i data-w="${r.total/20*100}"></i></div></div>
+      <p style="font-size:.85rem;color:var(--muted)">15–20 — высокий уровень · 13–14 — средний · ниже 13 — низкий</p>`;
+  }else{
+    const a=r.answers,L=r.lang==='uz'?0:1;
+    const picks=(q)=>a[q].sel.map(j=>SURVEY[q].o[j][L]).concat(a[q].other?[a[q].other]:[]);
+    const profs=a[5].text.filter(Boolean);
+    hero=`<h2>Спасибо! Анкета сохранена</h2><p>Твои ответы получит школьный консультант. Вот что ты о себе рассказал(а):</p>
+      ${picks(4).length?`<p style="margin-top:16px"><b>Интересные сферы:</b></p><div class="tags">${picks(4).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}
+      ${profs.length?`<p style="margin-top:16px"><b>Профессии мечты:</b></p><div class="tags">${profs.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}`;
+    bars='';
+  }
+  $('hero').innerHTML=hero;
+  $('otherTest').style.display=testsFor(gradeVal()).length>1?'':'none';
+  $('bars').innerHTML=bars;$('bars').style.display=bars?'grid':'none';
+  go('result');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars .track i').forEach(i=>i.style.width=i.dataset.w+'%')));
+}
+function reset(){['fio','grade','letter','school','city'].forEach(id=>$(id).value='');S.answers=[];go('intro')}
+
+/* ================= SURVEY ================= */
+function collectSurvey(){
+  SURVEY.forEach((q,i)=>{
+    const a=S.answers[i],box=$('sq'+i);if(!box)return;
+    if(q.type==='multi'||q.type==='single'){
+      a.sel=[...box.querySelectorAll('input[data-opt]:checked')].map(x=>+x.dataset.opt);
+      const oc=box.querySelector('input[data-other]');a.otherOn=!!(oc&&oc.checked);
+      const ot=box.querySelector('.other input');a.other=a.otherOn&&ot?ot.value.trim():'';a.otherRaw=ot?ot.value:'';
+      const f=box.querySelector('.follow input');if(f)a.follow=f.value.trim();
+    }else if(q.type==='text3')a.text=[...box.querySelectorAll('input')].map(x=>x.value.trim());
+    else a.text=[box.querySelector('textarea').value.trim()];
+  });
+}
+function setSurveyLang(l){collectSurvey();S.lang=l;renderSurvey()}
+function renderSurvey(){
+  const t=TESTS[S.test],L=S.lang==='uz'?0:1;
+  $('stitle').innerHTML=`<b style="color:var(--ink)">${t.title}</b>`;
+  renderSeg($('seg2'),'setSurveyLang');
+  $('sinstr').textContent=t.instr[S.lang];
+  $('sbody').innerHTML=SURVEY.map((q,i)=>{
+    const a=S.answers[i],title=`<h3><span>${i+1}.</span>${esc(q[S.lang])}</h3>`;
+    let body='';
+    if(q.type==='multi'||q.type==='single'){
+      const type=q.type==='single'?'radio':'checkbox';
+      body=`<div class="chips">${q.o.map((o,j)=>`<label class="chip"><input type="${type}" name="s${i}" data-opt="${j}" ${a.sel.includes(j)?'checked':''}><span>${esc(o[L])}</span></label>`).join('')}
+        ${q.other?`<label class="chip"><input type="checkbox" data-other onchange="this.closest('.sq').querySelector('.other').classList.toggle('on',this.checked)" ${a.otherOn?'checked':''}><span>${OTHER[S.lang]}…</span></label>`:''}</div>
+        ${q.other?`<div class="other field ${a.otherOn?'on':''}"><input placeholder="${S.lang==='uz'?'Yozing…':'Напиши свой вариант…'}" value="${esc(a.otherRaw||a.other||'')}"></div>`:''}
+        ${q.follow?`<div class="follow field" style="margin-top:12px"><label>${esc(q.follow[S.lang])}</label><input value="${esc(a.follow)}"></div>`:''}
+        <div class="need">${S.lang==='uz'?'Kamida bitta javobni tanlang':'Выбери хотя бы один вариант'}</div>`;
+    }else if(q.type==='text3'){
+      body=[0,1,2].map(k=>`<div class="field"><input placeholder="${k+1}." value="${esc(a.text[k])}"></div>`).join('');
+    }else body=`<div class="field"><textarea placeholder="${S.lang==='uz'?'Javob…':'Твой ответ…'}">${esc(a.text[0])}</textarea></div>`;
+    return `<div class="sq glass" id="sq${i}">${title}${body}</div>`;
+  }).join('');
+}
+function submitSurvey(){
+  collectSurvey();
+  let first=null;
+  SURVEY.forEach((q,i)=>{
+    const need=(q.type==='multi'||q.type==='single');
+    const bad=need&&!S.answers[i].sel.length&&!S.answers[i].other;
+    $('sq'+i).classList.toggle('err',bad);if(bad&&!first)first=$('sq'+i);
+  });
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const answers=S.answers.map(a=>({sel:a.sel,other:a.other,text:a.text,follow:a.follow}));
+  showResult(saveRecord({answers}));
+}
+
+/* ================= STORAGE ================= */
+function load(){
+  const m=new Map();(REMOTE||[]).forEach(x=>m.set(x.id,x));readLocal().forEach(x=>{if(!m.has(x.id))m.set(x.id,x)});
+  return [...m.values()].map(x=>{ // records from the older single-test version
+    if(!x.test){x.test='klimov';x.lang='ru';if(x.scores&&!Array.isArray(x.scores))x.scores=SC_KL.map(s=>x.scores[s.id]);x.max=8}
+    return x});
+}
+const fmtDate=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('ru-RU')+' '+x.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
+function summary(r){
+  const t=TESTS[r.test];
+  if(r.scores)return topIdx(r.scores).map(i=>t.scales[i].name).join(' / ');
+  if(r.test==='org7')return `${r.total}/20 — ${r.total>=15?'высокий':r.total>=13?'средний':'низкий'}`;
+  if(r.test==='survey56'){const a=r.answers&&r.answers[4];if(!a)return 'Анкета';const L=r.lang==='uz'?0:1;return a.sel.map(j=>SURVEY[4].o[j][L]).concat(a.other?[a.other]:[]).join(', ')||'Анкета'}
+  return '—';
+}
+
+/* ================= ADMIN ================= */
+const authed=()=>sessionStorage.getItem('ddo_admin')!==null;
+function openAdmin(){
+  $('adm-login').style.display=authed()?'none':'block';
+  $('adm-body').style.display=authed()?'block':'none';
+  if(authed()){renderAdmin();refreshAdmin()}else setTimeout(()=>$('pwd').focus(),50);
+}
+async function refreshAdmin(){
+  const pwd=sessionStorage.getItem('ddo_admin');if(pwd===null)return;
+  $('sbNote').textContent='Загрузка результатов из базы…';$('sbNote').className='sb-note';
+  await syncPending();
+  try{REMOTE=await fetchRemote(pwd);$('sbNote').textContent=`Онлайн-база подключена · обновлено ${new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`;$('sbNote').className='sb-note ok'}
+  catch(e){
+    if(e==='pwd'){logout();$('pwdErr').textContent='Неверный пароль';return}
+    $('sbNote').textContent=e==='setup'?'База Supabase не настроена (выполните supabase.sql) — показаны только результаты этого устройства.':'Нет связи с базой — показаны только результаты этого устройства.';$('sbNote').className='sb-note warn';
+  }
+  if(authed())renderAdmin();
+}
+async function login(){
+  const pwd=$('pwd').value;if(!pwd)return;
+  $('pwdErr').textContent='Проверка…';
+  try{REMOTE=await fetchRemote(pwd)}
+  catch(e){
+    if(e==='pwd'){$('pwdErr').textContent='Неверный пароль';$('pwd').select();return}
+    if(pwd!==ADMIN_PWD){$('pwdErr').textContent=e==='setup'?'База не настроена, а пароль не подходит':'Нет связи с базой';return}
+  }
+  sessionStorage.setItem('ddo_admin',pwd);$('pwd').value='';$('pwdErr').textContent='';openAdmin();
+}
+$('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function logout(){sessionStorage.removeItem('ddo_admin');REMOTE=null;openAdmin()}
+syncPending();
+
+const SHORT={survey56:'Анкета 5–6',org7:'Организатор',klimov:'Климов',abil8:'Способности',golom:'Карта интересов'};
+const normClass=k=>String(k||'').replace(/\s+/g,'').toUpperCase()||'—';
+const clsSort=(a,b)=>(parseInt(a)||99)-(parseInt(b)||99)||a.localeCompare(b,'ru');
+
+function schoolGroups(){
+  const groups={};
+  load().forEach(r=>{const k=schoolKey(r.school,r.city);(groups[k.key]||(groups[k.key]={...k,rows:[]})).rows.push(r)});
+  const list=Object.values(groups).sort((a,b)=>cmpSort(a.sort,b.sort));
+  // one spelling per city: the most frequent one («Ангрен» vs «Angren»)
+  const freq={};list.forEach(g=>g.rows.forEach(r=>{const c=normCity(r.city);if(c)((freq[g.cityKey]??={})[c]=(freq[g.cityKey][c]||0)+1)}));
+  list.forEach(g=>{const f=freq[g.cityKey];if(f){const best=Object.entries(f).sort((a,b)=>b[1]-a[1])[0][0];g.city='г. '+best;g.label=`${g.name} · ${g.city}`}});
+  // inside a school: one table per class + methodology
+  list.forEach(g=>{
+    const subs={};
+    g.rows.forEach(r=>{const cls=normClass(r.klass),k=cls+'|'+r.test;(subs[k]||(subs[k]={key:k,cls,test:r.test,rows:[]})).rows.push(r)});
+    g.subs=Object.values(subs).sort((a,b)=>clsSort(a.cls,b.cls)||ORDER.indexOf(a.test)-ORDER.indexOf(b.test));
+    g.subs.forEach(s=>s.rows.sort((a,b)=>a.fio.localeCompare(b.fio,'ru')||a.id-b.id));
+  });
+  return list;
+}
+function cityGroups(list){
+  const out=[];
+  list.forEach(g=>{let c=out.find(x=>x.cityKey===g.cityKey);if(!c)out.push(c={cityKey:g.cityKey,city:g.city,schools:[]});c.schools.push(g)});
+  return out;
+}
+
+/* search: every word must be found in name / class / school / city / test / result (Cyrillic or Latin) */
+function rowMatches(r,g,words){
+  const hay=[r.fio,r.klass,normClass(r.klass),g.name,g.city,TESTS[r.test].title,SHORT[r.test],summary(r)].join(' ').toLowerCase();
+  const tl=v=>translit(v).toLowerCase(),thay=tl(hay);
+  return words.every(w=>hay.includes(w)||thay.includes(tl(w)));
+}
+const DL_ICON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
+const jsArg=s=>esc(JSON.stringify(s));
+function renderAdmin(){
+  const all=schoolGroups();
+  if(!all.length){$('schools').innerHTML='<div class="glass empty">Пока нет результатов. Они появятся здесь, когда ученики пройдут тесты.</div>';$('adFound').textContent='';return}
+  const q=$('adSearch').value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+  const view=all.map(g=>({...g,subs:g.subs.map(s=>({...s,rows:words.length?s.rows.filter(r=>rowMatches(r,g,words)):s.rows})).filter(s=>s.rows.length)})).filter(g=>g.subs.length);
+  const nRows=view.reduce((a,g)=>a+g.subs.reduce((b,s)=>b+s.rows.length,0),0);
+  $('adFound').textContent=words.length?`Найдено: ${nRows} ${plural(nRows)} в ${view.length} ${view.length===1?'школе':'школах'}`:`Всего: ${nRows} ${plural(nRows)} · школ: ${view.length}`;
+  if(!view.length){$('schools').innerHTML='<div class="glass empty">По запросу «'+esc(q)+'» ничего не найдено.</div>';return}
+  $('schools').innerHTML=cityGroups(view).map(c=>{
+    const cn=c.schools.reduce((a,g)=>a+g.subs.reduce((b,s)=>b+s.rows.length,0),0);
+    return `<section class="city-block">
+    <div class="city-head"><div><h2>📍 ${esc(c.city.replace(/^г\. /,''))}</h2><span>${c.schools.length} ${c.schools.length===1?'школа':c.schools.length<5?'школы':'школ'} · ${cn} ${plural(cn)}</span></div>
+      <button class="btn small xl" onclick="downloadCity(${jsArg(c.cityKey)})" title="Все школы города, каждый класс и методика — отдельным листом">${DL_ICON}Отчёт по городу</button></div>
+    ${c.schools.map(g=>{const n=g.subs.reduce((b,s)=>b+s.rows.length,0);
+    return `<details class="school glass" ${words.length||view.length<=6?'open':''}><summary><span class="ic">${esc(g.ic)}</span><div><h3>${esc(g.name)}</h3><div class="city">📍 ${esc(g.city)}</div></div><span class="cnt">${n} ${plural(n)}</span>
+      <button class="btn small xl" onclick="event.preventDefault();event.stopPropagation();downloadSchool(${jsArg(g.key)})" title="Каждый класс и методика — отдельным листом">${DL_ICON}Отчёт по школе</button><span class="chev">›</span></summary>
+      ${g.subs.map(s=>`<div class="sub">
+        <div class="sub-head"><span class="cls">${esc(s.cls)}</span><div><b>${esc(TESTS[s.test].title)}</b><span>${s.rows.length} ${plural(s.rows.length)}</span></div>
+          <button class="btn ghost small dl" onclick="downloadSub(${jsArg(g.key)},${jsArg(s.key)})" title="Скачать Excel: ${esc(s.cls)} класс, ${esc(TESTS[s.test].title)}">${DL_ICON}Excel</button></div>
+        <div class="wrap"><table><thead><tr><th>№</th><th>Ученик</th><th>Результат</th><th>Дата</th></tr></thead><tbody>
+        ${s.rows.map((r,i)=>`<tr onclick="openStudent(${r.id})" tabindex="0" onkeydown="if(event.key==='Enter')openStudent(${r.id})">
+          <td class="n">${i+1}</td><td><b>${esc(r.fio)}</b></td><td><span class="pill">${esc(summary(r))}</span></td><td class="n">${fmtDate(r.date)}</td></tr>`).join('')}
+        </tbody></table></div></div>`).join('')}
+    </details>`}).join('')}</section>`}).join('');
+}
+
+/* ================= EXCEL REPORT ================= */
+const ANS_WORD={pair:{a:'А',b:'Б'},yn:{a:'Да',b:'Нет'},abc:{a:'Да',b:'Иногда',c:'Нет'}};
+function surveyCell(q,a){
+  if(!a)return'';
+  if(q.type==='multi'||q.type==='single'){
+    const items=a.sel.map(j=>q.o[j][1]).concat(a.other?['Другое: '+a.other]:[]);
+    return items.join(', ')+(a.follow?` (${a.follow})`:'');
+  }
+  return a.text.filter(Boolean).join(', ');
+}
+function sheetFor(g,s){
+  const t=TESTS[s.test],date=new Date().toLocaleDateString('ru-RU');
+  const head=['№','Фамилия и имя','Класс','Город','Школа','Дата','Время','Язык','Результат'];
+  const widths=[5,26,8,13,12,17,11,11,30];
+  const extraHead=[],extraW=[];
+  if(t.scales){t.scales.forEach(sc=>{extraHead.push(`${sc.name} (из ${s.test==='klimov'?8:5})`);extraW.push(13)})}
+  if(s.test==='org7'){extraHead.push('Баллы (из 20)','Уровень');extraW.push(11,40)}
+  if(s.test==='survey56')SURVEY.forEach((q,i)=>{extraHead.push(`${i+1}. ${q.ru}`);extraW.push(30)});
+  else for(let i=0;i<t.count;i++){extraHead.push('В'+(i+1));extraW.push(6)}
+  const rows=s.rows.map((r,n)=>{
+    const base=[n+1,r.fio,r.klass,g.city.replace(/^г\. /,''),g.name,fmtDate(r.date),r.durationSec?`${Math.floor(r.durationSec/60)} мин ${r.durationSec%60} с`:'',LANG_NAME[r.lang||'ru'],summary(r)];
+    const ex=[];
+    if(t.scales)t.scales.forEach((_,i)=>ex.push(r.scores?r.scores[i]:''));
+    if(s.test==='org7')ex.push(r.total,orgLevel(r.total));
+    if(s.test==='survey56')SURVEY.forEach((q,i)=>ex.push(surveyCell(q,r.answers&&r.answers[i])));
+    else for(let i=0;i<t.count;i++)ex.push(r.answers?(ANS_WORD[t.kind][r.answers[i]]||''):'');
+    return base.concat(ex);
+  });
+  return{name:`${s.cls} ${SHORT[s.test]}`,
+    title:`${g.city} · ${g.name} · ${s.cls} класс · ${t.title} — учеников: ${s.rows.length} (отчёт от ${date})`,
+    head:head.concat(extraHead),rows,widths:widths.concat(extraW)};
+}
+function saveBlob(blob,fname){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const today=()=>new Date().toISOString().slice(0,10);
+const cityName=c=>String(c).replace(/^г\. /,'');
+const findSchool=k=>schoolGroups().find(x=>x.key===k);
+function downloadSub(gk,sk){
+  const g=findSchool(gk),s=g&&g.subs.find(x=>x.key===sk);if(!s)return;
+  saveBlob(buildXlsx([sheetFor(g,s)]),`Otchet_${translit(cityName(g.city))}_${translit(g.name)}_${translit(s.cls)}_${s.test}_${today()}.xlsx`);
+}
+function downloadSchool(gk){
+  const g=findSchool(gk);if(!g)return;
+  saveBlob(buildXlsx(g.subs.map(s=>sheetFor(g,s))),`Otchet_${translit(cityName(g.city))}_${translit(g.name)}_${today()}.xlsx`);
+}
+function downloadCity(ck){
+  const schools=schoolGroups().filter(g=>g.cityKey===ck);if(!schools.length)return;
+  const sheets=[];
+  schools.forEach(g=>g.subs.forEach(s=>{const sh=sheetFor(g,s);const tag=/^\d+$/.test(String(g.ic))?'№'+g.ic:String(g.name).slice(0,8);sh.name=`${tag} ${sh.name}`;sheets.push(sh)}));
+  saveBlob(buildXlsx(sheets),`Otchet_${translit(cityName(schools[0].city))}_vse_shkoly_${today()}.xlsx`);
+}
+const TR={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
+const translit=s=>String(s).toLowerCase().split('').map(c=>TR[c]??c).join('').replace(/№/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').replace(/^./,c=>c.toUpperCase())||'Shkola';
+
+/* sheets: [{name,title,head,rows,widths}] → .xlsx Blob */
+function buildXlsx(sheets){
+  const x=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+  const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+  const cell=(v,r,c,s)=>typeof v==='number'?`<c r="${col(c)}${r}" s="${s}"><v>${v}</v></c>`:`<c r="${col(c)}${r}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  // unique, valid sheet names (max 31 chars)
+  const used=new Set();
+  sheets.forEach(sh=>{let base=(sh.name.replace(/[\[\]:*?\/\\']/g,'').trim()||'Лист').slice(0,31),n=base,i=2;
+    while(used.has(n.toLowerCase())){const suf=` (${i++})`;n=base.slice(0,31-suf.length)+suf}used.add(n.toLowerCase());sh.sheet=n});
+  const files={},ov=[],rels=[],wsList=[],defs=[];
+  sheets.forEach((sh,k)=>{
+    const last=col(sh.head.length-1),end=sh.rows.length+2;
+    let data=`<row r="1" ht="26" customHeight="1">${cell(sh.title,1,0,3)}</row>`;
+    data+=`<row r="2" ht="48" customHeight="1">${sh.head.map((h,c)=>cell(h,2,c,1)).join('')}</row>`;
+    sh.rows.forEach((row,i)=>{data+=`<row r="${i+3}">${row.map((v,c)=>cell(v,i+3,c,2)).join('')}</row>`});
+    files[`xl/worksheets/sheet${k+1}.xml`]=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetViews><sheetView workbookViewId="0"${k===0?' tabSelected="1"':''}><pane xSplit="2" ySplit="2" topLeftCell="C3" activePane="bottomRight" state="frozen"/></sheetView></sheetViews>
+<cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>
+<sheetData>${data}</sheetData><autoFilter ref="A2:${last}${end}"/><mergeCells count="1"><mergeCell ref="A1:${last}1"/></mergeCells></worksheet>`;
+    ov.push(`<Override PartName="/xl/worksheets/sheet${k+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+    rels.push(`<Relationship Id="rId${k+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${k+1}.xml"/>`);
+    wsList.push(`<sheet name="${x(sh.sheet)}" sheetId="${k+1}" r:id="rId${k+1}"/>`);
+    defs.push(`<definedName name="_xlnm._FilterDatabase" localSheetId="${k}" hidden="1">'${x(sh.sheet)}'!$A$2:$${last}$${end}</definedName>`);
+  });
+  const N=sheets.length;
+  files['[Content_Types].xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${ov.join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+  files['_rels/.rels']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  files['xl/workbook.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${wsList.join('')}</sheets><definedNames>${defs.join('')}</definedNames></workbook>`;
+  files['xl/_rels/workbook.xml.rels']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.join('')}<Relationship Id="rId${N+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  files['xl/styles.xml']=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts>
+<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF6366F1"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFD0D3E6"/></left><right style="thin"><color rgb="FFD0D3E6"/></right><top style="thin"><color rgb="FFD0D3E6"/></top><bottom style="thin"><color rgb="FFD0D3E6"/></bottom><diagonal/></border></borders>
+<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf></cellXfs>
+<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+  return new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+/* minimal ZIP writer (no compression) */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC_T[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){
+  const enc=new TextEncoder(),parts=[],central=[];let off=0;
+  for(const [n,content] of Object.entries(files)){
+    const name=enc.encode(n),data=enc.encode(content),crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30));
+    [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,0x21,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,name.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?lh.setUint32(o,v,true):lh.setUint16(o,v,true));
+    parts.push(new Uint8Array(lh.buffer),name,data);
+    const ch=new DataView(new ArrayBuffer(46));
+    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,0x21,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,name.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,s])=>s===4?ch.setUint32(o,v,true):ch.setUint16(o,v,true));
+    central.push(new Uint8Array(ch.buffer),name);
+    off+=30+name.length+data.length;
+  }
+  const cdSize=central.reduce((a,b)=>a+b.length,0),n=Object.keys(files).length;
+  const end=new DataView(new ArrayBuffer(22));
+  [[0,0x06054b50,4],[4,0,2],[6,0,2],[8,n,2],[10,n,2],[12,cdSize,4],[16,off,4],[20,0,2]].forEach(([o,v,s])=>s===4?end.setUint32(o,v,true):end.setUint16(o,v,true));
+  return new Blob([...parts,...central,new Uint8Array(end.buffer)]);
+}
+const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'результат':a>=2&&a<=4&&(b<10||b>=20)?'результата':'результатов'};
+
+function openStudent(id){
+  const r=load().find(x=>x.id===id);if(!r)return;
+  const t=TESTS[r.test],lang=r.lang||'ru',L=lang==='uz'?0:1;
+  $('mName').textContent=r.fio;
+  const dur=r.durationSec?` · ${Math.floor(r.durationSec/60)} мин ${r.durationSec%60} с`:'';
+  $('mMeta').textContent=`${r.klass} класс · ${schoolKey(r.school,r.city).label} · ${fmtDate(r.date)}${dur}`;
+  let h=`<h3>${t.title} <span style="color:var(--muted);font-weight:500;font-size:.9rem">· язык: ${LANG_NAME[lang]}</span></h3>`;
+  if(r.scores){
+    const top=topIdx(r.scores);
+    h+=`<p>Итог: <b>${top.map(i=>t.scales[i].name).join(' / ')}</b></p>
+      <div class="mini-scores">${t.scales.map((s,i)=>`<div class="ms ${top.includes(i)?'hi':''}"><b>${r.scores[i]} <small style="font-size:.7rem;color:var(--muted)">/ ${r.max}</small></b><span>${s.name}</span></div>`).join('')}</div>`;
+  }else if(r.test==='org7'){
+    h+=`<p>Итог: <b>${r.total} из 20</b> — ${orgLevel(r.total)}</p><div style="height:18px"></div>`;
+  }
+  h+='<h3>Все ответы</h3>';
+  if(!r.answers){h+='<p class="none">Ответы для этой записи не сохранились.</p>'}
+  else if(t.kind==='pair'){
+    h+='<div class="ans">'+KL_Q.map((q,i)=>{
+      const opt=(k,txt,lbl)=>{const pick=r.answers[i]===k,ty=SC_KL.find(s=>s.id===KL_TYPE_OF[(i+1)+k]);
+        return `<div class="c ${pick?'pick':''}"><span class="m">${pick?'✓':''}</span><span><b>${lbl}.</b> ${esc(txt)}</span><span class="ty" title="${ty.name}">${ty.s}</span></div>`};
+      return `<div class="qa"><div class="qn">Вопрос ${i+1}</div>${opt('a',q[0],'А')}${opt('b',q[1],'Б')}</div>`}).join('')+'</div>';
+  }else if(t.kind==='yn'||t.kind==='abc'){
+    const words=t.kind==='yn'?(lang==='uz'?YN.uzc:YN.ru):t.opts[lang];
+    h+='<div class="ans">'+r.answers.map((a,i)=>{
+      const j='abc'.indexOf(a),cls=t.kind==='yn'?(a==='a'?'yes':'no'):['yes','mid','no'][j];
+      let side='';
+      if(t.kind==='yn')side=`<span class="ty" title="${t.scales[t.scaleOf(i)].name}">${t.scales[t.scaleOf(i)].s}</span>`;
+      else{const pt=ORG_YES.includes(i+1)?a==='a':a==='c';side=`<span class="ty">${pt?'+1 балл':'0'}</span>`}
+      return `<div class="qa"><div class="qn">Вопрос ${i+1}</div><div class="yn"><span class="q">${esc(t.q(i,lang))}</span><span class="a ${cls}">${esc(words[j])}</span>${side}</div></div>`}).join('')+'</div>';
+  }else{
+    h+='<div class="ans">'+SURVEY.map((q,i)=>{
+      const a=r.answers[i];let body='';
+      if(q.type==='multi'||q.type==='single'){
+        const items=a.sel.map(j=>q.o[j][L]).concat(a.other?[OTHER[lang]+': '+a.other]:[]);
+        body=items.length?`<div class="sel-list">${items.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'<span class="none">—</span>';
+        if(q.follow&&a.follow)body+=`<div class="txt" style="margin-top:8px"><span style="color:var(--muted)">${esc(q.follow[lang])}</span> ${esc(a.follow)}</div>`;
+      }else{const tx=a.text.filter(Boolean);body=tx.length?`<div class="txt">${tx.map(esc).join(q.type==='text3'?'\n':'')}</div>`:'<span class="none">Нет ответа</span>'}
+      return `<div class="qa"><div class="qn">Вопрос ${i+1}</div><div style="font-size:.95rem;margin-bottom:8px">${esc(q[lang])}</div>${body}</div>`}).join('')+'</div>';
+  }
+  $('mBody').innerHTML=h;
+  $('modal').classList.add('on');document.body.style.overflow='hidden';
+}
+function closeModal(){$('modal').classList.remove('on');document.body.style.overflow=''}
+
+/* ================= ABOUT ================= */
+$('aboutList').innerHTML=ORDER.map(id=>{const t=TESTS[id];return `<li><b>${t.grades.length>2?t.grades[0]+'–'+t.grades.at(-1):t.grades.join('–')}</b><div><strong>${t.title}</strong><span>${t.desc} ${t.count} вопросов.</span></div></li>`}).join('');
+
+/* ================= KEYBOARD ================= */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('modal').classList.contains('on'))return closeModal();
+  if(!$('v-test').classList.contains('on')||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  const t=TESTS[S.test],k=e.key.toLowerCase();
+  if(e.key==='ArrowLeft')return back();
+  if(t.kind==='pair'){if(['a','а','1','f'].includes(k))choose('a');else if(['b','б','2',','].includes(k))choose('b');return}
+  const n=parseInt(k);if(n>=1&&n<=optionsFor(t,S.i).length)choose('abc'[n-1]);
+});
+['fio','letter','school','city'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')start()}));
+
+/* ================= SPACE: stars ================= */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('stars'),ctx=cv.getContext('2d');let W,H,stars=[],shoot=null;
+function sizeCanvas(){
+  const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(W*H/5000);
+  stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,a:Math.random()*Math.PI*2,s:Math.random()*.02+.005,
+    c:Math.random()<.15?(Math.random()<.5?'196,181,253':'125,211,252'):'255,255,255',v:Math.random()*.08+.01}));
+}
+function drawStars(){
+  ctx.clearRect(0,0,W,H);
+  for(const s of stars){
+    if(!reduce){s.a+=s.s;s.x-=s.v;if(s.x<0)s.x=W}
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(${s.c},${.35+Math.sin(s.a)*.35+.3})`;ctx.fill();
+  }
+  if(!reduce){
+    if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0};
+    if(shoot){shoot.l+=14;const len=120,x=shoot.x-shoot.l,y=shoot.y+shoot.l*.45;
+      const g=ctx.createLinearGradient(x,y,x+len,y-len*.45);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+len,y-len*.45);ctx.stroke();
+      if(shoot.l>W*.7)shoot=null}
+  }
+}
+
+/* ================= SPACE: astronaut ================= */
+const astro=$('astro');
+const A={x:80,y:140,vx:1.6,vy:1.15,rot:0,vr:.35};
+function stepAstro(dt){
+  const w=astro.offsetWidth,h=astro.offsetHeight;
+  A.x+=A.vx*dt;A.y+=A.vy*dt;A.rot+=A.vr*dt;
+  let hit=false;
+  if(A.x<=0){A.x=0;A.vx=Math.abs(A.vx);hit=true}
+  if(A.x+w>=W){A.x=W-w;A.vx=-Math.abs(A.vx);hit=true}
+  if(A.y<=0){A.y=0;A.vy=Math.abs(A.vy);hit=true}
+  if(A.y+h>=H){A.y=H-h;A.vy=-Math.abs(A.vy);hit=true}
+  if(hit){
+    A.vr=-(A.vr>0?1:-1)*(.25+Math.random()*.5);
+    A.vx*=.95+Math.random()*.1;A.vy*=.95+Math.random()*.1;
+    const sp=Math.hypot(A.vx,A.vy);if(sp<1.4||sp>2.6){A.vx*=2/sp;A.vy*=2/sp}
+    astro.classList.add('bump');setTimeout(()=>astro.classList.remove('bump'),180);
+  }
+  astro.style.transform=`translate(${A.x}px,${A.y}px) rotate(${A.rot}deg)`;
+}
+let last=performance.now();
+function loop(t){const dt=Math.min((t-last)/16.67,3);last=t;drawStars();if(!reduce)stepAstro(dt);requestAnimationFrame(loop)}
+addEventListener('resize',sizeCanvas);
+sizeCanvas();
+if(reduce)astro.style.transform='translate(40px,120px) rotate(-12deg)';
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
