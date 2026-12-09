@@ -175,6 +175,7 @@ h3{font-size:1.1rem;margin-bottom:10px}
 /* ===== admin ===== */
 .login{max-width:420px;margin:40px auto 0;text-align:center}
 .login .field{text-align:left;margin:22px 0 16px}
+.wait-ring{width:46px;height:46px;margin:8px auto 14px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#a78bfa;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .sb-note{font-size:.85rem;color:var(--muted);margin:0 0 6px}.sb-note.ok{color:#86efac}.sb-note.warn{color:#fcd34d}
 .err-msg{color:#fca5a5;font-size:.88rem;min-height:1.3em;margin-bottom:10px}
 .admin-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -375,9 +376,16 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
       <div class="eyebrow">✦ Вход для педагога</div>
       <h2>Админ-панель</h2>
       <p style="color:var(--muted)">Введите пароль, чтобы увидеть результаты учеников.</p>
+      <div id="adm-form">
       <div class="field"><label for="pwd">Пароль</label><input id="pwd" type="password" autocomplete="current-password" placeholder="••••••"></div>
       <div class="err-msg" id="pwdErr"></div>
       <button class="btn" style="width:100%" onclick="login()">Войти <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+      <div id="adm-wait" style="display:none;text-align:center">
+        <div class="wait-ring" aria-hidden="true"></div>
+        <p id="waitMsg" role="status" style="color:var(--muted)"></p>
+        <button class="btn ghost small" onclick="cancelWait()">Отмена</button>
+      </div>
     </div>
     <div id="adm-body" style="display:none">
       <div class="admin-head">
@@ -531,7 +539,7 @@ const TESTS={
 const ORDER=['survey56','org7','klimov','abil8','golom'];
 
 /* ================= HELPERS ================= */
-const STORE='ddo_results',ADMIN_PWD='admin';
+const STORE='ddo_results',ADMIN_EMAIL='smartlabai@mail.ru';
 /* ================= SUPABASE ================= */
 const SB_URL='https://vbmziwmbaaeuurubbviv.supabase.co',SB_KEY='sb_publishable_s94D8HgNNi-iHW29-wIoxQ_FtfI2OLz';
 const SB_H={apikey:SB_KEY,'Content-Type':'application/json'};
@@ -549,11 +557,16 @@ async function syncPending(){ // send results saved on this device that have not
     }
   }catch(e){}finally{syncing=false}
 }
-async function fetchRemote(pwd){ // all results from every device; throws 'pwd' / 'setup' / 'net'
+const FN_URL=SB_URL+'/functions/v1/admin-login';
+async function fn(body){ // call the admin-login Edge Function
+  let res;try{res=await fetch(FN_URL,{method:'POST',headers:SB_H,body:JSON.stringify(body)})}catch(e){return{status:0,j:{}}}
+  return{status:res.status,j:await res.json().catch(()=>({}))};
+}
+async function fetchRemote(token){ // all results from every device; throws 'pwd' (token not approved / expired) / 'setup' / 'net'
   const out=[];
   for(let off=0;;off+=1000){
     let res;
-    try{res=await fetch(`${SB_URL}/rest/v1/rpc/admin_results?offset=${off}&limit=1000`,{method:'POST',headers:SB_H,body:JSON.stringify({p_pwd:pwd})})}
+    try{res=await fetch(`${SB_URL}/rest/v1/rpc/admin_results?offset=${off}&limit=1000`,{method:'POST',headers:SB_H,body:JSON.stringify({p_token:token})})}
     catch(e){throw 'net'}
     if(!res.ok){const j=await res.json().catch(()=>({}));throw j.code==='28P01'?'pwd':(res.status===404||j.code==='PGRST202')?'setup':'net'}
     const rows=await res.json();out.push(...rows);
@@ -799,25 +812,42 @@ function openAdmin(){
   if(authed()){renderAdmin();refreshAdmin()}else setTimeout(()=>$('pwd').focus(),50);
 }
 async function refreshAdmin(){
-  const pwd=sessionStorage.getItem('ddo_admin');if(pwd===null)return;
+  const pwd=sessionStorage.getItem('ddo_admin');if(pwd===null)return; // here: approved session token
   $('sbNote').textContent='Загрузка результатов из базы…';$('sbNote').className='sb-note';
   await syncPending();
   try{REMOTE=await fetchRemote(pwd);$('sbNote').textContent=`Онлайн-база подключена · обновлено ${new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}`;$('sbNote').className='sb-note ok'}
   catch(e){
-    if(e==='pwd'){logout();$('pwdErr').textContent='Неверный пароль';return}
+    if(e==='pwd'){logout();$('pwdErr').textContent='Сессия истекла — войдите заново';return}
     $('sbNote').textContent=e==='setup'?'База Supabase не настроена (выполните supabase.sql) — показаны только результаты этого устройства.':'Нет связи с базой — показаны только результаты этого устройства.';$('sbNote').className='sb-note warn';
   }
   if(authed())renderAdmin();
 }
+let WAIT=null;
+function showWait(on,msg){
+  $('adm-form').style.display=on?'none':'block';$('adm-wait').style.display=on?'block':'none';
+  if(msg)$('waitMsg').textContent=msg;
+}
+function cancelWait(){WAIT=null;showWait(false);$('pwdErr').textContent=''}
 async function login(){
-  const pwd=$('pwd').value;if(!pwd)return;
+  const pwd=$('pwd').value;if(!pwd||WAIT)return;
   $('pwdErr').textContent='Проверка…';
-  try{REMOTE=await fetchRemote(pwd)}
-  catch(e){
-    if(e==='pwd'){$('pwdErr').textContent='Неверный пароль';$('pwd').select();return}
-    if(pwd!==ADMIN_PWD){$('pwdErr').textContent=e==='setup'?'База не настроена, а пароль не подходит':'Нет связи с базой';return}
+  const {status,j}=await fn({action:'request',pwd});
+  if(status!==200){
+    $('pwdErr').textContent=status===401?'Неверный пароль':status===429?'Слишком много попыток. Подождите 10 минут.':
+      status===0?'Нет связи с сервером':j.error==='mail'?'Не удалось отправить письмо: '+(j.detail||''):'Сервер не настроен (Edge Function admin-login)';
+    if(status===401)$('pwd').select();return;
   }
-  sessionStorage.setItem('ddo_admin',pwd);$('pwd').value='';$('pwdErr').textContent='';openAdmin();
+  $('pwd').value='';$('pwdErr').textContent='';
+  const me=WAIT={id:j.id,poll:j.poll};
+  showWait(true,`Письмо отправлено на ${ADMIN_EMAIL}. Вход откроется, как только администратор нажмёт «Разрешить».`);
+  while(WAIT===me){
+    await new Promise(r=>setTimeout(r,3000));if(WAIT!==me)return;
+    const {status:st,j:p}=await fn({action:'poll',id:me.id,poll:me.poll});
+    if(st!==200)continue; // network hiccup — keep waiting
+    if(p.status==='approved'){WAIT=null;showWait(false);sessionStorage.setItem('ddo_admin',p.token);openAdmin();return}
+    if(p.status==='denied'){WAIT=null;showWait(false);go('intro');return}
+    if(p.status==='expired'){WAIT=null;showWait(false);$('pwdErr').textContent='Время ожидания истекло (15 минут). Попробуйте снова.';return}
+  }
 }
 $('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function logout(){sessionStorage.removeItem('ddo_admin');REMOTE=null;openAdmin()}
