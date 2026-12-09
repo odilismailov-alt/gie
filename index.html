@@ -35,7 +35,10 @@ button,input,textarea{font:inherit;color:inherit}
 .nav{display:flex;justify-content:space-between;align-items:center;max-width:860px;width:100%;margin:0 auto;padding:22px 24px 0}
 .logo{font-weight:700;background:none;border:0;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:1.02rem}
 .logo i{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px #8b5cf6;display:inline-block}
-.nav-links{display:flex;gap:6px}
+.nav-links{display:flex;gap:6px;align-items:center}
+#langSw{margin-left:6px}#langSw button{padding:5px 11px}
+.link{white-space:nowrap}
+@media(max-width:560px){.nav{flex-wrap:wrap;gap:8px 12px;padding-top:16px}.nav-links{flex-wrap:wrap;gap:2px}.nav .link{padding:6px 9px;font-size:.85rem}#langSw{margin-left:auto}}
 .link{background:none;border:1px solid transparent;color:var(--muted);cursor:pointer;font-size:.9rem;padding:7px 14px;border-radius:999px;transition:all .2s}
 .link:hover{color:var(--ink);border-color:var(--line);background:var(--glass)}
 
@@ -296,6 +299,7 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
   <div class="nav-links">
     <button class="link" onclick="go('about')">О тестах</button>
     <button class="link" onclick="go('admin')">Админ-панель</button>
+    <div class="seg" id="langSw" role="group" aria-label="Язык / Til"><button data-l="ru" onclick="setUI('ru')">RU</button><button data-l="uz" onclick="setUI('uz')">UZ</button></div>
   </div>
 </nav>
 
@@ -333,7 +337,7 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
   <section class="view" id="v-test">
     <div class="top">
       <span>Вопрос <b id="qnum">1</b> из <b id="qtotal">20</b></span>
-      <div class="top-r"><div class="seg" id="seg1"></div><button class="link" onclick="if(confirm('Прервать тест? Ответы не сохранятся.'))exitTest()">Выйти</button></div>
+      <div class="top-r"><div class="seg" id="seg1"></div><button class="link" onclick="if(confirm(T('Прервать тест? Ответы не сохранятся.')))exitTest()">Выйти</button></div>
     </div>
     <div class="bar"><i id="bar"></i></div>
     <div class="ttitle" id="ttitle"></div>
@@ -349,7 +353,7 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
   <section class="view" id="v-survey">
     <div class="top">
       <span id="stitle"></span>
-      <div class="top-r"><div class="seg" id="seg2"></div><button class="link" onclick="if(confirm('Прервать анкету? Ответы не сохранятся.'))exitTest()">Выйти</button></div>
+      <div class="top-r"><div class="seg" id="seg2"></div><button class="link" onclick="if(confirm(T('Прервать анкету? Ответы не сохранятся.')))exitTest()">Выйти</button></div>
     </div>
     <p class="hint" id="sinstr" style="margin-bottom:22px"></p>
     <div id="sbody"></div>
@@ -431,7 +435,7 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
 
 <script>
 /* ================= DATA FROM DOCUMENTS ================= */
-const DOC={"g9":{"uz":["Математика ва физика соҳасидаги янгиликлардан хабардор бўлиш.","Ўсимликлар ва ҳайвонлар ҳаёти ҳақида кўрсатувлар томоша қилиш.","Электр асбоб-ускуналарининг тузилишига қизиқиш.","Техникага оид илмий-оммабоп журналларни ўқиш.","Турли миллатга мансуб инсонларнинг турмуш тарзига қизиқиш.","Театр, концерт ва кўргазмаларга бориб туриш.","Мамлакатимиз ва чет давлатлардаги воқеа-ҳодисаларга қизиқиш.","Тиббиёт ходимларининг фаолиятига қизиқиш.","Уйда, мактабда ва синфда саранжом-саришталикка риоя қилиш.","Уруш воқеалари ва жанглар тарихи ҳақида китоблар ўқиш, филъмлар томоша қилиш.","Математик масалаларни ечиш.","Кимё ва биология соҳасидаги янгиликларга қизиқиш.","Маиший электротехника асбобларини таъмирлаш.","Фан-техника ютуқларига оид кўргазмаларга бориб туриш.","Ўрганилмаган (кашф этилган лекин тўлиқ ўрганилмаган) жойларда бўлиш. Саёҳатларга бориш.","Янги китоблар, филъмлар ҳамда концертлар ҳақидаги мақолаларни ўқиш.","Мактабдаги жамоат ишларида фаол қатнашиш.","Синфдошларига ўқув материалларини ўзлаштиришга кўмаклашиш.","Уй рўзғор ишларини мустақил бажариш.","Кун тартибига, соғлом турмуш тарзига риоя қилиш.","Физикадан тажриба ўтказиш.","Ҳайвонларни ва ўсимликларни парвариш қилиш.","Электроника ва радиотехника соҳасига оид адабиётларни ўқиш.","Соат механизмларини ва велосипед қисмларини йиғиш ва таъмирлаш.","Тошлар ва минераллардан коллекция тўплаш.","Шер, эртак ва ҳикоялар ёзиш, кундалик юритиш.","Таниқли сиёсатшунослар ҳаёти ва ижодига қизиқиш, тарихий китобларни ўқиш.","Кичик ёшдаги ўқувчиларни дарс тайёрлашига ёрдамлашиш, улар билан ўйнаш.","Озиқ-овқат маҳсулотларини сотиб олиш, сарф-харажатларни ҳисоблаш.","Ҳарбий ўйинлар ўйнаш.","Дарсдан ташқари физика ва математика фанларидан қўшимча шуғулланиш.","Табиат ҳодисаларини тушунтириш ва изоҳлаш.","Компъютер қисмларини йиғиш ва таъмирлаш.","Компютерда чизмалар, схемалар, графиклар чизиш.","Геологик ва географик экспедесияларда иштирок этиш.","Ўқиган китоблари ва кўрган филъмлар ҳақида дўстларига сўзлаб бериш.","Мамлакатимиз ва чет давлатлардаги сиёсий воқеаларни кузатиш.","Ёш болалар ва яқинлари бемор бўлганда уларни парваришлаш.","Даромад келтирадиган бизнес-режаларни тузиш.","Жисмоний тарбия ва спорт билан шуғулланиш.","Физика-математика фан олимпиадаларида қатнашиш.","Кимё ва биологиядан лаборатория тажрибаларини ўтказиш.","Электр асбоб-ускуналарнинг ишлаш тартибини тушуниш.","Турли механизмларнинг қай йўсинда ишлашига қизиқиш.","Географик ва геологик хариталар билан ишлаш.","Саҳна кўринишлари ва концертларда иштирок этиш.","Бошқа давлатларнинг сиёсати ва иқтисодиётига қизиқиш.","Инсонларнинг хулқ-атвори ва организминиг тузилишини ўрганиш.","Оила бюджетини режалаштиришда иштирок этиш.","Спорт мусобақаларида қатнашиш."],"ru":["Узнавать об открытиях в области физики и математики.","Смотреть передачи о жизни растений и животных.","Выяснять устройство электроприборов.","Читать научно-популярные технические журналы.","Смотреть передачи о жизни людей в разных странах.","Бывать на выставках, концертах, спектаклях.","Обсуждать и анализировать события в стране и за рубежом.","Наблюдать за работой медсестры, врача.","Создавать уют и порядок в доме, классе, школе.","Читать книги и смотреть фильмы о войнах и сражениях.","Заниматься математическими расчетами и вычислениями.","Узнавать об открытиях в области химии и биологии.","Ремонтировать бытовые электроприборы.","Посещать технические выставки, знакомиться с достижениями науки и техники.","Ходить в походы, бывать в новых неизведанных местах.","Читать отзывы и статьи о книгах, фильмах, концертах.","Участвовать в общественной жизни школы, города.","Объяснять одноклассникам учебный материал.","Самостоятельно выполнять работу по хозяйству.","Соблюдать режим, вести здоровый образ жизни.","Проводить опыты по физике.","Ухаживать за животными растениями.","Читать статьи об электронике и радиотехнике.","Собирать и ремонтировать часы, замки, велосипеды.","Коллекционировать камни, минералы.","Вести дневник, сочинять стихи и рассказы.","Читать биографии известных политиков, книги по истории.","Играть с детьми, помогать делать уроки младшим.","Закупать продукты для дома, вести учет расходов.","Участвовать в военных играх, походах.","Заниматься физикой и математикой сверх школьной программы.","Замечать и объяснять природные явления.","Собирать и ремонтировать компьютеры.","Строить чертежи, схемы, графики, в том числе на компьютере.","Участвовать в географических, геологических экспедициях.","Рассказывать друзьям о прочитанных книгах, увиденных фильмах и спектаклях.","Следить за политической жизнью в стране и за рубежом.","Ухаживать за маленькими детьми или близкими, если они заболели.","Искать и находить способы зарабатывания денег.","Заниматься физической культурой и спортом.","Участвовать в физико-математических олимпиадах.","Выполнять лабораторные опыты по химии и биологии.","Разбираться в принципах работы электроприборов.","Разбираться в принципах работы различных механизмов.","«Читать» географические и геологические карты.","Участвовать в спектаклях, концертах.","Изучать политику и экономику других стран.","Изучать причины поведения людей, строение человеческого организма.","Вкладывать заработанные деньги в домашний бюджет.","Участвовать в спортивных соревнованиях."]},"g8":{"uz":["Узоқ вақт ҳаракатли ўйинлар ўйнаш?","Ҳар-хил ўйинларни ўйлаб топиш?","Шашка, шахмат ўйнаш?","Ичида нима борлигини билиш учун ўйинчоқларни синдириш?","Шеър ўқиш ёки қўшиқ айтиш?","Бегоналар билан гаплашиш ёки саволлар бериш?","Мусиқа тинглаш ва рақсга тушиш?","Расм чизиш ёки бошқалар чизаётганда томоша қилиш?","Эртак тинглаш, ўзинг эртак ёки воқеалар ўйлаб топиш?","Жисмоний тарбия дарсларида ёки спорт мактабларида, сексияларда шуғулланиш ?","Ўз ихтиёринг билан бирор бир ишни ташкиллаштириш масъулиятини олиш?","Математик вазифаларни ечишда болаларга ёрдам бериш?","Буюк кашфиётлар ҳақида ўқиш?","Бадиий ҳаваскорлик тўгаракларида қатнашиш?","Муаммоларни ҳал қилишда одамларга ёрдам бериш?","Санъат ҳақида бирор бир янгиликларни ўқиш ёки билиш?","Тасвирий санъат тўгаракларида шуғулланиш?","Эркин мавзуда иншо ёзиш?","Спорт мусобақаларида қатнашишдан?","Одамларга ишни тақсимлаб бериш малаканг борлигидан?","Мураккаб математик масалаларни еча олишингдан?","Электр ва радио асбобларни тузата олишингдан?","Саҳнада ўзингни эркин тута олишингдан?","Одамлар билан мулоқот қилишингдан?","Янги мусиқий асбоблар ва мусиқа асарлари билан танишлигингдан?","Бадиий кўргазмаларга ташриф буюрганингда?","Бирор бир кўрган ёки ўқиган воқеалардан?","Узоқ муддатли жисмоний машқлар?","Сенинг ташаббусинг ва қатъиятлигинг талаб қиланадиган ишлар?","Математик топишмоқларни эчиш?","Бирор-бир буюмнинг моделини тайёрлаш?","Спектаклни саҳналаштиришда иштирок этиш?","Одамларга ёрдам бериш, ҳамдард бўлиш?","Бирор-бир мусиқа асбобини чалиш?","Қалам ёки бўёқларда расм чизиш?","Шеър, ҳикоя ёзиш ёки кундалик юритиш?","Спорт ёки жисмоний меҳнат билан?","Ғайрат билан меҳнат қилиш?","Чизмачилик билан шуғулланиш ёки шахмат ўйнаш?","Механизм ва асбоблар билан ишлаш?","Беморлар, ўзингдан кичиклар ҳақида ғамҳўрлик қилиш?","Севимли китоб қаҳрамонлари тақдири ҳақида ўйлаш?","Мусиқий асарларни ижро этиш?","Расм чизиш, лойдан бирор бир нарса ясаш?","Маъруза қилишга тайёрланиш?"],"ru":["Играть подвижные игры?","Придумывать разные игры?","Играеть в шахматы, шашки,","Разбивать игрушки, чтобы узнать, что внутри?","Читать стихи или петь?","Разговаривать с незнакомцами или задавать вопросы?","Слушать музыку и танцевать?","Рисовать или смотреть, как рисуют другие?","Слушать сказку, придумывать свою сказку или рассказ?","Заниматься в классах физкультуры или спортшколах, секциях?","Взять на себя ответственность за организацию бизнеса на общественных началах?","Помогать детям решать математические задачи?","Читать о великих открытиях?","Участвовать в кружках художественной самодеятельности?","Помогать людям решать проблемы?","Читать или узнавать новости об искусстве?","Заниматься в кружках изящных искусств?","Писать эссе на свободную  тему?","От участия в спортивных соревнованиях?","Потому что у вас есть возможность распределять работу людям?","Можешь решать сложные математические задачи?","Можешь отремонтировать электрическое и радиооборудование?","От способности чувствовать себя свободно на сцене?","От общения с людьми?","Много знаешь о музыкальных инструментах и музыкальных произведениях?","От посещения художественных выставок?","От разных событиях которые видели или читали?","Долгосрочные упражнения?","Вещи, требующие вашей инициативы и настойчивости?","Решать математические головоломки?","Изготовление модели предмета?","Участвовать в постановке спектакля?","Помогать людям, сопереживать?","Играть на каком-нибудь музыкальном инструменте?","Рисование карандашами или красками?","Поэзия, написание рассказов или ведение дневника?","Спорт или физический труд?","Работать усердно?","Рисовать или играть в шахматы?","Работать с механизмами и инструментами?","Забота о малышах и уход за больными?","Задумываться о судьбах любимых книжных героев?","Исполнять музыкальные произведения?","Рисование, лепка из глины?","Подготовка к выступлению с докладом?"],"huz":{"0":"Болалигингдан сен жуда яхши кўриб бажарадиган ишларинг:","9":"Сенга ҳозир ёқадими:","18":"Катта қониқиш ҳосил қиласанми:","27":"Сени кўпроқ жалб этади:","36":"Сенга узоқ вақт шуғулланиш ёқади:"},"hru":{"0":"Чем вы любили заниматься в детстве:","9":"Тебе это нравится сейчас:","18":"Вы очень довольны:","27":"Что вас привлекает больше всего:","36":"Вас долго привлекает:"}},"g7":{"uz":["O‘rtoqlaringiz har doim ham sizning fikringizga qo‘shilishadimi?","Turli vaziyatlardan chiqish yo‘llarini topa olasizmi?","Sizga jamoatchilik ishlari bilan shug‘ullanish yoqadimi?","Agar maqsadlaringizni amalga oshirish yo‘lida qiyinchilikka duch kelsangiz ulardan voz kechasizmi?","Siz har xil o‘yin va xursandchilik tadbirlarini o‘ylab topishni va tashkil etishni yoqtirasizmi?","Siz ko‘p hollarda bugun bajarilishi kerak bo‘lgan ishlarni boshqa kunga ko‘chirasizmi","Siz o‘rtoqlaringiz uchun turli qiziqarli tadbirlarni tashkil eta olasizmi","Sizni o‘rtoqlaringiz bilan kelishmay qolishingiz ularning bergan va’dalarini bajarmasligi oqibatida bo‘lmasligi rostmi","Siz ko‘p hollarda topshiriqlarni bajarishda tashabbus ko‘rsatasizmi","Notanish vaziyatlarga yaxshi ko‘nikib ketmasligingiz rostmi","Boshlagan ishingizni tugata olmasangiz asabiylashasizmi","O‘rtoqlaringiz bilan ko‘p muloqot sizni charchatib qo‘yishi rostmi","O‘rtoqlaringiz uchun ularga tegishli muammollarni yechishda ko‘pincha tashabbus ko‘rsatasizmi","O‘zingizni haqligingizni isbotlash siz uchun unchalik muhim emasmi","Maktabdagi (sinfdagi) jamoat ishlarida qatnashasizmi","Agar do‘stlaringiz tomonidan Sizning fikringiz yoki qaroringiz qabul qilinmasa ularni himoya qilishga harakat qilmasligingiz rostmi","O‘rtoqlaringiz uchun har xil tadbirlarni tashkil etish uchun chin dildan kirishasizmi","Uchrashuvlarga siz ko‘pincha kechikasizmi","Siz ko‘pincha hammaning diqqat markazida bo‘lasizmi","Siz o‘zingizni notanish jamoada noqulay tutishingiz rostmi"],"ru":["Ваши друзья с вами всегда согласны?","Можете ли вы найти выход из разных ситуаций?","Вам нравится общественная работа?","Если у вас возникнут трудности с достижением ваших целей, откажетесь ли вы от них?","Вам нравится организовывать различные игры и веселые мероприятия?","Часто ли вы переносите работу, которую необходимо выполнить сегодня","Можете ли вы организовать различные веселые мероприятия для своих друзей","Правда ли, что ваше несогласие с друзьями не связано с тем, что они не выполняют своих обещаний","Вы часто проявляете инициативу при выполнении заданий","Правда ли, что вы не привыкли к незнакомым ситуациям","Вы расстроены, если не можете закончить то, что начали?","Правда ли, что общение с друзьями может быть утомительным?","Вы часто проявляете инициативу для решения проблем своих друзей","Разве тебе не важно доказать, что ты прав?","Участвуете ли вы в школьных (классных) общественных работах","Правда ли, что вы не пытаетесь защитить своих друзей, если они не согласны с вами?","Вы действительно хотите организовать различные мероприятия для своих друзей","Вы часто опаздываете на встречи","Вы часто в центре внимания","Правда ли, что вы чувствуете себя некомфортно в незнакомой среде"]}};
+const DOC={"g9": {"uz": ["Matematika va fizika sohasidagi yangiliklardan xabardor bo‘lish.", "O‘simliklar va hayvonlar hayoti haqida ko‘rsatuvlar tomosha qilish.", "Elektr asbob-uskunalarining tuzilishiga qiziqish.", "Texnikaga oid ilmiy-ommabop jurnallarni o‘qish.", "Turli millatga mansub insonlarning turmush tarziga qiziqish.", "Teatr, konsert va ko‘rgazmalarga borib turish.", "Mamlakatimiz va chet davlatlardagi voqea-hodisalarga qiziqish.", "Tibbiyot xodimlarining faoliyatiga qiziqish.", "Uyda, maktabda va sinfda saranjom-sarishtalikka rioya qilish.", "Urush voqealari va janglar tarixi haqida kitoblar o‘qish, filmlar tomosha qilish.", "Matematik masalalarni yechish.", "Kimyo va biologiya sohasidagi yangiliklarga qiziqish.", "Maishiy elektrotexnika asboblarini ta’mirlash.", "Fan-texnika yutuqlariga oid ko‘rgazmalarga borib turish.", "O‘rganilmagan (kashf etilgan lekin to‘liq o‘rganilmagan) joylarda bo‘lish. Sayohatlarga borish.", "Yangi kitoblar, filmlar hamda konsertlar haqidagi maqolalarni o‘qish.", "Maktabdagi jamoat ishlarida faol qatnashish.", "Sinfdoshlariga o‘quv materiallarini o‘zlashtirishga ko‘maklashish.", "Uy ro‘zg‘or ishlarini mustaqil bajarish.", "Kun tartibiga, sog‘lom turmush tarziga rioya qilish.", "Fizikadan tajriba o‘tkazish.", "Hayvonlarni va o‘simliklarni parvarish qilish.", "Elektronika va radiotexnika sohasiga oid adabiyotlarni o‘qish.", "Soat mexanizmlarini va velosiped qismlarini yig‘ish va ta’mirlash.", "Toshlar va minerallardan kolleksiya to‘plash.", "She’r, ertak va hikoyalar yozish, kundalik yuritish.", "Taniqli siyosatshunoslar hayoti va ijodiga qiziqish, tarixiy kitoblarni o‘qish.", "Kichik yoshdagi o‘quvchilarni dars tayyorlashiga yordamlashish, ular bilan o‘ynash.", "Oziq-ovqat mahsulotlarini sotib olish, sarf-xarajatlarni hisoblash.", "Harbiy o‘yinlar o‘ynash.", "Darsdan tashqari fizika va matematika fanlaridan qo‘shimcha shug‘ullanish.", "Tabiat hodisalarini tushuntirish va izohlash.", "Kompyuter qismlarini yig‘ish va ta’mirlash.", "Kompyuterda chizmalar, sxemalar, grafiklar chizish.", "Geologik va geografik ekspeditsiyalarda ishtirok etish.", "O‘qigan kitoblari va ko‘rgan filmlar haqida do‘stlariga so‘zlab berish.", "Mamlakatimiz va chet davlatlardagi siyosiy voqealarni kuzatish.", "Yosh bolalar va yaqinlari bemor bo‘lganda ularni parvarishlash.", "Daromad keltiradigan biznes-rejalarni tuzish.", "Jismoniy tarbiya va sport bilan shug‘ullanish.", "Fizika-matematika fan olimpiadalarida qatnashish.", "Kimyo va biologiyadan laboratoriya tajribalarini o‘tkazish.", "Elektr asbob-uskunalarning ishlash tartibini tushunish.", "Turli mexanizmlarning qay yo‘sinda ishlashiga qiziqish.", "Geografik va geologik xaritalar bilan ishlash.", "Sahna ko‘rinishlari va konsertlarda ishtirok etish.", "Boshqa davlatlarning siyosati va iqtisodiyotiga qiziqish.", "Insonlarning xulq-atvori va organizmining tuzilishini o‘rganish.", "Oila byudjetini rejalashtirishda ishtirok etish.", "Sport musobaqalarida qatnashish."], "ru": ["Узнавать об открытиях в области физики и математики.", "Смотреть передачи о жизни растений и животных.", "Выяснять устройство электроприборов.", "Читать научно-популярные технические журналы.", "Смотреть передачи о жизни людей в разных странах.", "Бывать на выставках, концертах, спектаклях.", "Обсуждать и анализировать события в стране и за рубежом.", "Наблюдать за работой медсестры, врача.", "Создавать уют и порядок в доме, классе, школе.", "Читать книги и смотреть фильмы о войнах и сражениях.", "Заниматься математическими расчетами и вычислениями.", "Узнавать об открытиях в области химии и биологии.", "Ремонтировать бытовые электроприборы.", "Посещать технические выставки, знакомиться с достижениями науки и техники.", "Ходить в походы, бывать в новых неизведанных местах.", "Читать отзывы и статьи о книгах, фильмах, концертах.", "Участвовать в общественной жизни школы, города.", "Объяснять одноклассникам учебный материал.", "Самостоятельно выполнять работу по хозяйству.", "Соблюдать режим, вести здоровый образ жизни.", "Проводить опыты по физике.", "Ухаживать за животными растениями.", "Читать статьи об электронике и радиотехнике.", "Собирать и ремонтировать часы, замки, велосипеды.", "Коллекционировать камни, минералы.", "Вести дневник, сочинять стихи и рассказы.", "Читать биографии известных политиков, книги по истории.", "Играть с детьми, помогать делать уроки младшим.", "Закупать продукты для дома, вести учет расходов.", "Участвовать в военных играх, походах.", "Заниматься физикой и математикой сверх школьной программы.", "Замечать и объяснять природные явления.", "Собирать и ремонтировать компьютеры.", "Строить чертежи, схемы, графики, в том числе на компьютере.", "Участвовать в географических, геологических экспедициях.", "Рассказывать друзьям о прочитанных книгах, увиденных фильмах и спектаклях.", "Следить за политической жизнью в стране и за рубежом.", "Ухаживать за маленькими детьми или близкими, если они заболели.", "Искать и находить способы зарабатывания денег.", "Заниматься физической культурой и спортом.", "Участвовать в физико-математических олимпиадах.", "Выполнять лабораторные опыты по химии и биологии.", "Разбираться в принципах работы электроприборов.", "Разбираться в принципах работы различных механизмов.", "«Читать» географические и геологические карты.", "Участвовать в спектаклях, концертах.", "Изучать политику и экономику других стран.", "Изучать причины поведения людей, строение человеческого организма.", "Вкладывать заработанные деньги в домашний бюджет.", "Участвовать в спортивных соревнованиях."]}, "g8": {"uz": ["Uzoq vaqt harakatli o‘yinlar o‘ynash?", "Har xil o‘yinlarni o‘ylab topish?", "Shashka, shaxmat o‘ynash?", "Ichida nima borligini bilish uchun o‘yinchoqlarni sindirish?", "She’r o‘qish yoki qo‘shiq aytish?", "Begonalar bilan gaplashish yoki savollar berish?", "Musiqa tinglash va raqsga tushish?", "Rasm chizish yoki boshqalar chizayotganda tomosha qilish?", "Ertak tinglash, o‘zing ertak yoki voqealar o‘ylab topish?", "Jismoniy tarbiya darslarida yoki sport maktablarida, seksiyalarda shug‘ullanish?", "O‘z ixtiyoring bilan biror bir ishni tashkillashtirish mas’uliyatini olish?", "Matematik vazifalarni yechishda bolalarga yordam berish?", "Buyuk kashfiyotlar haqida o‘qish?", "Badiiy havaskorlik to‘garaklarida qatnashish?", "Muammolarni hal qilishda odamlarga yordam berish?", "San’at haqida biror bir yangiliklarni o‘qish yoki bilish?", "Tasviriy san’at to‘garaklarida shug‘ullanish?", "Erkin mavzuda insho yozish?", "Sport musobaqalarida qatnashishdan?", "Odamlarga ishni taqsimlab berish malakang borligidan?", "Murakkab matematik masalalarni yecha olishingdan?", "Elektr va radio asboblarni tuzata olishingdan?", "Sahnada o‘zingni erkin tuta olishingdan?", "Odamlar bilan muloqot qilishingdan?", "Yangi musiqiy asboblar va musiqa asarlari bilan tanishligingdan?", "Badiiy ko‘rgazmalarga tashrif buyurganingda?", "Biror bir ko‘rgan yoki o‘qigan voqealardan?", "Uzoq muddatli jismoniy mashqlar?", "Sening tashabbusing va qat’iyatliging talab qilinadigan ishlar?", "Matematik topishmoqlarni yechish?", "Biror-bir buyumning modelini tayyorlash?", "Spektaklni sahnalashtirishda ishtirok etish?", "Odamlarga yordam berish, hamdard bo‘lish?", "Biror-bir musiqa asbobini chalish?", "Qalam yoki bo‘yoqlarda rasm chizish?", "She’r, hikoya yozish yoki kundalik yuritish?", "Sport yoki jismoniy mehnat bilan?", "G‘ayrat bilan mehnat qilish?", "Chizmachilik bilan shug‘ullanish yoki shaxmat o‘ynash?", "Mexanizm va asboblar bilan ishlash?", "Bemorlar, o‘zingdan kichiklar haqida g‘amho‘rlik qilish?", "Sevimli kitob qahramonlari taqdiri haqida o‘ylash?", "Musiqiy asarlarni ijro etish?", "Rasm chizish, loydan biror bir narsa yasash?", "Ma’ruza qilishga tayyorlanish?"], "ru": ["Играть подвижные игры?", "Придумывать разные игры?", "Играеть в шахматы, шашки,", "Разбивать игрушки, чтобы узнать, что внутри?", "Читать стихи или петь?", "Разговаривать с незнакомцами или задавать вопросы?", "Слушать музыку и танцевать?", "Рисовать или смотреть, как рисуют другие?", "Слушать сказку, придумывать свою сказку или рассказ?", "Заниматься в классах физкультуры или спортшколах, секциях?", "Взять на себя ответственность за организацию бизнеса на общественных началах?", "Помогать детям решать математические задачи?", "Читать о великих открытиях?", "Участвовать в кружках художественной самодеятельности?", "Помогать людям решать проблемы?", "Читать или узнавать новости об искусстве?", "Заниматься в кружках изящных искусств?", "Писать эссе на свободную  тему?", "От участия в спортивных соревнованиях?", "Потому что у вас есть возможность распределять работу людям?", "Можешь решать сложные математические задачи?", "Можешь отремонтировать электрическое и радиооборудование?", "От способности чувствовать себя свободно на сцене?", "От общения с людьми?", "Много знаешь о музыкальных инструментах и музыкальных произведениях?", "От посещения художественных выставок?", "От разных событиях которые видели или читали?", "Долгосрочные упражнения?", "Вещи, требующие вашей инициативы и настойчивости?", "Решать математические головоломки?", "Изготовление модели предмета?", "Участвовать в постановке спектакля?", "Помогать людям, сопереживать?", "Играть на каком-нибудь музыкальном инструменте?", "Рисование карандашами или красками?", "Поэзия, написание рассказов или ведение дневника?", "Спорт или физический труд?", "Работать усердно?", "Рисовать или играть в шахматы?", "Работать с механизмами и инструментами?", "Забота о малышах и уход за больными?", "Задумываться о судьбах любимых книжных героев?", "Исполнять музыкальные произведения?", "Рисование, лепка из глины?", "Подготовка к выступлению с докладом?"], "huz": {"0": "Bolaligingdan sen juda yaxshi ko‘rib bajaradigan ishlaring:", "9": "Senga hozir yoqadimi:", "18": "Katta qoniqish hosil qilasanmi:", "27": "Seni ko‘proq jalb etadi:", "36": "Senga uzoq vaqt shug‘ullanish yoqadi:"}, "hru": {"0": "Чем вы любили заниматься в детстве:", "9": "Тебе это нравится сейчас:", "18": "Вы очень довольны:", "27": "Что вас привлекает больше всего:", "36": "Вас долго привлекает:"}}, "g7": {"uz": ["O‘rtoqlaringiz har doim ham sizning fikringizga qo‘shilishadimi?", "Turli vaziyatlardan chiqish yo‘llarini topa olasizmi?", "Sizga jamoatchilik ishlari bilan shug‘ullanish yoqadimi?", "Agar maqsadlaringizni amalga oshirish yo‘lida qiyinchilikka duch kelsangiz ulardan voz kechasizmi?", "Siz har xil o‘yin va xursandchilik tadbirlarini o‘ylab topishni va tashkil etishni yoqtirasizmi?", "Siz ko‘p hollarda bugun bajarilishi kerak bo‘lgan ishlarni boshqa kunga ko‘chirasizmi", "Siz o‘rtoqlaringiz uchun turli qiziqarli tadbirlarni tashkil eta olasizmi", "Sizni o‘rtoqlaringiz bilan kelishmay qolishingiz ularning bergan va’dalarini bajarmasligi oqibatida bo‘lmasligi rostmi", "Siz ko‘p hollarda topshiriqlarni bajarishda tashabbus ko‘rsatasizmi", "Notanish vaziyatlarga yaxshi ko‘nikib ketmasligingiz rostmi", "Boshlagan ishingizni tugata olmasangiz asabiylashasizmi", "O‘rtoqlaringiz bilan ko‘p muloqot sizni charchatib qo‘yishi rostmi", "O‘rtoqlaringiz uchun ularga tegishli muammollarni yechishda ko‘pincha tashabbus ko‘rsatasizmi", "O‘zingizni haqligingizni isbotlash siz uchun unchalik muhim emasmi", "Maktabdagi (sinfdagi) jamoat ishlarida qatnashasizmi", "Agar do‘stlaringiz tomonidan Sizning fikringiz yoki qaroringiz qabul qilinmasa ularni himoya qilishga harakat qilmasligingiz rostmi", "O‘rtoqlaringiz uchun har xil tadbirlarni tashkil etish uchun chin dildan kirishasizmi", "Uchrashuvlarga siz ko‘pincha kechikasizmi", "Siz ko‘pincha hammaning diqqat markazida bo‘lasizmi", "Siz o‘zingizni notanish jamoada noqulay tutishingiz rostmi"], "ru": ["Ваши друзья с вами всегда согласны?", "Можете ли вы найти выход из разных ситуаций?", "Вам нравится общественная работа?", "Если у вас возникнут трудности с достижением ваших целей, откажетесь ли вы от них?", "Вам нравится организовывать различные игры и веселые мероприятия?", "Часто ли вы переносите работу, которую необходимо выполнить сегодня", "Можете ли вы организовать различные веселые мероприятия для своих друзей", "Правда ли, что ваше несогласие с друзьями не связано с тем, что они не выполняют своих обещаний", "Вы часто проявляете инициативу при выполнении заданий", "Правда ли, что вы не привыкли к незнакомым ситуациям", "Вы расстроены, если не можете закончить то, что начали?", "Правда ли, что общение с друзьями может быть утомительным?", "Вы часто проявляете инициативу для решения проблем своих друзей", "Разве тебе не важно доказать, что ты прав?", "Участвуете ли вы в школьных (классных) общественных работах", "Правда ли, что вы не пытаетесь защитить своих друзей, если они не согласны с вами?", "Вы действительно хотите организовать различные мероприятия для своих друзей", "Вы часто опаздываете на встречи", "Вы часто в центре внимания", "Правда ли, что вы чувствуете себя некомфортно в незнакомой среде"]}};
 const fixQ=s=>/[?.!]$/.test(s)?s:s+'?';
 
 /* --- Klimov (ДДО) --- */
@@ -524,7 +528,7 @@ const SURVEY=[
  {type:'text',uz:'O‘zingiz haqingizda biz bilishimiz kerak deb hisoblagan boshqa qiziqishingiz, qobiliyatingiz yoki orzuingiz bormi?',ru:'Есть ли у тебя другие интересы, способности или мечты, о которых нам стоит знать?'}];
 
 /* ================= TESTS ================= */
-const YN={ru:['Да','Нет'],uzc:['Ҳа','Йўқ']};
+const YN={ru:['Да','Нет'],uz:['Ha','Yo‘q']};
 const TESTS={
  survey56:{grades:[5,6],gradeLabel:'5–6 классы',title:'Мои интересы и будущая профессия',desc:'Анкета об увлечениях, любимых предметах и профессиях мечты.',count:15,time:'10 мин',langs:['uz','ru'],kind:'survey',
    instr:{uz:'Savollarga o‘zingizning haqiqiy fikringiz asosida javob bering. To‘g‘ri yoki noto‘g‘ri javob yo‘q. Bir nechta javobni tanlash mumkin.',ru:'Отвечай так, как думаешь на самом деле. Правильных и неправильных ответов нет. Можно выбрать несколько вариантов.'}},
@@ -532,16 +536,126 @@ const TESTS={
    head:{ru:'Выбери ответ, который подходит тебе',uz:'O‘zingizga mos bo‘lgan javobni tanlang'},
    opts:{ru:['Да','Иногда','Нет'],uz:['Ha','Ba’zan','Yo‘q']},
    q:(i,l)=>fixQ(DOC.g7[l][i])},
- klimov:{grades:[7,8,9,10,11],gradeLabel:'7 класс и старше',title:'Опросник Климова (ДДО)',desc:'Какой тип профессий тебе ближе: природа, техника, люди, знаки или творчество.',count:20,time:'10 мин',langs:['ru'],kind:'pair',scales:SC_KL,
-   head:{ru:'Что тебе больше нравится?'}},
+ klimov:{grades:[7,8,9,10,11],gradeLabel:'7 класс и старше',title:'Опросник Климова (ДДО)',desc:'Какой тип профессий тебе ближе: природа, техника, люди, знаки или творчество.',count:20,time:'10 мин',langs:['ru','uz'],kind:'pair',scales:SC_KL,
+   head:{ru:'Что тебе больше нравится?',uz:'Senga nima ko‘proq yoqadi?'}},
  abil8:{grades:[8],gradeLabel:'8 класс',title:'Интересы, способности и стремления',desc:'9 направлений: от спорта и математики до музыки и литературы.',count:45,time:'10 мин',langs:['ru','uz'],kind:'yn',scales:SC_G8,
    head:(i,l)=>{const h=DOC.g8[l==='uz'?'huz':'hru'];return h[String(Math.floor(i/9)*9)]},
    q:(i,l)=>DOC.g8[l][i],scaleOf:i=>i%9,max:5},
  golom:{grades:[9],gradeLabel:'9 класс',title:'Карта интересов',desc:'10 сфер интересов по методике Голомштока в модификации Резапкиной.',count:50,time:'15 мин',langs:['ru','uz'],kind:'yn',scales:SC_G9,
-   head:(i,l)=>l==='uz'?'Бу сизга ёқадими?':'Нравится ли тебе это?',
+   head:(i,l)=>l==='uz'?'Bu sizga yoqadimi?':'Нравится ли тебе это?',
    q:(i,l)=>DOC.g9[l][i],scaleOf:i=>i%10,max:5}
 };
 const ORDER=['survey56','org7','klimov','abil8','golom'];
+Object.entries(TESTS).forEach(([k,t])=>t.id=k);
+/* ================= O‘ZBEK (LOTIN) ================= */
+const KL_Q_UZ=[
+["Hayvonlarni parvarish qilish","Mashina va asboblarga xizmat ko‘rsatish (kuzatish, sozlash)"],
+["Bemorlarga yordam berish, ularni davolash","Kompyuter uchun jadvallar, sxemalar, dasturlar tuzish"],
+["Kitob rasmlari, plakatlar, badiiy otkritkalar sifatini kuzatish","O‘simliklarning holati va o‘sishini kuzatish"],
+["Materiallarga ishlov berish (yog‘och, mato, metall, plastmassa va h.k.)","Tovarlarni xaridorga yetkazish (reklama qilish, sotish)"],
+["Ilmiy-ommabop kitob va maqolalarni muhokama qilish","Badiiy kitoblarni (yoki spektakl, konsertlarni) muhokama qilish"],
+["Biror zotdagi yosh hayvonlarni boqib o‘stirish","O‘rtoqlarni (yoki kichiklarni) biror ishga o‘rgatish (mehnat, o‘qish, sport)"],
+["Rasm va tasvirlardan nusxa ko‘chirish (yoki musiqa asboblarini sozlash)","Yuk ko‘taruvchi yoki transport vositasini boshqarish – ko‘targich kran, traktor, teplovoz va boshqalar"],
+["Odamlarga biror ma’lumotni yetkazish, tushuntirish (ma’lumot byurosida, ekskursiyada va h.k.)","Ko‘rgazma va vitrinalarni badiiy bezash (yoki spektakl, konsert tayyorlashda qatnashish)"],
+["Buyumlar, kiyim, texnika va uy-joyni ta’mirlash","Matn, jadval va rasmlardagi xatolarni topish va tuzatish"],
+["Hayvonlarni davolash","Hisob-kitoblarni bajarish"],
+["O‘simliklarning yangi navlarini yetishtirish","Sanoat buyumlarining yangi turlarini loyihalash (mashina, kiyim, uy, oziq-ovqat va h.k.)"],
+["Odamlar o‘rtasidagi bahs va janjallarni hal qilish, ishontirish, tushuntirish, jazolash, rag‘batlantirish","Chizma, sxema va jadvallarni tahlil qilish (tekshirish, aniqlashtirish, tartibga keltirish)"],
+["Badiiy havaskorlik to‘garaklari ishini kuzatish va o‘rganish","Mikroblar hayotini kuzatish va o‘rganish"],
+["Tibbiy asbob va apparatlarga xizmat ko‘rsatish, ularni sozlash","Jarohat, lat yeyish, kuyish va h.k.da odamlarga tibbiy yordam ko‘rsatish"],
+["Kuzatilgan hodisa, voqea va o‘lchangan obyektlar haqida aniq tavsif – hisobot tuzish","Voqealarni (ko‘rilgan yoki tasavvur qilingan) badiiy tasvirlash"],
+["Shifoxonada laboratoriya tahlillarini o‘tkazish","Bemorlarni qabul qilish, ko‘rikdan o‘tkazish, ular bilan suhbatlashish, davolash tayinlash"],
+["Xona devorlarini yoki buyumlar sirtini bo‘yash, naqsh solish","Binolarni montaj qilish yoki mashina va asboblarni yig‘ish"],
+["Tengdoshlar yoki kichiklar uchun teatr, muzey, ekskursiya, sayohatlarga borishni tashkil qilish","Sahnada o‘ynash, konsertlarda qatnashish"],
+["Chizmalar bo‘yicha detallar, buyumlar (mashina, kiyim) tayyorlash, bino qurish","Chizmachilik bilan shug‘ullanish, chizma va xaritalardan nusxa ko‘chirish"],
+["O‘simlik kasalliklari, o‘rmon va bog‘ zararkunandalariga qarshi kurashish","Klaviaturali mashinalarda ishlash (kompyuter, yozuv mashinkasi va h.k.)"]];
+const SC_UZ={
+ klimov:[
+  ['Inson – tabiat','Senga tirik organizmlar, o‘simliklar, hayvonlar va tabiat jarayonlari qiziq.',['Biolog','Veterinar','Agronom','Ekolog','O‘rmonchi','Zootexnik','Bog‘bon','Fermer','Geolog']],
+  ['Inson – texnika','Seni texnik tizimlar, mashinalar, mexanizmlar va materiallar o‘ziga tortadi.',['Muhandis','Mexanik','Haydovchi','Elektrik','Konstruktor','Chilangar','Quruvchi','Uchuvchi']],
+  ['Inson – inson','Senga odamlar bilan ishlash qiziq: yordam berish, o‘rgatish, tushuntirish, tashkil qilish.',['O‘qituvchi','Shifokor','Psixolog','Sotuvchi','Menejer','Huquqshunos','Tarbiyachi','Jurnalist']],
+  ['Inson – belgilar tizimi','Senga raqamlar, kodlar, matnlar, sxema va formulalar bilan ishlash yoqadi.',['Dasturchi','Buxgalter','Iqtisodchi','Tarjimon','Muharrir','Chizmachi','Matematik']],
+  ['Inson – badiiy obraz','Seni ijod, go‘zallik va badiiy obrazlar o‘ziga tortadi.',['Rassom','Dizayner','Aktyor','Musiqachi','Rejissyor','Fotograf','Arxitektor','Yozuvchi']]],
+ golom:[
+  ['Fizika va matematika','Senga aniq fanlar, hisob-kitoblar va tabiat qonunlari qiziq.',['Muhandis','Dasturchi','Matematik','Fizik','Tahlilchi']],
+  ['Kimyo va biologiya','Seni tirik tabiat, moddalar va tajribalar qiziqtiradi.',['Biolog','Kimyogar','Laborant','Farmatsevt','Ekolog']],
+  ['Radiotexnika va elektronika','Senga elektr asboblar, kompyuterlar va aloqa qanday ishlashi qiziq.',['Elektronika muhandisi','Radiotexnik','Elektrik','Aloqa muhandisi','IT-uskunalar mutaxassisi']],
+  ['Mexanika va konstruksiyalash','Senga mexanizmlarni o‘rganish, chizish va yig‘ish yoqadi.',['Konstruktor','Mexanik','Avtomexanik','Mashinasozlik muhandisi','Texnolog']],
+  ['Geografiya va geologiya','Seni sayohatlar, xaritalar, toshlar va Yer tabiati o‘ziga tortadi.',['Geolog','Geograf','Kartograf','Meteorolog','Gid']],
+  ['Adabiyot va san’at','Senga kitoblar, sahna, ijod va san’at yaqin.',['Jurnalist','Yozuvchi','Aktyor','Dizayner','Muharrir']],
+  ['Tarix va siyosat','Senga mamlakat va dunyodagi voqealar, tarix va jamiyat qiziq.',['Tarixchi','Siyosatshunos','Huquqshunos','Diplomat','Xalqaro jurnalist']],
+  ['Pedagogika va tibbiyot','Sen odamlarga yordam berishni xohlaysan: o‘rgatish, davolash, g‘amxo‘rlik qilish.',['O‘qituvchi','Shifokor','Psixolog','Hamshira','Tarbiyachi']],
+  ['Tadbirkorlik va uy xo‘jaligi','Senga pul, biznes va xo‘jalik yuritish qiziq.',['Tadbirkor','Menejer','Iqtisodchi','Buxgalter','Oshpaz']],
+  ['Sport va harbiy ish','Senga sport, harakat, intizom va jamoaviy o‘yinlar yoqadi.',['Sportchi','Murabbiy','Harbiy','Qutqaruvchi','Politsiyachi']]],
+ abil8:[
+  ['Jismoniy (sport)','Senga harakat, sport va jismoniy faollik yoqadi.',['Sportchi','Murabbiy','Qutqaruvchi','Harbiy','Instruktor']],
+  ['Tashkilotchilik','Sen tashabbus ko‘rsatib, odamlar va ishlarni tashkil qila olasan.',['Rahbar','Menejer','Tadbirkor','Tadbirlar tashkilotchisi','Administrator']],
+  ['Matematik','Senga mantiq, hisob-kitob va murakkab masalalar oson beriladi.',['Matematik','Dasturchi','Iqtisodchi','Tahlilchi','Muhandis']],
+  ['Konstruksiyalash va texnika','Seni mexanizmlar, modellar va texnika o‘ziga tortadi.',['Muhandis','Konstruktor','Mexanik','Elektrik','Robototexnik']],
+  ['Artistlik','Senga chiqish qilish, rol o‘ynash va sahnada bo‘lish yoqadi.',['Aktyor','Boshlovchi','Rejissyor','Bloger','Animator']],
+  ['Kommunikativ','Senga odamlar bilan muloqot qilish va ularga yordam berish oson.',['Psixolog','O‘qituvchi','Shifokor','Ijtimoiy xodim','Jurnalist']],
+  ['Musiqiy','Musiqa — sening kuchli tomoning.',['Musiqachi','Xonanda','Ovoz rejissyori','Bastakor','Musiqa o‘qituvchisi']],
+  ['Badiiy','Senga rasm chizish, haykaltaroshlik va tasviriy san’at yaqin.',['Rassom','Dizayner','Arxitektor','Illyustrator','Multiplikator']],
+  ['Filologik','Senga kitoblar, so‘zlar, hikoyalar va nutq so‘zlash yoqadi.',['Jurnalist','Yozuvchi','Filolog','Tarjimon','Muharrir']]]};
+const TESTS_UZ={
+ survey56:{title:'Mening qiziqishlarim va kelajakdagi kasbim',desc:'Qiziqishlar, sevimli fanlar va orzudagi kasblar haqida so‘rovnoma.',gradeLabel:'5–6-sinflar',time:'10 daq'},
+ org7:{title:'Tashkilotchilik qobiliyatlari',desc:'Odamlarni ergashtira olasanmi va ishlarni tashkil qila olasanmi.',gradeLabel:'7-sinf',time:'5 daq'},
+ klimov:{title:'Klimov so‘rovnomasi (DDO)',desc:'Qaysi kasblar turi senga yaqin: tabiat, texnika, odamlar, belgilar yoki ijod.',gradeLabel:'7-sinf va undan yuqori',time:'10 daq'},
+ abil8:{title:'Qiziqishlar, qobiliyatlar va intilishlar',desc:'9 yo‘nalish: sport va matematikadan musiqa va adabiyotgacha.',gradeLabel:'8-sinf',time:'10 daq'},
+ golom:{title:'Qiziqishlar xaritasi',desc:'Golomshtok metodikasi (Rezapkina modifikatsiyasi) bo‘yicha 10 ta qiziqish sohasi.',gradeLabel:'9-sinf',time:'15 daq'}};
+/* static interface: Russian text → Uzbek (Latin) */
+const UZ={
+ 'На главную':'Bosh sahifa','Профориентация':'Kasbga yo‘naltirish','О тестах':'Testlar haqida','Админ-панель':'Admin panel',
+ '✦ Тесты на профориентацию · 5–11 классы':'✦ Kasbga yo‘naltirish testlari · 5–11-sinflar',
+ 'Куда тебя тянет':'Seni aslida','на самом деле?':'nima qiziqtiradi?',
+ 'Ответь на короткие вопросы и узнай, какие занятия и профессии тебе ближе всего. Выбери свой класс — и сразу попадёшь в нужный тест.':'Qisqa savollarga javob ber va qaysi mashg‘ulot va kasblar senga eng yaqin ekanini bilib ol. Sinfingni tanla — va darhol kerakli testga o‘tasan.',
+ 'тестов':'ta test','10–15 мин':'10–15 daq','на прохождение':'topshirish uchun','два языка':'ikki til',
+ 'Фамилия и имя':'Familiya va ism','Иванов Иван':'Karimov Aziz','Класс':'Sinf','Выбери класс':'Sinfni tanla',
+ '5 класс':'5-sinf','6 класс':'6-sinf','7 класс':'7-sinf','8 класс':'8-sinf','9 класс':'9-sinf','10 класс':'10-sinf','11 класс':'11-sinf',
+ 'Буква (А, Б…)':'Harf (A, B…)','Буква класса':'Sinf harfi','Школа (номер)':'Maktab (raqami)','Например: 23':'Masalan: 23','Город':'Shahar','Например: Ангрен':'Masalan: Angren',
+ 'Правильных ответов нет — отвечай честно и по первому впечатлению.':'To‘g‘ri yoki noto‘g‘ri javob yo‘q — halol va birinchi taassurot bo‘yicha javob ber.',
+ 'Дальше':'Davom etish','✦ Выбери тест':'✦ Testni tanla','Выбери один из двух тестов':'Ikki testdan birini tanla','← Изменить данные':'← Ma’lumotlarni o‘zgartirish',
+ 'Вопрос':'Savol','из':'/','Выйти':'Chiqish','← Назад':'← Orqaga','Отправить анкету':'So‘rovnomani yuborish',
+ '✦ Твой результат':'✦ Sening natijang','✓ Результат отправлен в админ-панель':'✓ Natija admin panelga yuborildi',
+ 'Пройти второй тест':'Ikkinchi testni topshirish','Новый ученик':'Yangi o‘quvchi',
+ 'Результат ориентировочный: интересы в твоём возрасте ещё формируются. Обсуди его с педагогом-психологом, родителями и друзьями, а лучше — попробуй себя в кружках и секциях выбранного направления.':'Natija taxminiy: sening yoshingda qiziqishlar hali shakllanmoqda. Uni psixolog, ota-onang va do‘stlaring bilan muhokama qil, eng yaxshisi — tanlangan yo‘nalishdagi to‘garak va seksiyalarda o‘zingni sinab ko‘r.',
+ '✦ О тестах':'✦ Testlar haqida','Какие тесты есть на сайте':'Saytda qanday testlar bor',
+ 'Для педагога: результаты помогают начать разговор о профессиях, но не являются диагнозом. Сочетайте их с беседой и наблюдением, обсудите с учеником, какие кружки и предметы помогут развить его склонности.':'O‘qituvchi uchun: natijalar kasblar haqida suhbatni boshlashga yordam beradi, lekin tashxis emas. Ularni suhbat va kuzatish bilan birga qo‘llang, o‘quvchi bilan qaysi to‘garak va fanlar uning moyilliklarini rivojlantirishga yordam berishini muhokama qiling.',
+ 'Пройти тест':'Testni boshlash','Тесты на профориентацию · для образовательных учреждений':'Kasbga yo‘naltirish testlari · ta’lim muassasalari uchun',
+ 'Прервать тест? Ответы не сохранятся.':'Testni to‘xtatasizmi? Javoblar saqlanmaydi.','Прервать анкету? Ответы не сохранятся.':'So‘rovnomani to‘xtatasizmi? Javoblar saqlanmaydi.'};
+let UI=localStorage.getItem('ddo_ui')==='uz'?'uz':'ru';
+const T=s=>UI==='uz'&&UZ[s]?UZ[s]:s;
+const L=(ru,uz)=>UI==='uz'?uz:ru;
+const tt=(t,f)=>UI==='uz'&&TESTS_UZ[t.id]?TESTS_UZ[t.id][f]:t[f];            // test title / desc / gradeLabel / time
+const scl=(t,i,lang=UI)=>{const s=t.scales[i],u=SC_UZ[t.id];return lang==='uz'&&u?{...s,name:u[i][0],desc:u[i][1],ex:u[i][2]}:s};
+function applyUI(){
+  document.documentElement.lang=UI;
+  const roots=[document.querySelector('.nav'),...document.querySelectorAll('.view:not(#v-admin)'),document.querySelector('footer')];
+  roots.forEach(root=>{
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){
+      if(n._ru===undefined){if(!UZ[n.nodeValue.trim()])continue;n._ru=n.nodeValue}
+      const k=n._ru.trim();n.nodeValue=UI==='uz'?n._ru.replace(k,UZ[k]):n._ru;
+    }
+    root.querySelectorAll('[placeholder],[aria-label]').forEach(el=>['placeholder','aria-label'].forEach(a=>{
+      const v=el.getAttribute(a),key='_ru_'+a;if(v==null)return;
+      if(el[key]===undefined){if(!UZ[v.trim()])return;el[key]=v}
+      el.setAttribute(a,UI==='uz'?UZ[el[key]]:el[key]);
+    }));
+  });
+  document.querySelectorAll('#langSw button').forEach(b=>b.classList.toggle('on',b.dataset.l===UI));
+}
+let LAST=null;
+function setUI(l){
+  if(l===UI)return;UI=l;localStorage.setItem('ddo_ui',l);
+  const v=(document.querySelector('.view.on')||{}).id;
+  if(v==='v-survey'){collectSurvey();S.lang=l;renderSurvey()}
+  else if(v==='v-test'){S.lang=l;showQ()}
+  else if(v==='v-choose')renderChoose();
+  else if(v==='v-result'&&LAST){showResult(LAST,true)}
+  renderAbout();applyUI();
+}
+
 
 /* ================= HELPERS ================= */
 const STORE='ddo_results',ADMIN_EMAIL='smartlabai@mail.ru';
@@ -609,6 +723,11 @@ function schoolKey(s,city){
         :{key:'t'+s.toLowerCase(),name:s,ic:s[0].toUpperCase(),sort:[1,0,s.toLowerCase()]}}
   return{key:c.key+'|'+sc.key,cityKey:c.key,cityRaw:city,name:sc.name,city:c.label,label:`${sc.name} · ${c.label}`,ic:sc.ic,sort:[...c.sort,...sc.sort]};
 }
+function stuLine(r,title){
+  const k=schoolKey(r.school,r.city);
+  const sch=UI==='uz'?(/^\d+$/.test(String(r.school).trim())?`${parseInt(r.school)}-maktab`:`Maktab: ${r.school}`)+(r.city?` · ${normCity(r.city)} sh.`:''):k.label;
+  return [L(`${r.klass} класс`,`${r.klass}-sinf`),sch].concat(title?[title]:[]).join(' · ');
+}
 const cmpSort=(a,b)=>{for(let i=0;i<a.length;i++){const d=typeof a[i]==='number'?a[i]-b[i]:a[i].localeCompare(b[i],'ru');if(d)return d}return 0};
 
 /* ================= START / CHOOSE ================= */
@@ -624,16 +743,16 @@ function testsFor(g){return g<=6?['survey56']:g===7?['org7','klimov']:g===8?['ab
 function exitTest(){const ids=testsFor(gradeVal());go(ids.length>1?'choose':'intro')}
 function renderChoose(){
   const st=student(),g=gradeVal();
-  $('who').innerHTML=`<b>${esc(st.fio)}</b> · ${esc(st.klass)} класс · ${esc(schoolKey(st.school,st.city).label)}`;
+  $('who').innerHTML=`<b>${esc(st.fio)}</b> · ${esc(stuLine(st))}`;
   const ids=testsFor(g),rec=id=>id!=='klimov';
   $('tests').innerHTML=ids.map(id=>{const t=TESTS[id];return `<button class="tcard glass ${rec(id)?'rec':''}" onclick="pick('${id}')">
-    ${rec(id)?`<span class="badge">Тест ${g} класса</span>`:''}
-    <span class="grade">${id==='klimov'?'Для 7–11 классов':t.gradeLabel}</span><h3>${t.title}</h3><p>${t.desc}</p>
-    <span class="meta2">${t.count} вопросов · ${t.time} · ${t.langs.map(l=>l.toUpperCase()).join(' / ')}</span></button>`}).join('');
+    ${rec(id)?`<span class="badge">${L(`Тест ${g} класса`,`${g}-sinf testi`)}</span>`:''}
+    <span class="grade">${id==='klimov'?L('Для 7–11 классов','7–11-sinflar uchun'):tt(t,'gradeLabel')}</span><h3>${tt(t,'title')}</h3><p>${tt(t,'desc')}</p>
+    <span class="meta2">${t.count} ${L('вопросов','ta savol')} · ${tt(t,'time')} · ${t.langs.map(l=>l.toUpperCase()).join(' / ')}</span></button>`}).join('');
 }
 function pick(id){
   const t=TESTS[id];S.test=id;S.startedAt=Date.now();
-  if(!t.langs.includes(S.lang))S.lang=t.langs[0];
+  S.lang=t.langs.includes(UI)?UI:t.langs[0];
   if(t.kind==='survey'){S.answers=SURVEY.map(()=>({sel:[],other:'',text:['','',''],follow:''}));renderSurvey();go('survey');return}
   S.i=0;S.answers=[];go('test');showQ();
 }
@@ -641,32 +760,32 @@ function renderSeg(el,onchange){
   const t=TESTS[S.test];
   if(t.langs.length<2){el.style.display='none';return}
   el.style.display='inline-flex';
-  el.innerHTML=t.langs.map(l=>`<button class="${l===S.lang?'on':''}" onclick="(${onchange})('${l}')">${LANG_NAME[l]}</button>`).join('');
+  el.innerHTML=t.langs.map(l=>`<button class="${l===S.lang?'on':''}" onclick="setUI('${l}')">${LANG_NAME[l]}</button>`).join('');
 }
 
 /* ================= QUESTION RUNNER ================= */
 function optionsFor(t,i){
-  if(t.kind==='pair')return[{k:'a',lbl:'А',t:KL_Q[i][0]},{k:'b',lbl:'Б',t:KL_Q[i][1]}];
-  if(t.kind==='yn'){const w=S.lang==='uz'?YN.uzc:YN.ru;return[{k:'a',lbl:'1',t:w[0]},{k:'b',lbl:'2',t:w[1]}]}
+  if(t.kind==='pair'){const q=(S.lang==='uz'?KL_Q_UZ:KL_Q)[i],uz=S.lang==='uz';return[{k:'a',lbl:uz?'A':'А',t:q[0]},{k:'b',lbl:uz?'B':'Б',t:q[1]}]}
+  if(t.kind==='yn'){const w=S.lang==='uz'?YN.uz:YN.ru;return[{k:'a',lbl:'1',t:w[0]},{k:'b',lbl:'2',t:w[1]}]}
   if(t.kind==='abc'){const w=t.opts[S.lang];return w.map((x,j)=>({k:'abc'[j],lbl:String(j+1),t:x}))}
 }
 function showQ(){
   const t=TESTS[S.test],i=S.i;S.busy=false;
-  renderSeg($('seg1'),"l=>{S.lang=l;showQ()}");
+  renderSeg($('seg1'));
   $('qnum').textContent=i+1;$('qtotal').textContent=t.count;
   $('bar').style.width=(i/t.count*100)+'%';
-  $('ttitle').textContent=t.title;
+  $('ttitle').textContent=tt(t,'title');
   const head=typeof t.head==='function'?t.head(i,S.lang):t.head[S.lang];
   $('qtitle').textContent=head||'';
   const opts=optionsFor(t,i);
   let html='';
   if(t.kind==='pair'){
-    html=`<div class="opts">${opts.map((o,j)=>`${j?'<div class="or">или</div>':''}<button class="opt ${S.answers[i]===o.k?'sel':''}" onclick="choose('${o.k}')"><span class="k">${o.lbl}</span><span class="t">${esc(o.t)}</span></button>`).join('')}</div>`;
-    $('kbd').textContent='Клавиши: А / Б · ← назад';
+    html=`<div class="opts">${opts.map((o,j)=>`${j?`<div class="or">${L('или','yoki')}</div>`:''}<button class="opt ${S.answers[i]===o.k?'sel':''}" onclick="choose('${o.k}')"><span class="k">${o.lbl}</span><span class="t">${esc(o.t)}</span></button>`).join('')}</div>`;
+    $('kbd').textContent=L('Клавиши: А / Б · ← назад','Tugmalar: A / B · ← orqaga');
   }else{
     html=`<div class="prompt glass">${esc(t.q(i,S.lang))}</div>
       <div class="opts row" style="--n:${opts.length}">${opts.map(o=>`<button class="opt ${S.answers[i]===o.k?'sel':''}" onclick="choose('${o.k}')"><span class="t">${esc(o.t)}</span></button>`).join('')}</div>`;
-    $('kbd').textContent=`Клавиши: ${opts.map((_,j)=>j+1).join(' / ')} · ← назад`;
+    $('kbd').textContent=`${L('Клавиши','Tugmalar')}: ${opts.map((_,j)=>j+1).join(' / ')} · ${L('← назад','← orqaga')}`;
   }
   $('qbody').innerHTML=html;
   $('back').style.visibility=i?'visible':'hidden';
@@ -712,35 +831,37 @@ function finishTest(){
 }
 
 /* ================= RESULT (student) ================= */
-function showResult(r){
-  const t=TESTS[r.test];
-  $('meta').textContent=`${r.fio} · ${r.klass} класс · ${schoolKey(r.school,r.city).label} · ${t.title}`;
+function showResult(r,keep){
+  const t=TESTS[r.test];LAST=r;
+  $('meta').textContent=`${r.fio} · ${stuLine(r,tt(t,'title'))}`;
   let hero='',bars='';
   if(r.scores){
-    const sc=t.scales,top=topIdx(r.scores),m=Math.max(...r.scores);
-    if(r.test==='golom'&&m<=2)hero+=`<p style="margin-bottom:12px"><em>Ни в одной сфере пока не больше двух баллов — интересы ещё слабо выражены. Это нормально: попробуй разные кружки и занятия.</em></p>`;
-    else if(top.length>1)hero+=`<p style="margin-bottom:12px"><em>Несколько направлений набрали поровну — у тебя разносторонние интересы.</em></p>`;
+    const sc=t.scales.map((_,i)=>scl(t,i)),top=topIdx(r.scores),m=Math.max(...r.scores);
+    if(r.test==='golom'&&m<=2)hero+=`<p style="margin-bottom:12px"><em>${L('Ни в одной сфере пока не больше двух баллов — интересы ещё слабо выражены. Это нормально: попробуй разные кружки и занятия.','Hech bir sohada hozircha ikki balldan ko‘p emas — qiziqishlar hali kuchsiz ifodalangan. Bu normal holat: turli to‘garak va mashg‘ulotlarda o‘zingni sinab ko‘r.')}</em></p>`;
+    else if(top.length>1)hero+=`<p style="margin-bottom:12px"><em>${L('Несколько направлений набрали поровну — у тебя разносторонние интересы.','Bir nechta yo‘nalish teng ball to‘pladi — sening qiziqishlaring har tomonlama.')}</em></p>`;
     hero+=top.map((i,n)=>`${n?'<div style="height:26px"></div>':''}<h2>${sc[i].name}</h2><p>${sc[i].desc}</p><div class="tags">${sc[i].ex.map(e=>`<span class="tag">${e}</span>`).join('')}</div>`).join('');
-    if(t.max===5&&m===5)hero+=`<p style="margin-top:16px;font-size:.9rem">5 баллов из 5 — ярко выраженный интерес.</p>`;
+    if(t.max===5&&m===5)hero+=`<p style="margin-top:16px;font-size:.9rem">${L('5 баллов из 5 — ярко выраженный интерес.','5 balldan 5 — yorqin ifodalangan qiziqish.')}</p>`;
     bars=sc.map((s,i)=>`<div class="row ${top.includes(i)?'lead1':''}"><div class="l"><span>${s.name}</span><b>${r.scores[i]} / ${r.max}</b></div><div class="track"><i data-w="${r.scores[i]/r.max*100}"></i></div></div>`).join('');
   }else if(r.test==='org7'){
-    hero=`<p>Твой результат</p><div class="big">${r.total} / 20</div><h2 style="font-size:1.5rem">${orgLevel(r.total)[0].toUpperCase()+orgLevel(r.total).slice(1)}</h2>
-      <p style="margin-top:8px">${r.total>=15?'Ты легко берёшь инициативу и умеешь увлечь других. Попробуй себя старостой, в школьном самоуправлении или в организации мероприятий.':r.total>=13?'У тебя есть задатки организатора. Чаще бери на себя небольшие поручения — навык быстро растёт с практикой.':'Пока тебе комфортнее, когда организует кто-то другой. Это нормально — организаторские навыки можно развить, начиная с маленьких дел.'}</p>`;
-    bars=`<div class="row lead1"><div class="l"><span>Организаторские способности</span><b>${r.total} / 20</b></div><div class="track"><i data-w="${r.total/20*100}"></i></div></div>
-      <p style="font-size:.85rem;color:var(--muted)">15–20 — высокий уровень · 13–14 — средний · ниже 13 — низкий</p>`;
+    const lv=r.total>=15?0:r.total>=13?1:2;
+    hero=`<p>${L('Твой результат','Sening natijang')}</p><div class="big">${r.total} / 20</div><h2 style="font-size:1.5rem">${L(orgLevel(r.total)[0].toUpperCase()+orgLevel(r.total).slice(1),['Tashkilotchilik qobiliyatlari yuqori darajada','Tashkilotchilik qobiliyatlari o‘rta darajada','Tashkilotchilik qobiliyatlari past darajada'][lv])}</h2>
+      <p style="margin-top:8px">${L(['Ты легко берёшь инициативу и умеешь увлечь других. Попробуй себя старостой, в школьном самоуправлении или в организации мероприятий.','У тебя есть задатки организатора. Чаще бери на себя небольшие поручения — навык быстро растёт с практикой.','Пока тебе комфортнее, когда организует кто-то другой. Это нормально — организаторские навыки можно развить, начиная с маленьких дел.'][lv],
+        ['Sen osongina tashabbus ko‘rsatasan va boshqalarni ergashtira olasan. O‘zingni sinf sardori, maktab o‘zini o‘zi boshqarishida yoki tadbirlar tashkil qilishda sinab ko‘r.','Senda tashkilotchilik qobiliyati bor. Kichik topshiriqlarni tez-tez o‘z zimmangga ol — bu ko‘nikma amaliyot bilan tez o‘sadi.','Hozircha boshqa kishi tashkil qilganda senga qulayroq. Bu normal — tashkilotchilik ko‘nikmalarini kichik ishlardan boshlab rivojlantirish mumkin.'][lv])}</p>`;
+    bars=`<div class="row lead1"><div class="l"><span>${L('Организаторские способности','Tashkilotchilik qobiliyatlari')}</span><b>${r.total} / 20</b></div><div class="track"><i data-w="${r.total/20*100}"></i></div></div>
+      <p style="font-size:.85rem;color:var(--muted)">${L('15–20 — высокий уровень · 13–14 — средний · ниже 13 — низкий','15–20 — yuqori daraja · 13–14 — o‘rta · 13 dan past — past')}</p>`;
   }else{
-    const a=r.answers,L=r.lang==='uz'?0:1;
-    const picks=(q)=>a[q].sel.map(j=>SURVEY[q].o[j][L]).concat(a[q].other?[a[q].other]:[]);
+    const a=r.answers,LI=r.lang==='uz'?0:1;
+    const picks=(q)=>a[q].sel.map(j=>SURVEY[q].o[j][LI]).concat(a[q].other?[a[q].other]:[]);
     const profs=a[5].text.filter(Boolean);
-    hero=`<h2>Спасибо! Анкета сохранена</h2><p>Твои ответы получит школьный консультант. Вот что ты о себе рассказал(а):</p>
-      ${picks(4).length?`<p style="margin-top:16px"><b>Интересные сферы:</b></p><div class="tags">${picks(4).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}
-      ${profs.length?`<p style="margin-top:16px"><b>Профессии мечты:</b></p><div class="tags">${profs.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}`;
+    hero=`<h2>${L('Спасибо! Анкета сохранена','Rahmat! So‘rovnoma saqlandi')}</h2><p>${L('Твои ответы получит школьный консультант. Вот что ты о себе рассказал(а):','Javoblaringni maktab maslahatchisi oladi. Mana sen o‘zing haqingda nima aytding:')}</p>
+      ${picks(4).length?`<p style="margin-top:16px"><b>${L('Интересные сферы:','Qiziq sohalar:')}</b></p><div class="tags">${picks(4).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}
+      ${profs.length?`<p style="margin-top:16px"><b>${L('Профессии мечты:','Orzudagi kasblar:')}</b></p><div class="tags">${profs.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>`:''}`;
     bars='';
   }
   $('hero').innerHTML=hero;
   $('otherTest').style.display=testsFor(gradeVal()).length>1?'':'none';
   $('bars').innerHTML=bars;$('bars').style.display=bars?'grid':'none';
-  go('result');
+  if(keep){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-result'))}else go('result');
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars .track i').forEach(i=>i.style.width=i.dataset.w+'%')));
 }
 function reset(){['fio','grade','letter','school','city'].forEach(id=>$(id).value='');S.answers=[];go('intro')}
@@ -761,8 +882,8 @@ function collectSurvey(){
 function setSurveyLang(l){collectSurvey();S.lang=l;renderSurvey()}
 function renderSurvey(){
   const t=TESTS[S.test],L=S.lang==='uz'?0:1;
-  $('stitle').innerHTML=`<b style="color:var(--ink)">${t.title}</b>`;
-  renderSeg($('seg2'),'setSurveyLang');
+  $('stitle').innerHTML=`<b style="color:var(--ink)">${tt(t,'title')}</b>`;
+  renderSeg($('seg2'));
   $('sinstr').textContent=t.instr[S.lang];
   $('sbody').innerHTML=SURVEY.map((q,i)=>{
     const a=S.answers[i],title=`<h3><span>${i+1}.</span>${esc(q[S.lang])}</h3>`;
@@ -1079,12 +1200,12 @@ function openStudent(id){
   h+='<h3>Все ответы</h3>';
   if(!r.answers){h+='<p class="none">Ответы для этой записи не сохранились.</p>'}
   else if(t.kind==='pair'){
-    h+='<div class="ans">'+KL_Q.map((q,i)=>{
+    h+='<div class="ans">'+(lang==='uz'?KL_Q_UZ:KL_Q).map((q,i)=>{
       const opt=(k,txt,lbl)=>{const pick=r.answers[i]===k,ty=SC_KL.find(s=>s.id===KL_TYPE_OF[(i+1)+k]);
         return `<div class="c ${pick?'pick':''}"><span class="m">${pick?'✓':''}</span><span><b>${lbl}.</b> ${esc(txt)}</span><span class="ty" title="${ty.name}">${ty.s}</span></div>`};
       return `<div class="qa"><div class="qn">Вопрос ${i+1}</div>${opt('a',q[0],'А')}${opt('b',q[1],'Б')}</div>`}).join('')+'</div>';
   }else if(t.kind==='yn'||t.kind==='abc'){
-    const words=t.kind==='yn'?(lang==='uz'?YN.uzc:YN.ru):t.opts[lang];
+    const words=t.kind==='yn'?(lang==='uz'?YN.uz:YN.ru):t.opts[lang];
     h+='<div class="ans">'+r.answers.map((a,i)=>{
       const j='abc'.indexOf(a),cls=t.kind==='yn'?(a==='a'?'yes':'no'):['yes','mid','no'][j];
       let side='';
@@ -1107,7 +1228,8 @@ function openStudent(id){
 function closeModal(){$('modal').classList.remove('on');document.body.style.overflow=''}
 
 /* ================= ABOUT ================= */
-$('aboutList').innerHTML=ORDER.map(id=>{const t=TESTS[id];return `<li><b>${t.grades.length>2?t.grades[0]+'–'+t.grades.at(-1):t.grades.join('–')}</b><div><strong>${t.title}</strong><span>${t.desc} ${t.count} вопросов.</span></div></li>`}).join('');
+function renderAbout(){$('aboutList').innerHTML=ORDER.map(id=>{const t=TESTS[id];return `<li><b>${t.grades.length>2?t.grades[0]+'–'+t.grades.at(-1):t.grades.join('–')}</b><div><strong>${tt(t,'title')}</strong><span>${tt(t,'desc')} ${t.count} ${L('вопросов','ta savol')}.</span></div></li>`}).join('')}
+renderAbout();applyUI();
 
 /* ================= KEYBOARD ================= */
 document.addEventListener('keydown',e=>{
