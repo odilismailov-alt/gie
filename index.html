@@ -387,6 +387,11 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
         <button class="btn ghost small" onclick="cancelWait()">Отмена</button>
       </div>
     </div>
+    <div id="adm-confirm" class="login glass panel" style="display:none;text-align:center">
+      <div class="eyebrow">✦ Запрос на вход</div>
+      <h2>Вход в админ-панель</h2>
+      <div id="confBody"></div>
+    </div>
     <div id="adm-body" style="display:none">
       <div class="admin-head">
         <div><div class="eyebrow">✦ Админ-панель</div><h2>Результаты по школам</h2><p style="color:var(--muted);font-size:.9rem">Нажмите на ученика, чтобы увидеть все его ответы. Отчёты скачиваются по городу, школе или отдельно по каждому классу и методике.</p></div>
@@ -557,10 +562,10 @@ async function syncPending(){ // send results saved on this device that have not
     }
   }catch(e){}finally{syncing=false}
 }
-const FN_URL=SB_URL+'/functions/v1/admin-login';
-async function fn(body){ // call the admin-login Edge Function
-  let res;try{res=await fetch(FN_URL,{method:'POST',headers:SB_H,body:JSON.stringify(body)})}catch(e){return{status:0,j:{}}}
-  return{status:res.status,j:await res.json().catch(()=>({}))};
+async function rpc(name,args){ // call a database function; {status, j}
+  let res;try{res=await fetch(`${SB_URL}/rest/v1/rpc/${name}`,{method:'POST',headers:SB_H,body:JSON.stringify(args)})}catch(e){return{status:0,j:{}}}
+  const raw=await res.text().catch(()=>'');let j={};try{j=JSON.parse(raw)}catch(e){j={raw}}
+  return{status:res.status,j};
 }
 async function fetchRemote(token){ // all results from every device; throws 'pwd' (token not approved / expired) / 'setup' / 'net'
   const out=[];
@@ -807,6 +812,7 @@ function summary(r){
 /* ================= ADMIN ================= */
 const authed=()=>sessionStorage.getItem('ddo_admin')!==null;
 function openAdmin(){
+  $('adm-confirm').style.display='none';
   $('adm-login').style.display=authed()?'none':'block';
   $('adm-body').style.display=authed()?'block':'none';
   if(authed()){renderAdmin();refreshAdmin()}else setTimeout(()=>$('pwd').focus(),50);
@@ -830,28 +836,54 @@ function showWait(on,msg){
 function cancelWait(){WAIT=null;showWait(false);$('pwdErr').textContent=''}
 async function login(){
   const pwd=$('pwd').value;if(!pwd||WAIT)return;
+  if(!/^https?:/.test(location.protocol)){$('pwdErr').textContent='Откройте сайт по ссылке с хостинга (а не файлом с компьютера) — иначе кнопки в письме не откроют сайт.';return}
   $('pwdErr').textContent='Проверка…';
-  const {status,j}=await fn({action:'request',pwd});
-  if(status!==200){
-    $('pwdErr').textContent=status===401?'Неверный пароль':status===429?'Слишком много попыток. Подождите 10 минут.':
-      status===0?'Нет связи с сервером':j.error==='mail'?'Не удалось отправить письмо: '+(j.detail||''):'Сервер не настроен (Edge Function admin-login)';
-    if(status===401)$('pwd').select();return;
+  const {status,j}=await rpc('admin_request',{p_pwd:pwd,p_site:location.href.split('#')[0]});
+  const E={pwd:'Неверный пароль',rate:'Слишком много попыток. Подождите 10 минут.',nokey:'В базе не указан ключ Resend (re_…) — вставьте его в SQL и выполните ещё раз.',site:'Откройте сайт по ссылке с хостинга.'};
+  if(status!==200||j.error){
+    $('pwdErr').textContent=status===0?'Нет связи с сервером':E[j.error]||(status===404?'В базе нет функции admin_request — выполните supabase_step3.sql':`Ошибка сервера, код ${status}: ${String(j.message||j.raw||'').slice(0,200)}`);
+    if(j.error==='pwd')$('pwd').select();return;
   }
   $('pwd').value='';$('pwdErr').textContent='';
   const me=WAIT={id:j.id,poll:j.poll};
   showWait(true,`Письмо отправлено на ${ADMIN_EMAIL}. Вход откроется, как только администратор нажмёт «Разрешить».`);
   while(WAIT===me){
     await new Promise(r=>setTimeout(r,3000));if(WAIT!==me)return;
-    const {status:st,j:p}=await fn({action:'poll',id:me.id,poll:me.poll});
+    const {status:st,j:p}=await rpc('admin_poll',{p_id:me.id,p_poll:me.poll});
     if(st!==200)continue; // network hiccup — keep waiting
     if(p.status==='approved'){WAIT=null;showWait(false);sessionStorage.setItem('ddo_admin',p.token);openAdmin();return}
     if(p.status==='denied'){WAIT=null;showWait(false);go('intro');return}
     if(p.status==='expired'){WAIT=null;showWait(false);$('pwdErr').textContent='Время ожидания истекло (15 минут). Попробуйте снова.';return}
   }
 }
+/* the admin opened a link from the e-mail: #adm=<id>.<key>.ok|no */
+async function handleMailLink(){
+  const m=location.hash.match(/^#adm=([0-9a-f-]{36})\.([0-9a-f-]{36})\.(ok|no)$/i);if(!m)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  const [,id,key,want]=m;
+  go('admin');$('adm-login').style.display='none';$('adm-body').style.display='none';$('adm-confirm').style.display='block';
+  const box=$('confBody');box.innerHTML='<p style="color:var(--muted)">Загрузка запроса…</p>';
+  const {status,j}=await rpc('admin_peek',{p_id:id,p_key:key});
+  if(status!==200||!j||!j.ip){box.innerHTML='<p>Запрос не найден или ссылка повреждена.</p>';return}
+  const info=`<p>IP: <b>${esc(j.ip)}</b><br><span style="color:var(--muted);font-size:.85rem">${fmtDate(j.created_at)} · ${esc(j.ua)}</span></p>`;
+  if(j.status!=='pending'){box.innerHTML=info+`<p>${j.status==='approved'?'✅ Этот вход уже разрешён.':j.status==='denied'?'⛔ Этот вход уже отклонён.':'⌛ Срок запроса истёк (15 минут).'}</p>`;return}
+  box.innerHTML=info+`<p>Этот пользователь хочет войти в админ-панель.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" onclick="decide('${id}','${key}',true)">✅ Разрешить</button>
+      <button class="btn ghost" onclick="decide('${id}','${key}',false)">⛔ Отклонить</button></div>`;
+  (want==='no'?box.querySelector('.btn.ghost'):box.querySelector('.btn')).focus();
+}
+async function decide(id,key,ok){
+  const box=$('confBody');box.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const {status,j}=await rpc('admin_decide',{p_id:id,p_key:key,p_approve:ok});
+  box.innerHTML=status!==200?'<p>Не удалось сохранить решение. Попробуйте ещё раз.</p>':
+    j==='approved'?'<p>✅ Вход разрешён. Админ-панель у этого пользователя откроется сама. Эту страницу можно закрыть.</p>':
+    j==='denied'?'<p>⛔ Вход отклонён. Пользователь отправлен на тест.</p>':'<p>Запрос уже закрыт или истёк.</p>';
+}
 $('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 function logout(){sessionStorage.removeItem('ddo_admin');REMOTE=null;openAdmin()}
 syncPending();
+handleMailLink();
 
 const SHORT={survey56:'Анкета 5–6',org7:'Организатор',klimov:'Климов',abil8:'Способности',golom:'Карта интересов'};
 const normClass=k=>String(k||'').replace(/\s+/g,'').toUpperCase()||'—';
