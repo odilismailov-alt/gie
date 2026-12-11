@@ -163,6 +163,14 @@ h3{font-size:1.1rem;margin-bottom:10px}
 .track i{display:block;height:100%;width:0;background:rgba(163,168,201,.45);border-radius:10px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .row.lead1 .l{color:var(--ink);font-weight:600}
 .row.lead1 .track i{background:var(--grad);box-shadow:0 0 14px #8b5cf6}
+.tgroup{grid-column:1/-1;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:10px 0 -2px}
+.tcard.is-done{opacity:.6}.badge.done{background:rgba(34,197,94,.85);box-shadow:none}
+.sq-h{margin:26px 0 12px}.sq-h h3{font-size:1.15rem}.sq-h p{color:var(--muted);font-size:.9rem;margin-top:6px}
+.sq-r{padding:18px 22px}.sq-r h3{font-size:1rem;margin-bottom:10px}
+.pill.alert{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.45)}
+.ms.bad{border-color:rgba(239,68,68,.6);background:rgba(239,68,68,.12)}.ms.warn{border-color:rgba(250,204,21,.5);background:rgba(250,204,21,.08)}
+.ms span{display:block}.alert-t{color:#fca5a5}.alert-box{padding:12px 16px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#fecaca;margin:-8px 0 20px}
+.ans-h{margin:18px 0 8px;font-size:.95rem;color:var(--muted)}
 .note{font-size:.85rem;color:var(--muted);padding:16px 18px;margin-top:22px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0}
 .saved{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:#6ee7b7;margin-top:14px}
@@ -306,17 +314,17 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
 <main id="main">
   <!-- INTRO -->
   <section class="view on" id="v-intro">
-    <div class="eyebrow">✦ Тесты на профориентацию · 5–11 классы</div>
+    <div class="eyebrow">✦ Профориентация и психологические опросники · 1–11 классы</div>
     <h1>Куда тебя тянет<br><em>на самом деле?</em></h1>
     <p class="lead">Ответь на короткие вопросы и узнай, какие занятия и профессии тебе ближе всего. Выбери свой класс — и сразу попадёшь в нужный тест.</p>
     <div class="facts">
-      <div class="fact glass"><b>5</b><span>тестов</span></div>
+      <div class="fact glass"><b>12</b><span>методик</span></div>
       <div class="fact glass"><b>10–15 мин</b><span>на прохождение</span></div>
       <div class="fact glass"><b>RU / UZ</b><span>два языка</span></div>
     </div>
     <div class="form">
       <div class="field" id="f-fio"><label for="fio">Фамилия и имя</label><input id="fio" autocomplete="name" placeholder="Иванов Иван"></div>
-      <div class="field" id="f-klass"><label for="grade">Класс</label><div class="klass"><select id="grade"><option value="">Выбери класс</option><option value="5">5 класс</option><option value="6">6 класс</option><option value="7">7 класс</option><option value="8">8 класс</option><option value="9">9 класс</option><option value="10">10 класс</option><option value="11">11 класс</option></select><input id="letter" maxlength="2" placeholder="Буква (А, Б…)" aria-label="Буква класса"></div></div>
+      <div class="field" id="f-klass"><label for="grade">Класс</label><div class="klass"><select id="grade"><option value="">Выбери класс</option><option value="1">1 класс</option><option value="5">5 класс</option><option value="6">6 класс</option><option value="7">7 класс</option><option value="8">8 класс</option><option value="9">9 класс</option><option value="10">10 класс</option><option value="11">11 класс</option></select><input id="letter" maxlength="2" placeholder="Буква (А, Б…)" aria-label="Буква класса"></div></div>
       <div class="field" id="f-school"><label for="school">Школа (номер)</label><input id="school" inputmode="text" placeholder="Например: 23"></div>
       <div class="field" id="f-city"><label for="city">Город</label><input id="city" autocomplete="address-level2" placeholder="Например: Ангрен"></div>
     </div>
@@ -327,7 +335,7 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
   <!-- CHOOSE TEST -->
   <section class="view" id="v-choose">
     <div class="eyebrow">✦ Выбери тест</div>
-    <h2>Выбери один из двух тестов</h2>
+    <h2>Выбери тест</h2>
     <p class="who" id="who"></p>
     <div class="tests" id="tests"></div>
     <div class="actions"><button class="btn ghost small" onclick="go('intro')">← Изменить данные</button></div>
@@ -368,10 +376,10 @@ footer{text-align:center;color:var(--dim);font-size:.8rem;padding:24px}
     <div class="bars glass" id="bars"></div>
     <div class="saved">✓ Результат отправлен в админ-панель</div>
     <div class="actions">
-      <button class="btn" id="otherTest" onclick="renderChoose();go('choose')">Пройти второй тест <span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn" id="otherTest" onclick="renderChoose();go('choose')">Выбрать другой тест <span class="arr" aria-hidden="true">→</span></button>
       <button class="btn ghost" onclick="reset()">Новый ученик</button>
     </div>
-    <p class="note glass">Результат ориентировочный: интересы в твоём возрасте ещё формируются. Обсуди его с педагогом-психологом, родителями и друзьями, а лучше — попробуй себя в кружках и секциях выбранного направления.</p>
+    <p class="note glass" id="resNote">Результат ориентировочный: интересы в твоём возрасте ещё формируются. Обсуди его с педагогом-психологом, родителями и друзьями, а лучше — попробуй себя в кружках и секциях выбранного направления.</p>
   </section>
 
   <!-- ADMIN -->
@@ -545,8 +553,140 @@ const TESTS={
    head:(i,l)=>l==='uz'?'Bu sizga yoqadimi?':'Нравится ли тебе это?',
    q:(i,l)=>DOC.g9[l][i],scaleOf:i=>i%10,max:5}
 };
-const ORDER=['survey56','org7','klimov','abil8','golom'];
-Object.entries(TESTS).forEach(([k,t])=>t.id=k);
+/* ================= PSYCHOLOGICAL METHODS (uz, from the school documents) ================= */
+const U=s=>[s,s]; // option label: same text for both language slots (these forms exist only in Uzbek)
+const uq=(type,text,extra)=>({type,uz:text,ru:text,...extra});
+const sumP=(t,ans,from=0,to)=>{let v=0;for(let i=from;i<(to??t.items.length);i++){const j='abc'.indexOf(ans[i]);const it=t.items[i];if(j>=0)v+=(it.p||t.p)[j]}return v};
+const band=(v,list)=>list.find(b=>v>=b[0])||list[list.length-1]; // [min, text, lvl]
+
+/* 1-sinf — N.G. Luskanova, o‘quv motivatsiyasi */
+const ADAPT1=[
+ ['Senga maktab yoqadimi yoki unchalik yoqmaydimi?',['unchalik yoqmaydi','yoqadi','hecham yoqmaydi'],[1,3,0]],
+ ['Ertalab uygʻonib, doim xursandchilik bilan maktabga kelasanmi yoki koʻpincha uyda qolishni istaysanmi?',['koʻpincha uyda qolishni istayman','baʼzida borishni, baʼzida qolishni istayman','xursandchilik bilan maktabga boraman'],[0,1,3]],
+ ['Agar oʻqituvchi ertaga xohlaganlar kelib, xohlaganlar kelmasligi mumkin desa, sen maktabga borarmiding?',['bilmadim','uyda qolardim','maktabga borardim'],[1,0,3]],
+ ['Biror bir dars boʻlmasligi senga yoqadimi?',['yoqmaydi','baʼzida yoqadi, baʼzida yoqmaydi','yoqadi'],[3,1,0]],
+ ['Uy vazifalaring yoʻq boʻlishini xohlarmiding?',['xohlardim','xohlamasdim','bilmadim'],[0,3,1]],
+ ['Maktabda faqat tanaffus boʻlishini xohlarmiding?',['bilmadim','xohlamasdim','xohlardim'],[1,3,0]],
+ ['Sen ota-onangga maktab haqida koʻp gapirib berasanmi?',['koʻp gapirib beraman','kam gapirib beraman','umuman gapirib bermayman'],[3,1,0]],
+ ['Oʻqituvching oʻrniga boshqa mehribonroq oʻqituvchi kelishini xohlarmiding?',['bilmadim','xohlardim','xohlamasdim'],[1,0,3]],
+ ['Sinfda oʻrtoqlaring koʻpmi?',['kam','koʻp','umuman yoʻq'],[1,3,0]],
+ ['Senga sinfdoshlaring yoqadimi?',['yoqadi','unchalik yoqmaydi','yoqmaydi'],[3,1,0]]
+].map(([q,o,p])=>({q,o,p}));
+
+/* E.V. Leus — shaxs xususiyatlarini o‘rganish (deviant xulq-atvorga moyillik), 75 savol, 5 blok */
+const LEUS_Q=['Men har doim bergan vaʻdalarimni bajaraman.','Mening boshqalar bilan bo‘lishishni istamaydigan fikrlarim bor.','Jahlim chiqqanda tez-tez oʻzimni boshqara olmay qolaman.','Baʻzida gʻiybat qilishim mumkin.','Baʻzida oʻzim tushunmaydigan narsalar haqida gapirishga toʻgʻri keladi.','Men doim faqat rost gapiraman.','Maqtanishni yoqtiraman.','Men hech qachon kechikmayman.','Men barcha odatlarimni yaxshi deb bilaman.','Baʻzida ota-onam bilan gap talashib yoki janjallashib qolaman.','Baʻzan koʻchani kerakli joydan emas, oʻzim uchun qulay boʻlgan joyda kesib oʻtaman.','Men doim transportda yoʻl haqqini toʻlayman.','Baʻzida qoʻpol behayo soʻzlar bilan urishgim keladi.','Tanishlarim orasida menga yoqmaydigan odamlar ham bor.','Men hech qachon ijtimoiy xulq-atvor qoidalarini buzmayman.',
+'Men oʻqishni va ishlashni xohlamayman.','Men uydan ketib, boshqa joyda yashashim mumkin.','Meni yomon xulq-atvorim uchun militsiyaga olib ketishgan.','Agar menga kerak boʻlsa yoki chindan ham xohlasam, boshqa birovning narsasini olishim mumkin.','Men voyaga yetmaganlar ishlari boʻyicha boʻlimda roʻyxatga olinganman.','Meni koʻpincha atrofdagilar xafa qilishadi (laqab qoʻyishadi, kaltaklashadi, pul va narsalarni olib qoʻyishadi).','Mening sudlangan qarindoshlarim yoki tanishlarim bor.','Menda amalga oshishi kerak boʻlgan kuchli istaklarim bor.','Menda adolatni tiklash uchun qasos olish istagi bor.','Men atrofdagilarga ishonmayman.','Men buyuk va kuchli boʻlishni xohlayman.','Men umidsizlikni, xafagarchilikni, kuchsiz gʻazabni his qilyapman.','Men sinfdoshlarimga, boshqa odamlarga, kattalarga hasad qilaman.','Agar mumkin bo‘lmasa, ammo chindan xohlasangiz, unda mumkin.','Kuchli va boy odamlar barcha qoidalar va qonunlarga rioya qilishlari shart emas.',
+'Men tamaki chekaman.','Men pivo yoki boshqa spirtli ichimliklar iste’mol qilaman.','Men boʻyoq, yelimni hidlab ko‘rganman va psixotrop dori vositalarini isteʻmol qilganman.','Ota-onam tez-tez spirtli ichimliklarni isteʻmol qilib turishadi.','Doʻstlarim chekadilar, spirtli ichimliklar ichishadi.','Insonlar mast qiluvchi ichimliklarni kayfiyatni koʻtarish uchun isteʻmol qiladilar.','Spirtli ichimliklar isteʻmol qilish va tamaki mahsulotlarini chekish – ulgʻayganlik belgisi.','Oiladagi, maktabdagi muammolardan yoki yolgʻizlikdan ichgim yoki chekkim keladi.','Bolalar, kattalar urf bo‘lganligi va topish osonligi sababli ichib, chekadilar.','Bolalar qiziquvchanlikdan, ahmoqlikdan ichishadi va chekishadi.','Biror narsadan lazzatlanish – hayotda intilish kerak boʻlgan eng muhim narsa.','Menga kuchli hissiyotlar va tajriba kerak.','Hech kimga bildirmay, spirtli ichimliklar, tamaki mahsulotlari va giyohvand moddalarni sinab koʻrgim keladi.','Spirtli ichimliklar va tamakining odamlarga zararli taʻsirini boʻrttirib yuborishgan.','Agar atrofimdagilar chekishsa, ichishsa, men ham buni qilaman.',
+'Men hayvonlarga, odamlarga kamdan-kam achinaman.','Men tez-tez oʻqituvchilar, sinfdoshlar bilan bahslashaman yoki tortishaman.','Ota-onam bilan tez-tez urishib turaman.','Men haqoratlarni kechirmayman.','Kayfiyatim yomon boʻlsa, boshqa birovni ham xafa qilib qoʻyishim mumkin.','Boshqalarni gʻiybat qilishni yaxshi koʻraman.','Menga hamma boʻysunishini xohlayman.','Men bahslarni soʻz bilan emas, janjal bilan hal qilishni afzal koʻraman.','Doʻstlarim bilan birga men biror narsani buzishim, begonalarni bezovta qilishim mumkin.','Koʻpincha men jirkanish, nafrat, gʻazabni his qilaman.','Menda biror narsani sindirish, baland ovozda gapirish, eshikni taqillatib yopish, baqirish, janjal qilish istagi bor.','Gʻazablanganimda baqirishim yoki kimnidir urishim mumkin.','Men baʻzi jangovar harakatlarda mamnuniyat bilan qatnashgan boʻlardim.','Agar biror narsa menga yoqmasa, boshqa birovning narsasini ataylab buzishim mumkin.','Men katta va kuchli boʻlishni xohlayman.',
+'Meni hech kim tushunmayotganini, hech kim menga qiziqmayotganini his qilyapman.','Menga hech narsa bogʻliq emasligini his qilaman, umidsizlikka tushaman.','Oʻzimga baʻzida zarar yetkazishim mumkin.','Maoshi yaxshi boʻlsa, hayotim uchun xavfli boʻlgan ishga ham kirishardim.','Oʻzimga turli yoʻllar bilan yetkazgan har qanday zarar kattalarning eʻtiborini tortadi va ular menga boshqacha munosabatda boʻlishadi, deb o‘ylayman.','Boshqalar, ota-onalar oldida oʻzimni aybdor his qilaman.','Muammolarimni oʻzim hal qila olmayman, boshqalarning yordamini kutaman.','Roʻyobga chiqmagan orzularim juda koʻp.','Men oʻzimni yaxshi inson deb oʻylamayman.','Nima qilish mumkin va nima mumkin emasligini har doim ham tushunmayman.','Men koʻpincha biron bir narsa xususida qaror qabul qila olmayman.','Koʻprik ustida turganimda, baʻzan pastga sakragim keladi.','Men iliq, ishonchli munosabatlarga ehtiyoj sezaman.','Ataylab ogʻriqqa chidash baʻzida men uchun yoqimli.','Men his-hayajonga toʻla hayotga ehtiyoj sezaman.'];
+const LEUS_SC=[
+ {s:'I',ru:'Социально обусловленное поведение',uz:'Ijtimoiy shartli xulq-atvor',lv:['Ijtimoiy shartli xulq-atvorning yoʻqligi, individuallashuv','Ijtimoiy shartli xulq-atvor mavjud','Ijtimoiy shartli xulq-atvor shakllangan'],info:true},
+ {s:'II',ru:'Делинквентное поведение',uz:'Delinkvent xulq-atvor',lv:['Delinkvent xulq-atvor belgilari yoʻq','Delinkvent xulq-atvorga vaziyatga bogʻliq moyillik','Delinkvent xulq-atvorning shakllangan modeli']},
+ {s:'III',ru:'Аддиктивное поведение',uz:'Qaramlik (addiktiv) xulq-atvor',lv:['Qaramlik xulq-atvor belgilari yoʻq','Qaramlik xulq-atvorga vaziyatga bogʻliq moyillik','Qaramlik xulq-atvorning shakllangan modeli']},
+ {s:'IV',ru:'Агрессивное поведение',uz:'Agressiv xulq-atvor',lv:['Agressiv xulq-atvor belgilari yoʻq','Agressiv xulq-atvorga vaziyatga bogʻliq moyillik','Agressiv xulq-atvorning shakllangan modeli']},
+ {s:'V',ru:'Суицидальное (аутоагрессивное) поведение',uz:'Suitsidal (autoagressiv) xulq-atvor',lv:['Suitsidal xulq-atvor belgilari yoʻq','Suitsidal xulq-atvorga vaziyatga bogʻliq moyillik','Suitsidal xulq-atvorning shakllangan modeli']}];
+
+/* Suitsidga moyillik (5–11) */
+const SUIC_Q=['Orzu-umidlarning roʻyobga chiqishi uchun faqat taqdir muhim oʻrin tutishi mumkinmi?','Sizning baxtli hayot kechirishingiz uchun kattalarning gʻamxoʻrligi yetarlimi?','Kelajakda siz quradigan oila oʻsayotgan oilangizga oʻxshashini xohlaysizmi?','Tengdoshlaringiz bilan boʻlgan munosabatlaringiz sizni qoniqtiradimi?','Oila aʼzolaringiz sizni toʻgʻri tushunadilarmi?','Siz oilaviy nizolarda oʻzingizni aybdor hisoblaysizmi?','Oiladagi muammolarni hal etishda sizning fikringiz inobatga olinadimi?','Siz oila aʼzolaringiz davrasida har doim boʻlishni xohlaysizmi?','Sizni atrofdagilar bilan munosabatingiz qoniqtiradimi?','Agar kishining qoʻlidan ish kelmasa va yaxshi natijaga erisha olmasa, bunda atrofdagilarni sababchi deb hisoblash toʻgʻrimi?','Oʻqituvchilaringizning siz bilan munosabatlari yaxshimi?','Voqea-hodisalarda oʻzingizning befarqligingiz yakkalanib qolishga sabab boʻladimi?','Erta tongda uyqudan har doim tetik va yaxshi kayfiyatda uygʻonasizmi?','Boʻlar-boʻlmas narsalardan arazlash odatingizni tark eta olasizmi?','Hayotdagi omadsizliklarni toʻgʻri yoki hech qanday xafagarchiliklarsiz qabul qila olasizmi?','Har doim quvnoq va yaxshiliklarni kutib, koʻtarinki kayfiyatda yurishga harakat qilasizmi?','Qattiq xafa boʻlganingizda koʻnglingizni kimgadir ochasizmi?','Toʻy-hasam yoki mehmondorchiliklarga borish sizga yoqadimi?','Koʻz yoshi toʻkib yurishdan koʻra, quvnoq yurishni xush koʻrasizmi?','Qattiq tushkunlikka tushganingizda bu holatdan tez chiqib keta olasizmi?'];
+
+/* 5-sinf moslashuvi */
+const A5_KEY_YES=[1,4,5,6,8,9,10,12,13,14,15];
+const A5_FEEL=['Xotirjamlik','Charchoqlik','Zerikish','Xursandchilik','Oʻziga ishonch','Xavotirlilik','Oʻzidan qoniqmaslik','Gʻazablanish','Gumonsirash','Xafa boʻlish','Qoʻrquv','Xoʻrlanganlik hissi','Kelajakdan xavotirlanish','Minnatdorchilik','Oʻqituvchilarga nisbatan simpatiya','Bu yerga kelishni xohlash'];
+const A5_POS=[0,3,4,13,14,15];
+const A5_SURVEY=[
+ uq('h','1-qism. Oxirgi paytdagi kayfiyatim',{note:'Har bir tasdiqni “Oxirgi paytda…” soʻzlari bilan boshlab oʻqing. Agar oʻzgarish boʻlmagan boʻlsa — “Yoʻq” deb belgilang.'}),
+ ...['Men maktabda tez charchayapman','Mening ishlarim boshqa bolalarnikiga nisbatan yaxshi deb oʻylayman','Men maktabda oʻzimni erkin his qilaman','Menda baʼzida boshim aylanishi, koʻnglim aynishi va holsizlanish paydo boʻladi','Oʻqituvchilar menga koʻp tanbeh berishyapti','Oʻzimga ishonch yetishmayapti','Oʻzimni xavfsiz sezyapman','Men qiyinchilikdan chekinyapman','Tez xafa boʻlishim va hatto yigʻlab yuborishim mumkin','Sinfdoshlarim va doʻstlarim bilan tez-tez janjallashyapman','Uy vazifalari sinf ishiga nisbatan qiziqroq','Oʻqituvchilarning dars oʻtishi tushunarsiz','Men omadsizliklardan uzoq vaqt tashvishlanaman','Men uyquga toʻymayapman','5-sinfda ham oʻtgan yildagi oʻqituvchilarim dars berishini xohlardim']
+   .map((s,i)=>uq('radio','Oxirgi paytda: '+s,{o:[U('Ha'),U('Yoʻq')],part:'anx',n:i+1})),
+ uq('h','2-qism. Maktab hayotidan qoniqish'),
+ ...['Maktabga xursand boʻlib ketaman','Odatda maktabda kayfiyatim yaxshi','Oʻqituvchilarimiz yaxshi','Maktabda sevimli darslarim bor','Yangi oʻqituvchilarga koʻnikib qoldim','Boshlangʻich sinflarda yaxshiroq edi','Yozgi taʼtilda maktabni sogʻindim']
+   .map((s,i)=>uq('radio',s,{o:[U('Yoʻq'),U('Har doim ham emas'),U('Ha')],p:i===5?[2,1,0]:[0,1,2],part:'sat'})),
+ uq('text','Jumlani davom ettir: “Menga maktabda yoqadi / yoqmaydi …”'),
+ uq('h','3-qism. Maktabdagi his-tuygʻularim'),
+ uq('multi','Berilgan 16 ta tuygʻudan maktabda eng koʻp his qiladigan 8 tasigacha tanlang',{o:A5_FEEL.map(U),max:8,part:'feel'})];
+
+/* Anonim anketa — bolalarni himoya qilish (5–11) */
+const ANON_SEC=[['I. Psixologik xavfsizlik',['Maktabga kelganimda oʻzimni xotirjam va ishonchli his qilaman.','Xato qilsam yoki fikrim boshqalarnikidan farq qilsa, buning uchun meni masxara qilishmaydi.','Kayfiyatim tushganida yoki muammoga duch kelganimda maktabda meni tushunadigan inson bor deb hisoblayman.']],
+ ['II. Jismoniy xavfsizlik',['Maktab hududi (sinf xonalari, yoʻlaklar, sport maydoni va hovli)da oʻzimni jismoniy jihatdan xavfsiz his qilaman.','Favqulodda vaziyatlarda (yongʻin, zilzila yoki boshqa xavfli holatlar) qanday harakat qilishni bilaman.','Tanaffus va darsdan tashqari vaqtlarda oʻquvchilarning xavfsizligini taʼminlash uchun nazorat yetarli deb hisoblayman.']],
+ ['III. Bulling va kamsitish',['Sinfimizda har bir oʻquvchiga teng va hurmat bilan munosabatda boʻlinadi.','Agar bulling yoki kamsitish holati yuz bersa, maktab xodimlari bunga oʻz vaqtida eʼtibor qaratadi.','Maktabda oʻquvchilarni masxara qilish yoki laqab bilan chaqirish holatlari uchraydi.']],
+ ['IV. Kiberxavfsizlik',['Internet yoki ijtimoiy tarmoqlarda haqorat, tahdid yoki bezovta qiluvchi xabarlar olganman.','Internetda shaxsiy maʼlumotlarimni qanday himoya qilishni bilaman.','Notanish insonlar bilan internet orqali muloqot qilish xavfli ekanligini bilaman.']],
+ ['V. Kattalar bilan munosabat',['Oʻqituvchilar menga hurmat bilan munosabatda boʻladi.','Maktabdagi kattalarga muammolarim haqida bemalol murojaat qila olaman.','Maktab psixologiga ishonaman.']],
+ ['VI. Yordam va himoya',['Agar men yoki doʻstim xavfli vaziyatga tushsa, kimga murojaat qilishni bilaman.','Maktabda bolalarni himoya qilish qoidalari haqida maʼlumot berilgan.','Zarurat tugʻilganda yordam soʻrashdan tortinmayman.']],
+ ['VII. Umumiy baholash',['Maktabdagi psixologik muhit meni qoniqtiradi.','Men maktabni xavfsiz va doʻstona maskan deb hisoblayman.']]];
+const ANON_REV=[9,10]; // “Ha” here means a problem → points reversed
+let anonN=0;
+const ANON_SURVEY=[].concat(...ANON_SEC.map(([h,qs],si)=>[uq('h',h),...qs.map(s=>{anonN++;return uq('radio',s,{o:[U('Ha'),U('Baʼzan'),U('Yoʻq')],p:ANON_REV.includes(anonN)?[1,2,3]:[3,2,1],part:'s'+si})})]),
+ [uq('text','Qoʻshimcha fikr (ixtiyoriy): sizningcha, maktabda bolalar xavfsizligini yanada yaxshilash uchun nimalarga eʼtibor qaratish kerak?',{opt:true})]);
+
+/* 9 va 11-sinf so‘rovnomalari */
+const SOHA=['Sanoat','Texnika','Qurilish','Qishloq xoʻjaligi','Ishlab chiqarish','Xizmat koʻrsatish','Sanʼat','Taʼlim','AKT','Sogʻliqni saqlash','Harbiy','Moliya'].map(U);
+const FANLAR=['Ona tili','Adabiyot','Rus tili','Chet tili','Tarix','Davlat va huquq','Matematika (Algebra)','Informatika va AT','Kimyo','Fizika (astronomiya)','Biologiya','Geografiya','Musiqa','Tasviriy sanʼat','ChQBT','Jismoniy tarbiya'].map(U);
+const Q_INFL=uq('multi','Kelgusida tanlagan taʼlim muassasangiz yoki faoliyat yoʻnalishingiz boʻyicha kim yordam berdi yoki nima taʼsir koʻrsatdi?',{o:['Oʻzim xohladim','Ota-onam va yaqinlarimning maslahati','Doʻstlarimning maslahati','Oʻqituvchimning maslahati','Boshqa ijobiy sabablar'].map(U)});
+const Q_COMMON=[
+ uq('single','Kelajakda qaysi sohada ishlashni istaysiz?',{o:SOHA,other:true}),
+ uq('multi','Kelajak kasbingizni tanlashning asosiy sabablari?',{o:['Koʻproq daromad topish uchun','Yaxshi lavozimda ishlash va karyera qilish','Hurmatli va obroʻli boʻlish uchun','Jamiyatga foyda keltirish uchun','Qiziqqan kasbni chuqurroq oʻrganish uchun'].map(U)}),
+ uq('multi','Qaysi fanlar sizni qiziqtiradi? (4 tagacha tanlash mumkin)',{o:FANLAR,other:true,max:4}),
+ uq('multi','Tanlagan kasbingiz toʻgʻrisida qaysi manbalardan maʼlumotga ega boʻlasiz?',{o:['Maktablarda oʻtkazilgan tadbirlarda','Ijtimoiy tarmoqlardan','Ommaviy axborot vositalaridan','Kasb egalaridan','Oila aʼzolarimdan'].map(U)}),
+ uq('multi','Kasb tanlashdagi muhim omillar?',{o:['Oiladagi yoshi kattalarning qarashlari va maslahati','Doʻst (oʻrtoq)larning qarashlari va maslahati','Maktab jamoasi va oʻqituvchilarning qarashlari hamda maslahati','Shaxsiy kasbiy rejalarning mavjudligi','Maʼlum bir kasbga qobiliyat','Jamiyatda oʻz oʻrnini topishi','Kasblar toʻgʻrisida axborotga ega boʻlish','Maʼlum bir kasbga moyillik'].map(U)})];
+const AFTER11=['Oliy taʼlim muassasasiga oʻqishga kirmoqchiman','Texnikumga oʻqishga kirmoqchiman','Kollejga oʻqishga kirmoqchiman','Kasbga tayyorlash markazlarida oʻqib, tadbirkorlik bilan shugʻullanish','Javob berishga qiynalaman'].map(U);
+const Q9_SURVEY=[
+ uq('single','Siz maktabning 9-sinfini tamomlagandan soʻng qayerda oʻqishni davom ettirishni istaysiz?',{o:['Maktabning 10-sinfida','Kasb-hunar maktabida','Akademik litseyda'].map(U)}),
+ uq('single','Agar siz akademik litseyni tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz?',{o:['Aniq fanlar','Ijtimoiy-gumanitar fanlar','Tabiiy fanlar','Xorijiy filologiya'].map(U),opt:true}),
+ uq('text','Agar siz kasb-hunar maktabini tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz? (yoʻnalishni aniq yozing)',{opt:true}),
+ uq('single','10-sinfda oʻqishni davom ettirishni tanlashingizdan maqsad?',{o:AFTER11,opt:true}),
+ Q_INFL,...Q_COMMON];
+const Q11_SURVEY=[
+ uq('single','Siz maktabning 11-sinfini tamomlagandan soʻng qayerda oʻqishni davom ettirishni istaysiz?',{o:AFTER11}),
+ uq('text','Agar siz OTMni tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz? (yoʻnalishni aniq yozing)',{opt:true}),
+ uq('single','Qayerdagi OTMga kirmoqchisiz?',{o:['Xorijdagi','Xorijiy OTMlarning respublikamizdagi filiallariga','Respublikadagi (markaziy) OTMlarga','Hududdagi OTMlarga'].map(U),opt:true}),
+ uq('single','Qaysi idoraviy boʻysunuvi va mulkchilik shaklidagi OTMda oʻqimoqchisiz?',{o:['Davlat','Nodavlat'].map(U),opt:true}),
+ Q_INFL,...Q_COMMON];
+
+/* scoring of the survey-form methods: answers[i].sel = [option index] */
+const formPts=(t,ans,part)=>{let v=0;t.survey.forEach((q,i)=>{if(q.type==='radio'&&(!part||q.part===part)&&ans[i]&&ans[i].sel.length)v+=(q.p||[0,0,0])[ans[i].sel[0]]});return v};
+
+const NEW_TESTS={
+ adapt1:{grades:[1],group:'psy',gradeLabel:'1 класс',title:'Мотивация к учёбе (Лусканова)',desc:'Как первоклассник относится к школе: учебная мотивация и адаптация. Вопросы лучше читать ребёнку вслух.',count:10,time:'5 мин',langs:['uz'],kind:'opt',hide:true,
+   uzT:{title:'Oʻquv motivatsiyasi (N.G. Luskanova)',desc:'Birinchi sinf oʻquvchisining maktabga munosabati va moslashuvi. Savollarni bolaga ovoz chiqarib oʻqib bering.',gradeLabel:'1-sinf',time:'5 daq'},
+   head:{uz:'Javobingni tanla'},items:ADAPT1,
+   evalr(a){const v=sumP(this,a);const b=band(v,[[25,'Oʻquv motivatsiyasi yuqori',0],[20,'Oʻquv motivatsiyasi oʻrtacha',0],[15,'Maktabga munosabat ijobiy, lekin bolani koʻproq oʻqishdan tashqari tomonlar qiziqtiradi',1],[10,'Oʻquv motivatsiyasi past',2],[0,'Maktabga salbiy munosabat, moslashmaganlik',3]]);
+     return{total:v,max:30,level:b[1],lvl:b[2],parts:[{name:'Umumiy ball',v,max:30,level:b[1],lvl:b[2]}]}}},
+ adapt5:{grades:[5],group:'psy',gradeLabel:'5 класс',title:'Адаптация в 5 классе',desc:'Тревожность в период перехода в 5 класс, удовлетворённость школьной жизнью и школьные чувства.',count:A5_SURVEY.filter(q=>q.type!=='h').length,time:'10 мин',langs:['uz'],kind:'form',hide:true,
+   uzT:{title:'5-sinf oʻquvchisining moslashuvi',desc:'5-sinfga oʻtish davridagi xavotirlanish, maktab hayotidan qoniqish va maktabdagi his-tuygʻular.',gradeLabel:'5-sinf',time:'10 daq'},
+   instr:{uz:'Har bir tasdiqni diqqat bilan oʻqing va oʻzingizga mos javobni belgilang. Toʻgʻri yoki notoʻgʻri javob yoʻq.'},survey:A5_SURVEY,
+   evalr(a){let anx=0;this.survey.forEach((q,i)=>{if(q.part==='anx'&&a[i]&&a[i].sel.length){const yes=a[i].sel[0]===0;if(A5_KEY_YES.includes(q.n)?yes:!yes)anx++}});
+     const b=band(anx,[[11,'Juda yuqori darajada xavotirlanish',3],[8,'Yuqori darajada xavotirlanish',2],[5,'Oʻrta darajada xavotirlanish',1],[0,'Past darajada xavotirlanish',0]]);
+     const sat=formPts(this,a,'sat');const fi=this.survey.findIndex(q=>q.part==='feel'),fs=(a[fi]&&a[fi].sel)||[],pos=fs.filter(j=>A5_POS.includes(j)).length;
+     return{total:anx,max:15,level:b[1],lvl:b[2],parts:[{name:'Xavotirlanish',v:anx,max:15,level:b[1],lvl:b[2]},{name:'Maktab hayotidan qoniqish',v:sat,max:14,level:sat>=10?'Yuqori':sat>=6?'Oʻrtacha':'Past',lvl:sat>=6?0:1},{name:'Ijobiy tuygʻular (tanlanganlardan)',v:pos,max:fs.length||8,level:`ijobiy ${pos}, salbiy ${fs.length-pos}`,lvl:fs.length&&pos*2<fs.length?1:0}]}}},
+ leus:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Особенности личности (Э.В. Леус)',desc:'Склонность к отклоняющемуся поведению: 5 шкал — социально обусловленное, делинквентное, аддиктивное, агрессивное, аутоагрессивное.',count:75,time:'15 мин',langs:['uz'],kind:'opt',hide:true,
+   uzT:{title:'Shaxs xususiyatlarini oʻrganish (E.V. Leus)',desc:'Xulq-atvor xususiyatlari: 5 shkala boʻyicha 75 ta tasdiq.',gradeLabel:'5–11-sinflar',time:'15 daq'},
+   head:{uz:'Tasdiqqa qoʻshilsangiz — “Ha”, qoʻshilmasangiz — “Yoʻq”, ishonchingiz komil boʻlmasa — “Baʻzan”'},
+   opts:['Ha','Baʻzan','Yoʻq'],p:[2,1,0],items:LEUS_Q.map(q=>({q})),
+   evalr(a){const parts=LEUS_SC.map((sc,k)=>{const v=sumP(this,a,k*15,k*15+15),x=v>=21?2:v>=11?1:0;return{name:sc.uz,ru:sc.ru,v,max:30,level:sc.lv[x],lvl:sc.info?0:[0,2,3][x]}});
+     const risk=parts.filter(p=>p.lvl>=2),lvl=Math.max(...parts.map(p=>p.lvl));
+     return{total:null,max:null,level:risk.length?'Diqqat: '+risk.map(p=>`${p.name} ${p.v}/30`).join('; '):'Xavfli shkalalar boʻyicha belgilar yoʻq',lvl,parts}}},
+ suic:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Отношение к жизни (склонность к суициду)',desc:'Скрининг эмоционального благополучия: 20 вопросов. Результат видит только психолог.',count:20,time:'7 мин',langs:['uz'],kind:'opt',hide:true,
+   uzT:{title:'Hayotga munosabat soʻrovnomasi',desc:'Kayfiyat, oila va atrofdagilar bilan munosabat haqida 20 ta savol.',gradeLabel:'5–11-sinflar',time:'7 daq'},
+   head:{uz:'Savolga “Ha”, “Yoʻq” yoki “Bilmayman” deb javob bering'},
+   opts:['Ha','Yoʻq','Bilmayman'],p:[3,1,2],items:SUIC_Q.map(q=>({q})),
+   evalr(a){const v=sumP(this,a);const b=band(v,[[50,'Suitsiddan yiroq',0],[40,'Oʻziga nisbatan biroz eʼtibor talab',1],[30,'Salbiy holatlarga taʼsirchan',2],[0,'Chuqurroq psixologik tashxisdan oʻtkazish tavsiya etiladi',3]]);
+     return{total:v,max:60,level:b[1],lvl:b[2],parts:[{name:'Umumiy ball',v,max:60,level:b[1],lvl:b[2]}]}}},
+ anon:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Анонимная анкета: защита детей',desc:'Оценка безопасной образовательной среды. Анкета анонимная — имя не сохраняется.',count:ANON_SURVEY.filter(q=>q.type!=='h').length,time:'7 мин',langs:['uz'],kind:'form',hide:true,anon:true,
+   uzT:{title:'Anonim anketa: bolalarni himoya qilish',desc:'Xavfsiz taʼlim muhitini baholash. Anketa anonim — ismingiz saqlanmaydi.',gradeLabel:'5–11-sinflar',time:'7 daq'},
+   instr:{uz:'Anketa anonim: ismingiz saqlanmaydi. Har bir tasdiqqa “Ha”, “Baʼzan” yoki “Yoʻq” deb javob bering.'},survey:ANON_SURVEY,
+   evalr(a){const v=formPts(this,a);const b=band(v,[[48,'Psixologik va ijtimoiy xavfsizlik muhiti yuqori darajada',0],[35,'Muhit qoniqarli, ayrim yoʻnalishlarda profilaktika tavsiya etiladi',1],[0,'Xavf omillari mavjud, qoʻshimcha monitoring zarur',2]]);
+     const parts=ANON_SEC.map(([h,qs],si)=>{const pv=formPts(this,a,'s'+si),mx=qs.length*3;return{name:h.replace(/^[IVX]+\.\s*/,''),v:pv,max:mx,level:pv>=mx*.8?'yaxshi':pv>=mx*.6?'qoniqarli':'eʼtibor talab',lvl:pv>=mx*.6?0:1}});
+     return{total:v,max:60,level:b[1],lvl:b[2],parts}}},
+ q9:{grades:[9],group:'prof',gradeLabel:'9 класс',title:'Анкета для 9 класса',desc:'Где продолжить учёбу после 9 класса, сфера будущей работы, интересные предметы.',count:Q9_SURVEY.length,time:'7 мин',langs:['uz'],kind:'form',hide:true,
+   uzT:{title:'9-sinf oʻquvchilari uchun soʻrovnoma',desc:'9-sinfdan keyin qayerda oʻqish, kelajakdagi soha va qiziqarli fanlar.',gradeLabel:'9-sinf',time:'7 daq'},
+   instr:{uz:'Savollarga oʻzingizning haqiqiy fikringiz asosida javob bering.'},survey:Q9_SURVEY},
+ q11:{grades:[11],group:'prof',gradeLabel:'11 класс',title:'Анкета для 11 класса',desc:'Планы после школы: вуз, направление, сфера будущей работы.',count:Q11_SURVEY.length,time:'7 мин',langs:['uz'],kind:'form',hide:true,
+   uzT:{title:'11-sinf oʻquvchilari uchun soʻrovnoma',desc:'Maktabdan keyingi rejalar: OTM, yoʻnalish, kelajakdagi soha.',gradeLabel:'11-sinf',time:'7 daq'},
+   instr:{uz:'Savollarga oʻzingizning haqiqiy fikringiz asosida javob bering.'},survey:Q11_SURVEY}};
+
+Object.assign(TESTS,NEW_TESTS);
+const ORDER=['adapt1','survey56','adapt5','org7','klimov','abil8','golom','q9','q11','leus','suic','anon'];
+Object.entries(TESTS).forEach(([k,t])=>{t.id=k;if(t.kind==='opt')t.q=i=>t.items[i].q});
+const SV=t=>t.survey||SURVEY;
 /* ================= O‘ZBEK (LOTIN) ================= */
 const KL_Q_UZ=[
 ["Hayvonlarni parvarish qilish","Mashina va asboblarga xizmat ko‘rsatish (kuzatish, sozlash)"],
@@ -606,23 +746,24 @@ const TESTS_UZ={
 /* static interface: Russian text → Uzbek (Latin) */
 const UZ={
  'На главную':'Bosh sahifa','Профориентация':'Kasbga yo‘naltirish','О тестах':'Testlar haqida','Админ-панель':'Admin panel',
- '✦ Тесты на профориентацию · 5–11 классы':'✦ Kasbga yo‘naltirish testlari · 5–11-sinflar',
+ '✦ Профориентация и психологические опросники · 1–11 классы':'✦ Kasbga yo‘naltirish va psixologik so‘rovnomalar · 1–11-sinflar',
  'Куда тебя тянет':'Seni aslida','на самом деле?':'nima qiziqtiradi?',
  'Ответь на короткие вопросы и узнай, какие занятия и профессии тебе ближе всего. Выбери свой класс — и сразу попадёшь в нужный тест.':'Qisqa savollarga javob ber va qaysi mashg‘ulot va kasblar senga eng yaqin ekanini bilib ol. Sinfingni tanla — va darhol kerakli testga o‘tasan.',
- 'тестов':'ta test','10–15 мин':'10–15 daq','на прохождение':'topshirish uchun','два языка':'ikki til',
+ 'методик':'ta metodika','10–15 мин':'10–15 daq','на прохождение':'topshirish uchun','два языка':'ikki til',
  'Фамилия и имя':'Familiya va ism','Иванов Иван':'Karimov Aziz','Класс':'Sinf','Выбери класс':'Sinfni tanla',
- '5 класс':'5-sinf','6 класс':'6-sinf','7 класс':'7-sinf','8 класс':'8-sinf','9 класс':'9-sinf','10 класс':'10-sinf','11 класс':'11-sinf',
+ '1 класс':'1-sinf','5 класс':'5-sinf','6 класс':'6-sinf','7 класс':'7-sinf','8 класс':'8-sinf','9 класс':'9-sinf','10 класс':'10-sinf','11 класс':'11-sinf',
  'Буква (А, Б…)':'Harf (A, B…)','Буква класса':'Sinf harfi','Школа (номер)':'Maktab (raqami)','Например: 23':'Masalan: 23','Город':'Shahar','Например: Ангрен':'Masalan: Angren',
  'Правильных ответов нет — отвечай честно и по первому впечатлению.':'To‘g‘ri yoki noto‘g‘ri javob yo‘q — halol va birinchi taassurot bo‘yicha javob ber.',
- 'Дальше':'Davom etish','✦ Выбери тест':'✦ Testni tanla','Выбери один из двух тестов':'Ikki testdan birini tanla','← Изменить данные':'← Ma’lumotlarni o‘zgartirish',
+ 'Дальше':'Davom etish','✦ Выбери тест':'✦ Testni tanla','Выбери тест':'Testni tanla','← Изменить данные':'← Ma’lumotlarni o‘zgartirish',
  'Вопрос':'Savol','из':'/','Выйти':'Chiqish','← Назад':'← Orqaga','Отправить анкету':'So‘rovnomani yuborish',
  '✦ Твой результат':'✦ Sening natijang','✓ Результат отправлен в админ-панель':'✓ Natija admin panelga yuborildi',
- 'Пройти второй тест':'Ikkinchi testni topshirish','Новый ученик':'Yangi o‘quvchi',
+ 'Выбрать другой тест':'Boshqa testni tanlash','Новый ученик':'Yangi o‘quvchi',
  'Результат ориентировочный: интересы в твоём возрасте ещё формируются. Обсуди его с педагогом-психологом, родителями и друзьями, а лучше — попробуй себя в кружках и секциях выбранного направления.':'Natija taxminiy: sening yoshingda qiziqishlar hali shakllanmoqda. Uni psixolog, ota-onang va do‘stlaring bilan muhokama qil, eng yaxshisi — tanlangan yo‘nalishdagi to‘garak va seksiyalarda o‘zingni sinab ko‘r.',
  '✦ О тестах':'✦ Testlar haqida','Какие тесты есть на сайте':'Saytda qanday testlar bor',
  'Для педагога: результаты помогают начать разговор о профессиях, но не являются диагнозом. Сочетайте их с беседой и наблюдением, обсудите с учеником, какие кружки и предметы помогут развить его склонности.':'O‘qituvchi uchun: natijalar kasblar haqida suhbatni boshlashga yordam beradi, lekin tashxis emas. Ularni suhbat va kuzatish bilan birga qo‘llang, o‘quvchi bilan qaysi to‘garak va fanlar uning moyilliklarini rivojlantirishga yordam berishini muhokama qiling.',
  'Пройти тест':'Testni boshlash','Тесты на профориентацию · для образовательных учреждений':'Kasbga yo‘naltirish testlari · ta’lim muassasalari uchun',
  'Прервать тест? Ответы не сохранятся.':'Testni to‘xtatasizmi? Javoblar saqlanmaydi.','Прервать анкету? Ответы не сохранятся.':'So‘rovnomani to‘xtatasizmi? Javoblar saqlanmaydi.'};
+Object.entries(NEW_TESTS).forEach(([k,t])=>TESTS_UZ[k]=t.uzT);
 let UI=localStorage.getItem('ddo_ui')==='uz'?'uz':'ru';
 const T=s=>UI==='uz'&&UZ[s]?UZ[s]:s;
 const L=(ru,uz)=>UI==='uz'?uz:ru;
@@ -696,7 +837,7 @@ addEventListener('online',syncPending);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LANG_NAME={ru:'Русский',uz:'O‘zbekcha'};
-let S={test:null,lang:'ru',i:0,answers:[],startedAt:0,busy:false};
+let S={test:null,lang:'ru',i:0,answers:[],startedAt:0,busy:false,done:[]};
 
 function go(v){
   document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
@@ -735,25 +876,33 @@ function start(){
   let first=null;
   [['fio','fio'],['klass','grade'],['school','school'],['city','city']].forEach(([f,id])=>{const bad=!$(id).value.trim();$('f-'+f).classList.toggle('err',bad);if(bad&&!first)first=$(id)});
   if(first){first.focus();return}
+  S.done=[];
   const ids=testsFor(gradeVal());
   if(ids.length===1)pick(ids[0]);else{renderChoose();go('choose')}
 }
 // 5–6 → анкета; 7/8/9 → тест своего класса или Климов; 10–11 → Климов
-function testsFor(g){return g<=6?['survey56']:g===7?['org7','klimov']:g===8?['abil8','klimov']:g===9?['golom','klimov']:['klimov']}
+function testsFor(g){
+  const prof=g<5?[]:g<=6?['survey56']:g===7?['org7','klimov']:g===8?['abil8','klimov']:g===9?['golom','klimov','q9']:g===10?['klimov']:['klimov','q11'];
+  const psy=g===1?['adapt1']:g>=5?[...(g===5?['adapt5']:[]),'leus','suic','anon']:[];
+  return[...prof,...psy];
+}
 function exitTest(){const ids=testsFor(gradeVal());go(ids.length>1?'choose':'intro')}
 function renderChoose(){
   const st=student(),g=gradeVal();
   $('who').innerHTML=`<b>${esc(st.fio)}</b> · ${esc(stuLine(st))}`;
-  const ids=testsFor(g),rec=id=>id!=='klimov';
-  $('tests').innerHTML=ids.map(id=>{const t=TESTS[id];return `<button class="tcard glass ${rec(id)?'rec':''}" onclick="pick('${id}')">
-    ${rec(id)?`<span class="badge">${L(`Тест ${g} класса`,`${g}-sinf testi`)}</span>`:''}
+  const ids=testsFor(g),own=id=>TESTS[id].group==='prof'&&!['klimov','survey56'].includes(id);
+  const card=id=>{const t=TESTS[id],done=S.done.includes(id);
+    const badge=done?`<span class="badge done">✓ ${L('Пройден','Topshirildi')}</span>`:t.anon?`<span class="badge">${L('Анонимно','Anonim')}</span>`:own(id)?`<span class="badge">${L(`Тест ${g} класса`,`${g}-sinf testi`)}</span>`:'';
+    return `<button class="tcard glass ${own(id)?'rec':''} ${done?'is-done':''}" onclick="pick('${id}')">${badge}
     <span class="grade">${id==='klimov'?L('Для 7–11 классов','7–11-sinflar uchun'):tt(t,'gradeLabel')}</span><h3>${tt(t,'title')}</h3><p>${tt(t,'desc')}</p>
-    <span class="meta2">${t.count} ${L('вопросов','ta savol')} · ${tt(t,'time')} · ${t.langs.map(l=>l.toUpperCase()).join(' / ')}</span></button>`}).join('');
+    <span class="meta2">${t.count} ${L('вопросов','ta savol')} · ${tt(t,'time')} · ${t.langs.map(l=>l.toUpperCase()).join(' / ')}</span></button>`};
+  const groups=[['prof',L('Профориентация','Kasb tanlash')],['psy',L('Психологические опросники','Psixologik so‘rovnomalar')]].map(([k,h])=>[h,ids.filter(id=>(TESTS[id].group||'prof')===k)]).filter(x=>x[1].length);
+  $('tests').innerHTML=groups.map(([h,list])=>(groups.length>1?`<h3 class="tgroup">${h}</h3>`:'')+list.map(card).join('')).join('');
 }
 function pick(id){
   const t=TESTS[id];S.test=id;S.startedAt=Date.now();
   S.lang=t.langs.includes(UI)?UI:t.langs[0];
-  if(t.kind==='survey'){S.answers=SURVEY.map(()=>({sel:[],other:'',text:['','',''],follow:''}));renderSurvey();go('survey');return}
+  if(t.kind==='survey'||t.kind==='form'){S.answers=SV(t).map(()=>({sel:[],other:'',text:['','',''],follow:''}));renderSurvey();go('survey');return}
   S.i=0;S.answers=[];go('test');showQ();
 }
 function renderSeg(el,onchange){
@@ -768,6 +917,7 @@ function optionsFor(t,i){
   if(t.kind==='pair'){const q=(S.lang==='uz'?KL_Q_UZ:KL_Q)[i],uz=S.lang==='uz';return[{k:'a',lbl:uz?'A':'А',t:q[0]},{k:'b',lbl:uz?'B':'Б',t:q[1]}]}
   if(t.kind==='yn'){const w=S.lang==='uz'?YN.uz:YN.ru;return[{k:'a',lbl:'1',t:w[0]},{k:'b',lbl:'2',t:w[1]}]}
   if(t.kind==='abc'){const w=t.opts[S.lang];return w.map((x,j)=>({k:'abc'[j],lbl:String(j+1),t:x}))}
+  if(t.kind==='opt'){const w=t.items[i].o||t.opts;return w.map((x,j)=>({k:'abc'[j],lbl:String(j+1),t:x}))}
 }
 function showQ(){
   const t=TESTS[S.test],i=S.i;S.busy=false;
@@ -809,6 +959,7 @@ function scoreRecord(test,answers){
     const scores=t.scales.map(()=>0);answers.forEach((a,i)=>{if(a==='a')scores[t.scaleOf(i)]++});
     return{scores,max:t.max};
   }
+  if(t.evalr){const e=t.evalr(answers);return{total:e.total,max:e.max,lvl:e.lvl}}
   if(test==='org7'){
     let total=0;answers.forEach((a,i)=>{if(ORG_YES.includes(i+1)?a==='a':a==='c')total++});
     return{total,max:20};
@@ -818,7 +969,7 @@ function scoreRecord(test,answers){
 const topIdx=sc=>{const m=Math.max(...sc);return sc.map((v,i)=>v===m?i:-1).filter(i=>i>=0)};
 
 function saveRecord(extra){
-  const st=student(),now=new Date();
+  const st=student(),now=new Date();if(TESTS[S.test].anon)st.fio='';
   const rec={id:now.getTime()*1000+Math.floor(Math.random()*1000),...st,date:now.toISOString(),durationSec:Math.round((now-S.startedAt)/1000),test:S.test,lang:S.lang,...extra};
   const all=readLocal();all.push(rec);localStorage.setItem(STORE,JSON.stringify(all));
   syncPending();
@@ -833,9 +984,16 @@ function finishTest(){
 /* ================= RESULT (student) ================= */
 function showResult(r,keep){
   const t=TESTS[r.test];LAST=r;
-  $('meta').textContent=`${r.fio} · ${stuLine(r,tt(t,'title'))}`;
+  $('meta').textContent=`${r.fio||L('Анонимно','Anonim')} · ${stuLine(r,tt(t,'title'))}`;
   let hero='',bars='';
-  if(r.scores){
+  if(!S.done.includes(r.test))S.done.push(r.test);
+  $('resNote').style.display=t.hide?'none':'';
+  if(t.hide){
+    if(r.test==='adapt1')hero=`<div class="big">🌟</div><h2>${L('Молодец! Спасибо!','Barakalla! Rahmat!')}</h2><p>${L('Ответы сохранены. Их посмотрит школьный психолог.','Javoblaring saqlandi. Ularni maktab psixologi koʻradi.')}</p>`;
+    else if(t.group==='prof')hero=`<h2>${L('Спасибо! Анкета сохранена','Rahmat! Soʻrovnoma saqlandi')}</h2><p>${L('Твои ответы получит школьный консультант по профориентации.','Javoblaringni maktab kasbga yoʻnaltirish maslahatchisi oladi.')}</p>`;
+    else hero=`<h2>${L('Спасибо! Ответы сохранены','Rahmat! Javoblaring saqlandi')}</h2><p>${t.anon?L('Анкета анонимная: твоё имя не сохранено.','Anketa anonim: ismingiz saqlanmadi.'):L('Результаты увидит только школьный психолог.','Natijalarni faqat maktab psixologi koʻradi.')}</p>
+      <p style="margin-top:14px">💬 ${L('Если тебе сейчас трудно или что-то тревожит — поговори со школьным психологом, классным руководителем или взрослым, которому доверяешь. Просить о помощи — это нормально.','Agar senga hozir qiyin boʻlsa yoki biror narsa bezovta qilayotgan boʻlsa — maktab psixologi, sinf rahbaring yoki ishonadigan kattalar bilan gaplash. Yordam soʻrash — bu normal holat.')}</p>`;
+  }else if(r.scores){
     const sc=t.scales.map((_,i)=>scl(t,i)),top=topIdx(r.scores),m=Math.max(...r.scores);
     if(r.test==='golom'&&m<=2)hero+=`<p style="margin-bottom:12px"><em>${L('Ни в одной сфере пока не больше двух баллов — интересы ещё слабо выражены. Это нормально: попробуй разные кружки и занятия.','Hech bir sohada hozircha ikki balldan ko‘p emas — qiziqishlar hali kuchsiz ifodalangan. Bu normal holat: turli to‘garak va mashg‘ulotlarda o‘zingni sinab ko‘r.')}</em></p>`;
     else if(top.length>1)hero+=`<p style="margin-bottom:12px"><em>${L('Несколько направлений набрали поровну — у тебя разносторонние интересы.','Bir nechta yo‘nalish teng ball to‘pladi — sening qiziqishlaring har tomonlama.')}</em></p>`;
@@ -849,7 +1007,7 @@ function showResult(r,keep){
         ['Sen osongina tashabbus ko‘rsatasan va boshqalarni ergashtira olasan. O‘zingni sinf sardori, maktab o‘zini o‘zi boshqarishida yoki tadbirlar tashkil qilishda sinab ko‘r.','Senda tashkilotchilik qobiliyati bor. Kichik topshiriqlarni tez-tez o‘z zimmangga ol — bu ko‘nikma amaliyot bilan tez o‘sadi.','Hozircha boshqa kishi tashkil qilganda senga qulayroq. Bu normal — tashkilotchilik ko‘nikmalarini kichik ishlardan boshlab rivojlantirish mumkin.'][lv])}</p>`;
     bars=`<div class="row lead1"><div class="l"><span>${L('Организаторские способности','Tashkilotchilik qobiliyatlari')}</span><b>${r.total} / 20</b></div><div class="track"><i data-w="${r.total/20*100}"></i></div></div>
       <p style="font-size:.85rem;color:var(--muted)">${L('15–20 — высокий уровень · 13–14 — средний · ниже 13 — низкий','15–20 — yuqori daraja · 13–14 — o‘rta · 13 dan past — past')}</p>`;
-  }else{
+  }else if(r.test==='survey56'){
     const a=r.answers,LI=r.lang==='uz'?0:1;
     const picks=(q)=>a[q].sel.map(j=>SURVEY[q].o[j][LI]).concat(a[q].other?[a[q].other]:[]);
     const profs=a[5].text.filter(Boolean);
@@ -864,13 +1022,13 @@ function showResult(r,keep){
   if(keep){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-result'))}else go('result');
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars .track i').forEach(i=>i.style.width=i.dataset.w+'%')));
 }
-function reset(){['fio','grade','letter','school','city'].forEach(id=>$(id).value='');S.answers=[];go('intro')}
+function reset(){['fio','grade','letter','school','city'].forEach(id=>$(id).value='');S.answers=[];S.done=[];go('intro')}
 
 /* ================= SURVEY ================= */
 function collectSurvey(){
-  SURVEY.forEach((q,i)=>{
+  SV(TESTS[S.test]).forEach((q,i)=>{
     const a=S.answers[i],box=$('sq'+i);if(!box)return;
-    if(q.type==='multi'||q.type==='single'){
+    if(q.type==='multi'||q.type==='single'||q.type==='radio'){
       a.sel=[...box.querySelectorAll('input[data-opt]:checked')].map(x=>+x.dataset.opt);
       const oc=box.querySelector('input[data-other]');a.otherOn=!!(oc&&oc.checked);
       const ot=box.querySelector('.other input');a.other=a.otherOn&&ot?ot.value.trim():'';a.otherRaw=ot?ot.value:'';
@@ -885,12 +1043,15 @@ function renderSurvey(){
   $('stitle').innerHTML=`<b style="color:var(--ink)">${tt(t,'title')}</b>`;
   renderSeg($('seg2'));
   $('sinstr').textContent=t.instr[S.lang];
-  $('sbody').innerHTML=SURVEY.map((q,i)=>{
-    const a=S.answers[i],title=`<h3><span>${i+1}.</span>${esc(q[S.lang])}</h3>`;
+  let num=0;
+  $('sbody').innerHTML=SV(t).map((q,i)=>{
+    if(q.type==='h')return `<div class="sq-h" id="sh${i}"><h3>${esc(q[S.lang]||q.uz)}</h3>${q.note?`<p>${esc(q.note)}</p>`:''}</div>`;
+    num++;
+    const a=S.answers[i],title=`<h3><span>${num}.</span>${esc(q[S.lang]||q.uz)}</h3>`;
     let body='';
-    if(q.type==='multi'||q.type==='single'){
-      const type=q.type==='single'?'radio':'checkbox';
-      body=`<div class="chips">${q.o.map((o,j)=>`<label class="chip"><input type="${type}" name="s${i}" data-opt="${j}" ${a.sel.includes(j)?'checked':''}><span>${esc(o[L])}</span></label>`).join('')}
+    if(q.type==='multi'||q.type==='single'||q.type==='radio'){
+      const type=q.type==='multi'?'checkbox':'radio',lim=q.max?` onchange="limitMax(this,${q.max})"`:'';
+      body=`<div class="chips">${q.o.map((o,j)=>`<label class="chip"><input type="${type}" name="s${i}" data-opt="${j}"${lim} ${a.sel.includes(j)?'checked':''}><span>${esc(o[L_IDX()])}</span></label>`).join('')}
         ${q.other?`<label class="chip"><input type="checkbox" data-other onchange="this.closest('.sq').querySelector('.other').classList.toggle('on',this.checked)" ${a.otherOn?'checked':''}><span>${OTHER[S.lang]}…</span></label>`:''}</div>
         ${q.other?`<div class="other field ${a.otherOn?'on':''}"><input placeholder="${S.lang==='uz'?'Yozing…':'Напиши свой вариант…'}" value="${esc(a.otherRaw||a.other||'')}"></div>`:''}
         ${q.follow?`<div class="follow field" style="margin-top:12px"><label>${esc(q.follow[S.lang])}</label><input value="${esc(a.follow)}"></div>`:''}
@@ -898,20 +1059,24 @@ function renderSurvey(){
     }else if(q.type==='text3'){
       body=[0,1,2].map(k=>`<div class="field"><input placeholder="${k+1}." value="${esc(a.text[k])}"></div>`).join('');
     }else body=`<div class="field"><textarea placeholder="${S.lang==='uz'?'Javob…':'Твой ответ…'}">${esc(a.text[0])}</textarea></div>`;
-    return `<div class="sq glass" id="sq${i}">${title}${body}</div>`;
+    return `<div class="sq glass ${q.type==='radio'?'sq-r':''}" id="sq${i}">${title}${body}</div>`;
   }).join('');
 }
+const L_IDX=()=>S.lang==='uz'?0:1;
+function limitMax(el,max){const box=el.closest('.chips'),on=box.querySelectorAll('input[data-opt]:checked');if(on.length>max){el.checked=false;const n=el.closest('.sq').querySelector('.need');n.textContent=S.lang==='uz'?`Koʻpi bilan ${max} ta javob tanlash mumkin`:`Можно выбрать не больше ${max}`;n.style.display='block';setTimeout(()=>{n.style.display='';n.textContent=S.lang==='uz'?'Kamida bitta javobni tanlang':'Выбери хотя бы один вариант'},2200)}}
 function submitSurvey(){
   collectSurvey();
   let first=null;
-  SURVEY.forEach((q,i)=>{
-    const need=(q.type==='multi'||q.type==='single');
+  const t=TESTS[S.test];
+  SV(t).forEach((q,i)=>{
+    const box=$('sq'+i);if(!box)return;
+    const need=(q.type==='multi'||q.type==='single'||q.type==='radio')&&!q.opt;
     const bad=need&&!S.answers[i].sel.length&&!S.answers[i].other;
-    $('sq'+i).classList.toggle('err',bad);if(bad&&!first)first=$('sq'+i);
+    box.classList.toggle('err',bad);if(bad&&!first)first=box;
   });
   if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
   const answers=S.answers.map(a=>({sel:a.sel,other:a.other,text:a.text,follow:a.follow}));
-  showResult(saveRecord({answers}));
+  showResult(saveRecord({answers,...scoreRecord(S.test,answers)}));
 }
 
 /* ================= STORAGE ================= */
@@ -922,8 +1087,12 @@ function load(){
     return x});
 }
 const fmtDate=d=>{const x=new Date(d);return isNaN(x)?esc(d):x.toLocaleDateString('ru-RU')+' '+x.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
+function evalOf(r){const t=TESTS[r.test];return t.evalr&&r.answers?t.evalr(r.answers):null}
+const isAlert=r=>{const e=evalOf(r);return!!e&&e.lvl>=2};
 function summary(r){
   const t=TESTS[r.test];
+  const e=evalOf(r);if(e)return(e.lvl>=2?'⚠ ':'')+(e.total!=null?`${e.total}/${e.max} — `:'')+e.level;
+  if(t.kind==='form'&&r.answers){const k=t.survey.findIndex(q=>q.type==='single'),a=r.answers[k];return a&&a.sel.length?t.survey[k].o[a.sel[0]][1]:(a&&a.other)||'Анкета'}
   if(r.scores)return topIdx(r.scores).map(i=>t.scales[i].name).join(' / ');
   if(r.test==='org7')return `${r.total}/20 — ${r.total>=15?'высокий':r.total>=13?'средний':'низкий'}`;
   if(r.test==='survey56'){const a=r.answers&&r.answers[4];if(!a)return 'Анкета';const L=r.lang==='uz'?0:1;return a.sel.map(j=>SURVEY[4].o[j][L]).concat(a.other?[a.other]:[]).join(', ')||'Анкета'}
@@ -1006,7 +1175,7 @@ function logout(){sessionStorage.removeItem('ddo_admin');REMOTE=null;openAdmin()
 syncPending();
 handleMailLink();
 
-const SHORT={survey56:'Анкета 5–6',org7:'Организатор',klimov:'Климов',abil8:'Способности',golom:'Карта интересов'};
+const SHORT={adapt1:'Мотивация 1 кл',adapt5:'Адаптация 5 кл',leus:'Леус',suic:'Суицид-риск',anon:'Анонимная анкета',q9:'Анкета 9 кл',q11:'Анкета 11 кл',survey56:'Анкета 5–6',org7:'Организатор',klimov:'Климов',abil8:'Способности',golom:'Карта интересов'};
 const normClass=k=>String(k||'').replace(/\s+/g,'').toUpperCase()||'—';
 const clsSort=(a,b)=>(parseInt(a)||99)-(parseInt(b)||99)||a.localeCompare(b,'ru');
 
@@ -1061,7 +1230,7 @@ function renderAdmin(){
           <button class="btn ghost small dl" onclick="downloadSub(${jsArg(g.key)},${jsArg(s.key)})" title="Скачать Excel: ${esc(s.cls)} класс, ${esc(TESTS[s.test].title)}">${DL_ICON}Excel</button></div>
         <div class="wrap"><table><thead><tr><th>№</th><th>Ученик</th><th>Результат</th><th>Дата</th></tr></thead><tbody>
         ${s.rows.map((r,i)=>`<tr onclick="openStudent(${r.id})" tabindex="0" onkeydown="if(event.key==='Enter')openStudent(${r.id})">
-          <td class="n">${i+1}</td><td><b>${esc(r.fio)}</b></td><td><span class="pill">${esc(summary(r))}</span></td><td class="n">${fmtDate(r.date)}</td></tr>`).join('')}
+          <td class="n">${i+1}</td><td><b>${esc(r.fio||'Аноним')}</b></td><td><span class="pill ${isAlert(r)?'alert':''}">${esc(summary(r))}</span></td><td class="n">${fmtDate(r.date)}</td></tr>`).join('')}
         </tbody></table></div></div>`).join('')}
     </details>`}).join('')}</section>`}).join('');
 }
@@ -1070,7 +1239,7 @@ function renderAdmin(){
 const ANS_WORD={pair:{a:'А',b:'Б'},yn:{a:'Да',b:'Нет'},abc:{a:'Да',b:'Иногда',c:'Нет'}};
 function surveyCell(q,a){
   if(!a)return'';
-  if(q.type==='multi'||q.type==='single'){
+  if(q.type==='multi'||q.type==='single'||q.type==='radio'){
     const items=a.sel.map(j=>q.o[j][1]).concat(a.other?['Другое: '+a.other]:[]);
     return items.join(', ')+(a.follow?` (${a.follow})`:'');
   }
@@ -1083,15 +1252,19 @@ function sheetFor(g,s){
   const extraHead=[],extraW=[];
   if(t.scales){t.scales.forEach(sc=>{extraHead.push(`${sc.name} (из ${s.test==='klimov'?8:5})`);extraW.push(13)})}
   if(s.test==='org7'){extraHead.push('Баллы (из 20)','Уровень');extraW.push(11,40)}
-  if(s.test==='survey56')SURVEY.forEach((q,i)=>{extraHead.push(`${i+1}. ${q.ru}`);extraW.push(30)});
+  const e0=t.evalr?t.evalr([]):null;
+  if(e0)e0.parts.forEach(pt=>{extraHead.push(`${pt.ru||pt.name}${pt.max?` (из ${pt.max})`:''}`);extraW.push(16)});
+  const qs=t.kind==='survey'||t.kind==='form'?SV(t).map((q,i)=>[q,i]).filter(([q])=>q.type!=='h'):null;
+  if(qs)qs.forEach(([q],n)=>{extraHead.push(`${n+1}. ${q.ru}`);extraW.push(t.kind==='form'&&q.type==='radio'?14:30)});
   else for(let i=0;i<t.count;i++){extraHead.push('В'+(i+1));extraW.push(6)}
   const rows=s.rows.map((r,n)=>{
-    const base=[n+1,r.fio,r.klass,g.city.replace(/^г\. /,''),g.name,fmtDate(r.date),r.durationSec?`${Math.floor(r.durationSec/60)} мин ${r.durationSec%60} с`:'',LANG_NAME[r.lang||'ru'],summary(r)];
+    const base=[n+1,r.fio||'Аноним',r.klass,g.city.replace(/^г\. /,''),g.name,fmtDate(r.date),r.durationSec?`${Math.floor(r.durationSec/60)} мин ${r.durationSec%60} с`:'',LANG_NAME[r.lang||'ru'],summary(r)];
     const ex=[];
     if(t.scales)t.scales.forEach((_,i)=>ex.push(r.scores?r.scores[i]:''));
     if(s.test==='org7')ex.push(r.total,orgLevel(r.total));
-    if(s.test==='survey56')SURVEY.forEach((q,i)=>ex.push(surveyCell(q,r.answers&&r.answers[i])));
-    else for(let i=0;i<t.count;i++)ex.push(r.answers?(ANS_WORD[t.kind][r.answers[i]]||''):'');
+    if(e0){const e=evalOf(r);e0.parts.forEach((_,k)=>ex.push(e?e.parts[k].v:''))}
+    if(qs)qs.forEach(([q,i])=>ex.push(surveyCell(q,r.answers&&r.answers[i])));
+    else for(let i=0;i<t.count;i++)ex.push(r.answers?(t.kind==='opt'?((t.items[i].o||t.opts)['abc'.indexOf(r.answers[i])]||''):(ANS_WORD[t.kind][r.answers[i]]||'')):'');
     return base.concat(ex);
   });
   return{name:`${s.cls} ${SHORT[s.test]}`,
@@ -1186,7 +1359,7 @@ const plural=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'результат':
 function openStudent(id){
   const r=load().find(x=>x.id===id);if(!r)return;
   const t=TESTS[r.test],lang=r.lang||'ru',L=lang==='uz'?0:1;
-  $('mName').textContent=r.fio;
+  $('mName').textContent=r.fio||'Аноним';
   const dur=r.durationSec?` · ${Math.floor(r.durationSec/60)} мин ${r.durationSec%60} с`:'';
   $('mMeta').textContent=`${r.klass} класс · ${schoolKey(r.school,r.city).label} · ${fmtDate(r.date)}${dur}`;
   let h=`<h3>${t.title} <span style="color:var(--muted);font-weight:500;font-size:.9rem">· язык: ${LANG_NAME[lang]}</span></h3>`;
@@ -1196,6 +1369,11 @@ function openStudent(id){
       <div class="mini-scores">${t.scales.map((s,i)=>`<div class="ms ${top.includes(i)?'hi':''}"><b>${r.scores[i]} <small style="font-size:.7rem;color:var(--muted)">/ ${r.max}</small></b><span>${s.name}</span></div>`).join('')}</div>`;
   }else if(r.test==='org7'){
     h+=`<p>Итог: <b>${r.total} из 20</b> — ${orgLevel(r.total)}</p><div style="height:18px"></div>`;
+  }else if(evalOf(r)){
+    const e=evalOf(r);
+    h+=`<p>Итог: <b class="${e.lvl>=2?'alert-t':''}">${e.total!=null?`${e.total} из ${e.max} — `:''}${esc(e.level)}</b></p>
+      <div class="mini-scores">${e.parts.map(pt=>`<div class="ms ${pt.lvl>=2?'bad':pt.lvl===1?'warn':''}"><b>${pt.v} <small style="font-size:.7rem;color:var(--muted)">/ ${pt.max}</small></b><span>${esc(pt.ru||pt.name)}</span><span style="font-size:.75rem;color:var(--muted)">${esc(pt.level)}</span></div>`).join('')}</div>`;
+    if(e.lvl>=2)h+=`<p class="alert-box">⚠ Рекомендуется индивидуальная беседа с психологом.</p>`;
   }
   h+='<h3>Все ответы</h3>';
   if(!r.answers){h+='<p class="none">Ответы для этой записи не сохранились.</p>'}
@@ -1204,6 +1382,9 @@ function openStudent(id){
       const opt=(k,txt,lbl)=>{const pick=r.answers[i]===k,ty=SC_KL.find(s=>s.id===KL_TYPE_OF[(i+1)+k]);
         return `<div class="c ${pick?'pick':''}"><span class="m">${pick?'✓':''}</span><span><b>${lbl}.</b> ${esc(txt)}</span><span class="ty" title="${ty.name}">${ty.s}</span></div>`};
       return `<div class="qa"><div class="qn">Вопрос ${i+1}</div>${opt('a',q[0],'А')}${opt('b',q[1],'Б')}</div>`}).join('')+'</div>';
+  }else if(t.kind==='opt'){
+    h+='<div class="ans">'+t.items.map((it,i)=>{const j='abc'.indexOf(r.answers[i]),w=it.o||t.opts,pt=(it.p||t.p)[j];
+      return `<div class="qa"><div class="qn">Вопрос ${i+1}</div><div class="yn"><span class="q">${esc(it.q)}</span><span class="a mid">${esc(w[j]??'—')}</span><span class="ty">${pt??''} б.</span></div></div>`}).join('')+'</div>';
   }else if(t.kind==='yn'||t.kind==='abc'){
     const words=t.kind==='yn'?(lang==='uz'?YN.uz:YN.ru):t.opts[lang];
     h+='<div class="ans">'+r.answers.map((a,i)=>{
@@ -1213,14 +1394,18 @@ function openStudent(id){
       else{const pt=ORG_YES.includes(i+1)?a==='a':a==='c';side=`<span class="ty">${pt?'+1 балл':'0'}</span>`}
       return `<div class="qa"><div class="qn">Вопрос ${i+1}</div><div class="yn"><span class="q">${esc(t.q(i,lang))}</span><span class="a ${cls}">${esc(words[j])}</span>${side}</div></div>`}).join('')+'</div>';
   }else{
-    h+='<div class="ans">'+SURVEY.map((q,i)=>{
+    let num=0;
+    h+='<div class="ans">'+SV(t).map((q,i)=>{
+      if(q.type==='h')return `<h4 class="ans-h">${esc(q.uz)}</h4>`;
+      num++;
       const a=r.answers[i];let body='';
-      if(q.type==='multi'||q.type==='single'){
+      if(!a)return'';
+      if(q.type==='multi'||q.type==='single'||q.type==='radio'){
         const items=a.sel.map(j=>q.o[j][L]).concat(a.other?[OTHER[lang]+': '+a.other]:[]);
         body=items.length?`<div class="sel-list">${items.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'<span class="none">—</span>';
         if(q.follow&&a.follow)body+=`<div class="txt" style="margin-top:8px"><span style="color:var(--muted)">${esc(q.follow[lang])}</span> ${esc(a.follow)}</div>`;
       }else{const tx=a.text.filter(Boolean);body=tx.length?`<div class="txt">${tx.map(esc).join(q.type==='text3'?'\n':'')}</div>`:'<span class="none">Нет ответа</span>'}
-      return `<div class="qa"><div class="qn">Вопрос ${i+1}</div><div style="font-size:.95rem;margin-bottom:8px">${esc(q[lang])}</div>${body}</div>`}).join('')+'</div>';
+      return `<div class="qa"><div class="qn">Вопрос ${num}</div><div style="font-size:.95rem;margin-bottom:8px">${esc(q[lang]||q.uz)}</div>${body}</div>`}).join('')+'</div>';
   }
   $('mBody').innerHTML=h;
   $('modal').classList.add('on');document.body.style.overflow='hidden';
