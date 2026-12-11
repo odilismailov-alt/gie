@@ -553,25 +553,36 @@ const TESTS={
    head:(i,l)=>l==='uz'?'Bu sizga yoqadimi?':'Нравится ли тебе это?',
    q:(i,l)=>DOC.g9[l][i],scaleOf:i=>i%10,max:5}
 };
-/* ================= PSYCHOLOGICAL METHODS (uz, from the school documents) ================= */
-const U=s=>[s,s]; // option label: same text for both language slots (these forms exist only in Uzbek)
-const uq=(type,text,extra)=>({type,uz:text,ru:text,...extra});
+/* ================= PSYCHOLOGICAL METHODS (uz + ru, from the school documents) ================= */
+const Z=(uz,ru)=>uz.map((s,i)=>[s,ru[i]]);            // option pairs [uz, ru]
+const uq=(type,uz,ru,extra)=>({type,uz,ru,...extra});
+const optW=(t,i,l)=>{const it=t.items[i];return l==='ru'?(it.or||t.optsR):(it.o||t.opts)};
 const sumP=(t,ans,from=0,to)=>{let v=0;for(let i=from;i<(to??t.items.length);i++){const j='abc'.indexOf(ans[i]);const it=t.items[i];if(j>=0)v+=(it.p||t.p)[j]}return v};
-const band=(v,list)=>list.find(b=>v>=b[0])||list[list.length-1]; // [min, text, lvl]
+const band=(v,list)=>list.find(b=>v>=b[0])||list[list.length-1]; // [min, ru, uz, lvl]
 
 /* 1-sinf — N.G. Luskanova, o‘quv motivatsiyasi */
 const ADAPT1=[
- ['Senga maktab yoqadimi yoki unchalik yoqmaydimi?',['unchalik yoqmaydi','yoqadi','hecham yoqmaydi'],[1,3,0]],
- ['Ertalab uygʻonib, doim xursandchilik bilan maktabga kelasanmi yoki koʻpincha uyda qolishni istaysanmi?',['koʻpincha uyda qolishni istayman','baʼzida borishni, baʼzida qolishni istayman','xursandchilik bilan maktabga boraman'],[0,1,3]],
- ['Agar oʻqituvchi ertaga xohlaganlar kelib, xohlaganlar kelmasligi mumkin desa, sen maktabga borarmiding?',['bilmadim','uyda qolardim','maktabga borardim'],[1,0,3]],
- ['Biror bir dars boʻlmasligi senga yoqadimi?',['yoqmaydi','baʼzida yoqadi, baʼzida yoqmaydi','yoqadi'],[3,1,0]],
- ['Uy vazifalaring yoʻq boʻlishini xohlarmiding?',['xohlardim','xohlamasdim','bilmadim'],[0,3,1]],
- ['Maktabda faqat tanaffus boʻlishini xohlarmiding?',['bilmadim','xohlamasdim','xohlardim'],[1,3,0]],
- ['Sen ota-onangga maktab haqida koʻp gapirib berasanmi?',['koʻp gapirib beraman','kam gapirib beraman','umuman gapirib bermayman'],[3,1,0]],
- ['Oʻqituvching oʻrniga boshqa mehribonroq oʻqituvchi kelishini xohlarmiding?',['bilmadim','xohlardim','xohlamasdim'],[1,0,3]],
- ['Sinfda oʻrtoqlaring koʻpmi?',['kam','koʻp','umuman yoʻq'],[1,3,0]],
- ['Senga sinfdoshlaring yoqadimi?',['yoqadi','unchalik yoqmaydi','yoqmaydi'],[3,1,0]]
-].map(([q,o,p])=>({q,o,p}));
+ ['Senga maktab yoqadimi yoki unchalik yoqmaydimi?',['unchalik yoqmaydi','yoqadi','hecham yoqmaydi'],[1,3,0],
+  'Тебе нравится в школе или не очень?',['не очень','нравится','совсем не нравится']],
+ ['Ertalab uygʻonib, doim xursandchilik bilan maktabga kelasanmi yoki koʻpincha uyda qolishni istaysanmi?',['koʻpincha uyda qolishni istayman','baʼzida borishni, baʼzida qolishni istayman','xursandchilik bilan maktabga boraman'],[0,1,3],
+  'Утром, когда ты просыпаешься, ты всегда с радостью идёшь в школу или тебе часто хочется остаться дома?',['чаще хочется остаться дома','бывает по-разному','иду с радостью']],
+ ['Agar oʻqituvchi ertaga xohlaganlar kelib, xohlaganlar kelmasligi mumkin desa, sen maktabga borarmiding?',['bilmadim','uyda qolardim','maktabga borardim'],[1,0,3],
+  'Если бы учитель сказал, что завтра можно не приходить в школу всем, кто не хочет, ты пошёл (пошла) бы в школу или остался (осталась) дома?',['не знаю','остался(-ась) бы дома','пошёл (пошла) бы в школу']],
+ ['Biror bir dars boʻlmasligi senga yoqadimi?',['yoqmaydi','baʼzida yoqadi, baʼzida yoqmaydi','yoqadi'],[3,1,0],
+  'Тебе нравится, когда отменяют какие-нибудь уроки?',['не нравится','бывает по-разному','нравится']],
+ ['Uy vazifalaring yoʻq boʻlishini xohlarmiding?',['xohlardim','xohlamasdim','bilmadim'],[0,3,1],
+  'Ты хотел(а) бы, чтобы тебе не задавали домашних заданий?',['хотел(а) бы','не хотел(а) бы','не знаю']],
+ ['Maktabda faqat tanaffus boʻlishini xohlarmiding?',['bilmadim','xohlamasdim','xohlardim'],[1,3,0],
+  'Ты хотел(а) бы, чтобы в школе были одни перемены?',['не знаю','не хотел(а) бы','хотел(а) бы']],
+ ['Sen ota-onangga maktab haqida koʻp gapirib berasanmi?',['koʻp gapirib beraman','kam gapirib beraman','umuman gapirib bermayman'],[3,1,0],
+  'Ты часто рассказываешь родителям о школе?',['часто','редко','не рассказываю']],
+ ['Oʻqituvching oʻrniga boshqa mehribonroq oʻqituvchi kelishini xohlarmiding?',['bilmadim','xohlardim','xohlamasdim'],[1,0,3],
+  'Ты хотел(а) бы, чтобы вместо твоего учителя пришёл другой, добрее?',['не знаю','хотел(а) бы','не хотел(а) бы']],
+ ['Sinfda oʻrtoqlaring koʻpmi?',['kam','koʻp','umuman yoʻq'],[1,3,0],
+  'У тебя в классе много друзей?',['мало','много','нет друзей']],
+ ['Senga sinfdoshlaring yoqadimi?',['yoqadi','unchalik yoqmaydi','yoqmaydi'],[3,1,0],
+  'Тебе нравятся твои одноклассники?',['нравятся','не очень','не нравятся']]
+].map(([q,o,p,qr,or])=>({q,o,p,qr,or}));
 
 /* E.V. Leus — shaxs xususiyatlarini o‘rganish (deviant xulq-atvorga moyillik), 75 savol, 5 blok */
 const LEUS_Q=['Men har doim bergan vaʻdalarimni bajaraman.','Mening boshqalar bilan bo‘lishishni istamaydigan fikrlarim bor.','Jahlim chiqqanda tez-tez oʻzimni boshqara olmay qolaman.','Baʻzida gʻiybat qilishim mumkin.','Baʻzida oʻzim tushunmaydigan narsalar haqida gapirishga toʻgʻri keladi.','Men doim faqat rost gapiraman.','Maqtanishni yoqtiraman.','Men hech qachon kechikmayman.','Men barcha odatlarimni yaxshi deb bilaman.','Baʻzida ota-onam bilan gap talashib yoki janjallashib qolaman.','Baʻzan koʻchani kerakli joydan emas, oʻzim uchun qulay boʻlgan joyda kesib oʻtaman.','Men doim transportda yoʻl haqqini toʻlayman.','Baʻzida qoʻpol behayo soʻzlar bilan urishgim keladi.','Tanishlarim orasida menga yoqmaydigan odamlar ham bor.','Men hech qachon ijtimoiy xulq-atvor qoidalarini buzmayman.',
@@ -579,113 +590,149 @@ const LEUS_Q=['Men har doim bergan vaʻdalarimni bajaraman.','Mening boshqalar b
 'Men tamaki chekaman.','Men pivo yoki boshqa spirtli ichimliklar iste’mol qilaman.','Men boʻyoq, yelimni hidlab ko‘rganman va psixotrop dori vositalarini isteʻmol qilganman.','Ota-onam tez-tez spirtli ichimliklarni isteʻmol qilib turishadi.','Doʻstlarim chekadilar, spirtli ichimliklar ichishadi.','Insonlar mast qiluvchi ichimliklarni kayfiyatni koʻtarish uchun isteʻmol qiladilar.','Spirtli ichimliklar isteʻmol qilish va tamaki mahsulotlarini chekish – ulgʻayganlik belgisi.','Oiladagi, maktabdagi muammolardan yoki yolgʻizlikdan ichgim yoki chekkim keladi.','Bolalar, kattalar urf bo‘lganligi va topish osonligi sababli ichib, chekadilar.','Bolalar qiziquvchanlikdan, ahmoqlikdan ichishadi va chekishadi.','Biror narsadan lazzatlanish – hayotda intilish kerak boʻlgan eng muhim narsa.','Menga kuchli hissiyotlar va tajriba kerak.','Hech kimga bildirmay, spirtli ichimliklar, tamaki mahsulotlari va giyohvand moddalarni sinab koʻrgim keladi.','Spirtli ichimliklar va tamakining odamlarga zararli taʻsirini boʻrttirib yuborishgan.','Agar atrofimdagilar chekishsa, ichishsa, men ham buni qilaman.',
 'Men hayvonlarga, odamlarga kamdan-kam achinaman.','Men tez-tez oʻqituvchilar, sinfdoshlar bilan bahslashaman yoki tortishaman.','Ota-onam bilan tez-tez urishib turaman.','Men haqoratlarni kechirmayman.','Kayfiyatim yomon boʻlsa, boshqa birovni ham xafa qilib qoʻyishim mumkin.','Boshqalarni gʻiybat qilishni yaxshi koʻraman.','Menga hamma boʻysunishini xohlayman.','Men bahslarni soʻz bilan emas, janjal bilan hal qilishni afzal koʻraman.','Doʻstlarim bilan birga men biror narsani buzishim, begonalarni bezovta qilishim mumkin.','Koʻpincha men jirkanish, nafrat, gʻazabni his qilaman.','Menda biror narsani sindirish, baland ovozda gapirish, eshikni taqillatib yopish, baqirish, janjal qilish istagi bor.','Gʻazablanganimda baqirishim yoki kimnidir urishim mumkin.','Men baʻzi jangovar harakatlarda mamnuniyat bilan qatnashgan boʻlardim.','Agar biror narsa menga yoqmasa, boshqa birovning narsasini ataylab buzishim mumkin.','Men katta va kuchli boʻlishni xohlayman.',
 'Meni hech kim tushunmayotganini, hech kim menga qiziqmayotganini his qilyapman.','Menga hech narsa bogʻliq emasligini his qilaman, umidsizlikka tushaman.','Oʻzimga baʻzida zarar yetkazishim mumkin.','Maoshi yaxshi boʻlsa, hayotim uchun xavfli boʻlgan ishga ham kirishardim.','Oʻzimga turli yoʻllar bilan yetkazgan har qanday zarar kattalarning eʻtiborini tortadi va ular menga boshqacha munosabatda boʻlishadi, deb o‘ylayman.','Boshqalar, ota-onalar oldida oʻzimni aybdor his qilaman.','Muammolarimni oʻzim hal qila olmayman, boshqalarning yordamini kutaman.','Roʻyobga chiqmagan orzularim juda koʻp.','Men oʻzimni yaxshi inson deb oʻylamayman.','Nima qilish mumkin va nima mumkin emasligini har doim ham tushunmayman.','Men koʻpincha biron bir narsa xususida qaror qabul qila olmayman.','Koʻprik ustida turganimda, baʻzan pastga sakragim keladi.','Men iliq, ishonchli munosabatlarga ehtiyoj sezaman.','Ataylab ogʻriqqa chidash baʻzida men uchun yoqimli.','Men his-hayajonga toʻla hayotga ehtiyoj sezaman.'];
+const LEUS_QR=['Я всегда выполняю данные мной обещания.','У меня бывают мысли, которыми я не хотел(а) бы делиться с другими.','Когда я злюсь, я часто не могу сдержаться.','Иногда я могу посплетничать.','Иногда мне приходится говорить о вещах, в которых я не разбираюсь.','Я всегда говорю только правду.','Я люблю похвастаться.','Я никогда не опаздываю.','Я считаю все свои привычки хорошими.','Иногда я спорю или ссорюсь с родителями.','Иногда я перехожу улицу не там, где положено, а там, где мне удобно.','Я всегда оплачиваю проезд в транспорте.','Иногда мне хочется выругаться грубыми, неприличными словами.','Среди моих знакомых есть люди, которые мне не нравятся.','Я никогда не нарушаю правил общественного поведения.',
+'Я не хочу учиться и работать.','Я могу уйти из дома и жить в другом месте.','Меня забирали в милицию за плохое поведение.','Если мне нужно или очень хочется, я могу взять чужую вещь.','Я состою на учёте в инспекции по делам несовершеннолетних.','Окружающие часто меня обижают (дразнят, бьют, отбирают деньги и вещи).','У меня есть судимые родственники или знакомые.','У меня есть сильные желания, которые обязательно должны исполниться.','У меня есть желание отомстить, чтобы восстановить справедливость.','Я не доверяю окружающим.','Я хочу быть великим и сильным.','Я испытываю отчаяние, обиду, бессильную злость.','Я завидую одноклассникам, другим людям, взрослым.','Если нельзя, но очень хочется, — значит можно.','Сильным и богатым людям не обязательно соблюдать все правила и законы.',
+'Я курю.','Я употребляю пиво или другие спиртные напитки.','Я нюхал(а) краску, клей, принимал(а) психотропные препараты.','Мои родители часто употребляют спиртные напитки.','Мои друзья курят, употребляют спиртное.','Люди употребляют спиртное, чтобы поднять настроение.','Употреблять спиртное и курить — признак взрослости.','Из-за проблем в семье, в школе или от одиночества мне хочется выпить или закурить.','Дети и взрослые пьют и курят, потому что это модно и легко достать.','Дети пьют и курят из любопытства, по глупости.','Получать удовольствие — самое главное, к чему стоит стремиться в жизни.','Мне нужны сильные эмоции и переживания.','Мне хочется попробовать спиртное, сигареты и наркотики так, чтобы никто не узнал.','Вредное влияние спиртного и табака на людей преувеличивают.','Если окружающие курят и пьют, я тоже буду это делать.',
+'Мне редко бывает жаль животных и людей.','Я часто спорю или ругаюсь с учителями, одноклассниками.','Я часто ссорюсь с родителями.','Я не прощаю обид.','Когда у меня плохое настроение, я могу обидеть кого-нибудь.','Я люблю обсуждать (сплетничать о) других.','Я хочу, чтобы мне все подчинялись.','Я предпочитаю решать споры не словами, а дракой.','Вместе с друзьями я могу что-нибудь сломать, побеспокоить незнакомых людей.','Я часто испытываю отвращение, ненависть, злость.','У меня бывает желание что-нибудь разбить, громко говорить, хлопать дверью, кричать, скандалить.','Когда я злюсь, я могу закричать или ударить кого-нибудь.','Я с удовольствием поучаствовал(а) бы в каких-нибудь боевых действиях.','Если мне что-то не нравится, я могу специально испортить чужую вещь.','Я хочу быть большим и сильным.',
+'Я чувствую, что меня никто не понимает и мной никто не интересуется.','Я чувствую, что от меня ничего не зависит, впадаю в отчаяние.','Иногда я могу причинить себе вред.','Я взялся (взялась) бы даже за опасную для жизни работу, если за неё хорошо платят.','Я думаю, что любой вред, который я причиню себе, привлечёт внимание взрослых, и они станут относиться ко мне по-другому.','Я чувствую себя виноватым(-ой) перед другими, перед родителями.','Я не могу сам(а) решить свои проблемы, жду помощи от других.','У меня очень много несбывшихся желаний.','Я не считаю себя хорошим человеком.','Я не всегда понимаю, что можно, а что нельзя.','Я часто не могу принять решение.','Когда я стою на мосту, мне иногда хочется прыгнуть вниз.','Я нуждаюсь в тёплых, доверительных отношениях.','Иногда мне приятно намеренно терпеть боль.','Мне нужна жизнь, полная волнений и ярких переживаний.'];
 const LEUS_SC=[
- {s:'I',ru:'Социально обусловленное поведение',uz:'Ijtimoiy shartli xulq-atvor',lv:['Ijtimoiy shartli xulq-atvorning yoʻqligi, individuallashuv','Ijtimoiy shartli xulq-atvor mavjud','Ijtimoiy shartli xulq-atvor shakllangan'],info:true},
- {s:'II',ru:'Делинквентное поведение',uz:'Delinkvent xulq-atvor',lv:['Delinkvent xulq-atvor belgilari yoʻq','Delinkvent xulq-atvorga vaziyatga bogʻliq moyillik','Delinkvent xulq-atvorning shakllangan modeli']},
- {s:'III',ru:'Аддиктивное поведение',uz:'Qaramlik (addiktiv) xulq-atvor',lv:['Qaramlik xulq-atvor belgilari yoʻq','Qaramlik xulq-atvorga vaziyatga bogʻliq moyillik','Qaramlik xulq-atvorning shakllangan modeli']},
- {s:'IV',ru:'Агрессивное поведение',uz:'Agressiv xulq-atvor',lv:['Agressiv xulq-atvor belgilari yoʻq','Agressiv xulq-atvorga vaziyatga bogʻliq moyillik','Agressiv xulq-atvorning shakllangan modeli']},
- {s:'V',ru:'Суицидальное (аутоагрессивное) поведение',uz:'Suitsidal (autoagressiv) xulq-atvor',lv:['Suitsidal xulq-atvor belgilari yoʻq','Suitsidal xulq-atvorga vaziyatga bogʻliq moyillik','Suitsidal xulq-atvorning shakllangan modeli']}];
+ {s:'I',ru:'Социально обусловленное поведение',uz:'Ijtimoiy shartli xulq-atvor',lv:['Ijtimoiy shartli xulq-atvorning yoʻqligi, individuallashuv','Ijtimoiy shartli xulq-atvor mavjud','Ijtimoiy shartli xulq-atvor shakllangan'],lr:['Отсутствие социально обусловленного поведения, индивидуализация','Социально обусловленное поведение присутствует','Социально обусловленное поведение сформировано'],info:true},
+ {s:'II',ru:'Делинквентное поведение',uz:'Delinkvent xulq-atvor',lv:['Delinkvent xulq-atvor belgilari yoʻq','Delinkvent xulq-atvorga vaziyatga bogʻliq moyillik','Delinkvent xulq-atvorning shakllangan modeli'],lr:['Признаков делинквентного поведения нет','Ситуативная склонность к делинквентному поведению','Сформированная модель делинквентного поведения']},
+ {s:'III',ru:'Аддиктивное поведение',uz:'Qaramlik (addiktiv) xulq-atvor',lv:['Qaramlik xulq-atvor belgilari yoʻq','Qaramlik xulq-atvorga vaziyatga bogʻliq moyillik','Qaramlik xulq-atvorning shakllangan modeli'],lr:['Признаков аддиктивного поведения нет','Ситуативная склонность к аддиктивному поведению','Сформированная модель аддиктивного поведения']},
+ {s:'IV',ru:'Агрессивное поведение',uz:'Agressiv xulq-atvor',lv:['Agressiv xulq-atvor belgilari yoʻq','Agressiv xulq-atvorga vaziyatga bogʻliq moyillik','Agressiv xulq-atvorning shakllangan modeli'],lr:['Признаков агрессивного поведения нет','Ситуативная склонность к агрессивному поведению','Сформированная модель агрессивного поведения']},
+ {s:'V',ru:'Суицидальное (аутоагрессивное) поведение',uz:'Suitsidal (autoagressiv) xulq-atvor',lv:['Suitsidal xulq-atvor belgilari yoʻq','Suitsidal xulq-atvorga vaziyatga bogʻliq moyillik','Suitsidal xulq-atvorning shakllangan modeli'],lr:['Признаков суицидального поведения нет','Ситуативная склонность к суицидальному поведению','Сформированная модель суицидального поведения']}];
 
 /* Suitsidga moyillik (5–11) */
 const SUIC_Q=['Orzu-umidlarning roʻyobga chiqishi uchun faqat taqdir muhim oʻrin tutishi mumkinmi?','Sizning baxtli hayot kechirishingiz uchun kattalarning gʻamxoʻrligi yetarlimi?','Kelajakda siz quradigan oila oʻsayotgan oilangizga oʻxshashini xohlaysizmi?','Tengdoshlaringiz bilan boʻlgan munosabatlaringiz sizni qoniqtiradimi?','Oila aʼzolaringiz sizni toʻgʻri tushunadilarmi?','Siz oilaviy nizolarda oʻzingizni aybdor hisoblaysizmi?','Oiladagi muammolarni hal etishda sizning fikringiz inobatga olinadimi?','Siz oila aʼzolaringiz davrasida har doim boʻlishni xohlaysizmi?','Sizni atrofdagilar bilan munosabatingiz qoniqtiradimi?','Agar kishining qoʻlidan ish kelmasa va yaxshi natijaga erisha olmasa, bunda atrofdagilarni sababchi deb hisoblash toʻgʻrimi?','Oʻqituvchilaringizning siz bilan munosabatlari yaxshimi?','Voqea-hodisalarda oʻzingizning befarqligingiz yakkalanib qolishga sabab boʻladimi?','Erta tongda uyqudan har doim tetik va yaxshi kayfiyatda uygʻonasizmi?','Boʻlar-boʻlmas narsalardan arazlash odatingizni tark eta olasizmi?','Hayotdagi omadsizliklarni toʻgʻri yoki hech qanday xafagarchiliklarsiz qabul qila olasizmi?','Har doim quvnoq va yaxshiliklarni kutib, koʻtarinki kayfiyatda yurishga harakat qilasizmi?','Qattiq xafa boʻlganingizda koʻnglingizni kimgadir ochasizmi?','Toʻy-hasam yoki mehmondorchiliklarga borish sizga yoqadimi?','Koʻz yoshi toʻkib yurishdan koʻra, quvnoq yurishni xush koʻrasizmi?','Qattiq tushkunlikka tushganingizda bu holatdan tez chiqib keta olasizmi?'];
+const SUIC_QR=['Может ли только судьба играть главную роль в том, сбудутся ли мечты и надежды?','Достаточно ли заботы взрослых, чтобы вы жили счастливо?','Хотите ли вы, чтобы семья, которую вы создадите в будущем, была похожа на ту, в которой вы растёте?','Устраивают ли вас отношения со сверстниками?','Правильно ли понимают вас члены вашей семьи?','Считаете ли вы себя виноватым(-ой) в семейных конфликтах?','Учитывается ли ваше мнение при решении семейных проблем?','Хотите ли вы всегда быть в кругу своей семьи?','Устраивают ли вас отношения с окружающими?','Правильно ли считать окружающих виноватыми, если у человека ничего не получается и он не может добиться хорошего результата?','Хорошо ли к вам относятся ваши учителя?','Может ли ваше безразличие к происходящему привести к тому, что вы останетесь в одиночестве?','Всегда ли вы просыпаетесь утром бодрым(-ой) и в хорошем настроении?','Можете ли вы отказаться от привычки обижаться по пустякам?','Можете ли вы принимать неудачи в жизни спокойно, без сильных огорчений?','Стараетесь ли вы всегда быть весёлым(-ой), ждать хорошего и быть в приподнятом настроении?','Делитесь ли вы с кем-нибудь, когда вас сильно обидели?','Нравится ли вам ходить на свадьбы, праздники и в гости?','Предпочитаете ли вы быть весёлым(-ой), а не ходить в слезах?','Можете ли вы быстро выйти из состояния сильного уныния?'];
 
 /* 5-sinf moslashuvi */
 const A5_KEY_YES=[1,4,5,6,8,9,10,12,13,14,15];
-const A5_FEEL=['Xotirjamlik','Charchoqlik','Zerikish','Xursandchilik','Oʻziga ishonch','Xavotirlilik','Oʻzidan qoniqmaslik','Gʻazablanish','Gumonsirash','Xafa boʻlish','Qoʻrquv','Xoʻrlanganlik hissi','Kelajakdan xavotirlanish','Minnatdorchilik','Oʻqituvchilarga nisbatan simpatiya','Bu yerga kelishni xohlash'];
+const A5_FEEL=Z(['Xotirjamlik','Charchoqlik','Zerikish','Xursandchilik','Oʻziga ishonch','Xavotirlilik','Oʻzidan qoniqmaslik','Gʻazablanish','Gumonsirash','Xafa boʻlish','Qoʻrquv','Xoʻrlanganlik hissi','Kelajakdan xavotirlanish','Minnatdorchilik','Oʻqituvchilarga nisbatan simpatiya','Bu yerga kelishni xohlash'],
+ ['Спокойствие','Усталость','Скука','Радость','Уверенность в себе','Тревожность','Недовольство собой','Злость','Подозрительность','Обида','Страх','Чувство унижения','Тревога за будущее','Благодарность','Симпатия к учителям','Желание приходить сюда']);
 const A5_POS=[0,3,4,13,14,15];
+const YN2=Z(['Ha','Yoʻq'],['Да','Нет']);
+const A5_ANX_UZ=['Men maktabda tez charchayapman','Mening ishlarim boshqa bolalarnikiga nisbatan yaxshi deb oʻylayman','Men maktabda oʻzimni erkin his qilaman','Menda baʼzida boshim aylanishi, koʻnglim aynishi va holsizlanish paydo boʻladi','Oʻqituvchilar menga koʻp tanbeh berishyapti','Oʻzimga ishonch yetishmayapti','Oʻzimni xavfsiz sezyapman','Men qiyinchilikdan chekinyapman','Tez xafa boʻlishim va hatto yigʻlab yuborishim mumkin','Sinfdoshlarim va doʻstlarim bilan tez-tez janjallashyapman','Uy vazifalari sinf ishiga nisbatan qiziqroq','Oʻqituvchilarning dars oʻtishi tushunarsiz','Men omadsizliklardan uzoq vaqt tashvishlanaman','Men uyquga toʻymayapman','5-sinfda ham oʻtgan yildagi oʻqituvchilarim dars berishini xohlardim'];
+const A5_ANX_RU=['я быстро устаю в школе','я думаю, что мои работы лучше, чем у других детей','я чувствую себя в школе свободно','у меня иногда бывают головокружение, тошнота и слабость','учителя часто делают мне замечания','мне не хватает уверенности в себе','я чувствую себя в безопасности','я отступаю перед трудностями','я могу быстро обидеться и даже заплакать','я часто ссорюсь с одноклассниками и друзьями','домашние задания интереснее, чем работа в классе','объяснения учителей непонятны','я долго переживаю из-за неудач','я не высыпаюсь','мне хотелось бы, чтобы и в 5 классе меня учили прошлогодние учителя'];
+const A5_SAT_UZ=['Maktabga xursand boʻlib ketaman','Odatda maktabda kayfiyatim yaxshi','Oʻqituvchilarimiz yaxshi','Maktabda sevimli darslarim bor','Yangi oʻqituvchilarga koʻnikib qoldim','Boshlangʻich sinflarda yaxshiroq edi','Yozgi taʼtilda maktabni sogʻindim'];
+const A5_SAT_RU=['Я с радостью иду в школу','Обычно в школе у меня хорошее настроение','У нас хорошие учителя','В школе у меня есть любимые уроки','Я привык(ла) к новым учителям','В начальных классах было лучше','Летом на каникулах я скучал(а) по школе'];
 const A5_SURVEY=[
- uq('h','1-qism. Oxirgi paytdagi kayfiyatim',{note:'Har bir tasdiqni “Oxirgi paytda…” soʻzlari bilan boshlab oʻqing. Agar oʻzgarish boʻlmagan boʻlsa — “Yoʻq” deb belgilang.'}),
- ...['Men maktabda tez charchayapman','Mening ishlarim boshqa bolalarnikiga nisbatan yaxshi deb oʻylayman','Men maktabda oʻzimni erkin his qilaman','Menda baʼzida boshim aylanishi, koʻnglim aynishi va holsizlanish paydo boʻladi','Oʻqituvchilar menga koʻp tanbeh berishyapti','Oʻzimga ishonch yetishmayapti','Oʻzimni xavfsiz sezyapman','Men qiyinchilikdan chekinyapman','Tez xafa boʻlishim va hatto yigʻlab yuborishim mumkin','Sinfdoshlarim va doʻstlarim bilan tez-tez janjallashyapman','Uy vazifalari sinf ishiga nisbatan qiziqroq','Oʻqituvchilarning dars oʻtishi tushunarsiz','Men omadsizliklardan uzoq vaqt tashvishlanaman','Men uyquga toʻymayapman','5-sinfda ham oʻtgan yildagi oʻqituvchilarim dars berishini xohlardim']
-   .map((s,i)=>uq('radio','Oxirgi paytda: '+s,{o:[U('Ha'),U('Yoʻq')],part:'anx',n:i+1})),
- uq('h','2-qism. Maktab hayotidan qoniqish'),
- ...['Maktabga xursand boʻlib ketaman','Odatda maktabda kayfiyatim yaxshi','Oʻqituvchilarimiz yaxshi','Maktabda sevimli darslarim bor','Yangi oʻqituvchilarga koʻnikib qoldim','Boshlangʻich sinflarda yaxshiroq edi','Yozgi taʼtilda maktabni sogʻindim']
-   .map((s,i)=>uq('radio',s,{o:[U('Yoʻq'),U('Har doim ham emas'),U('Ha')],p:i===5?[2,1,0]:[0,1,2],part:'sat'})),
- uq('text','Jumlani davom ettir: “Menga maktabda yoqadi / yoqmaydi …”'),
- uq('h','3-qism. Maktabdagi his-tuygʻularim'),
- uq('multi','Berilgan 16 ta tuygʻudan maktabda eng koʻp his qiladigan 8 tasigacha tanlang',{o:A5_FEEL.map(U),max:8,part:'feel'})];
+ uq('h','1-qism. Oxirgi paytdagi kayfiyatim','Часть 1. Моё настроение в последнее время',{note:{uz:'Har bir tasdiqni “Oxirgi paytda…” soʻzlari bilan boshlab oʻqing. Agar oʻzgarish boʻlmagan boʻlsa — “Yoʻq” deb belgilang.',ru:'Читай каждое утверждение, начиная со слов «В последнее время…». Если ничего не изменилось — отметь «Нет».'}}),
+ ...A5_ANX_UZ.map((s,i)=>uq('radio','Oxirgi paytda: '+s,'В последнее время '+A5_ANX_RU[i],{o:YN2,part:'anx',n:i+1})),
+ uq('h','2-qism. Maktab hayotidan qoniqish','Часть 2. Удовлетворённость школьной жизнью'),
+ ...A5_SAT_UZ.map((s,i)=>uq('radio',s,A5_SAT_RU[i],{o:Z(['Yoʻq','Har doim ham emas','Ha'],['Нет','Не всегда','Да']),p:i===5?[2,1,0]:[0,1,2],part:'sat'})),
+ uq('text','Jumlani davom ettir: “Menga maktabda yoqadi / yoqmaydi …”','Продолжи предложение: «В школе мне нравится / не нравится …»'),
+ uq('h','3-qism. Maktabdagi his-tuygʻularim','Часть 3. Мои чувства в школе'),
+ uq('multi','Berilgan 16 ta tuygʻudan maktabda eng koʻp his qiladigan 8 tasigacha tanlang','Выбери из 16 чувств до 8, которые ты чаще всего испытываешь в школе',{o:A5_FEEL,max:8,part:'feel'})];
 
 /* Anonim anketa — bolalarni himoya qilish (5–11) */
-const ANON_SEC=[['I. Psixologik xavfsizlik',['Maktabga kelganimda oʻzimni xotirjam va ishonchli his qilaman.','Xato qilsam yoki fikrim boshqalarnikidan farq qilsa, buning uchun meni masxara qilishmaydi.','Kayfiyatim tushganida yoki muammoga duch kelganimda maktabda meni tushunadigan inson bor deb hisoblayman.']],
- ['II. Jismoniy xavfsizlik',['Maktab hududi (sinf xonalari, yoʻlaklar, sport maydoni va hovli)da oʻzimni jismoniy jihatdan xavfsiz his qilaman.','Favqulodda vaziyatlarda (yongʻin, zilzila yoki boshqa xavfli holatlar) qanday harakat qilishni bilaman.','Tanaffus va darsdan tashqari vaqtlarda oʻquvchilarning xavfsizligini taʼminlash uchun nazorat yetarli deb hisoblayman.']],
- ['III. Bulling va kamsitish',['Sinfimizda har bir oʻquvchiga teng va hurmat bilan munosabatda boʻlinadi.','Agar bulling yoki kamsitish holati yuz bersa, maktab xodimlari bunga oʻz vaqtida eʼtibor qaratadi.','Maktabda oʻquvchilarni masxara qilish yoki laqab bilan chaqirish holatlari uchraydi.']],
- ['IV. Kiberxavfsizlik',['Internet yoki ijtimoiy tarmoqlarda haqorat, tahdid yoki bezovta qiluvchi xabarlar olganman.','Internetda shaxsiy maʼlumotlarimni qanday himoya qilishni bilaman.','Notanish insonlar bilan internet orqali muloqot qilish xavfli ekanligini bilaman.']],
- ['V. Kattalar bilan munosabat',['Oʻqituvchilar menga hurmat bilan munosabatda boʻladi.','Maktabdagi kattalarga muammolarim haqida bemalol murojaat qila olaman.','Maktab psixologiga ishonaman.']],
- ['VI. Yordam va himoya',['Agar men yoki doʻstim xavfli vaziyatga tushsa, kimga murojaat qilishni bilaman.','Maktabda bolalarni himoya qilish qoidalari haqida maʼlumot berilgan.','Zarurat tugʻilganda yordam soʻrashdan tortinmayman.']],
- ['VII. Umumiy baholash',['Maktabdagi psixologik muhit meni qoniqtiradi.','Men maktabni xavfsiz va doʻstona maskan deb hisoblayman.']]];
+const ANON_SEC=[['I. Psixologik xavfsizlik','I. Психологическая безопасность',
+  ['Maktabga kelganimda oʻzimni xotirjam va ishonchli his qilaman.','Xato qilsam yoki fikrim boshqalarnikidan farq qilsa, buning uchun meni masxara qilishmaydi.','Kayfiyatim tushganida yoki muammoga duch kelganimda maktabda meni tushunadigan inson bor deb hisoblayman.'],
+  ['Приходя в школу, я чувствую себя спокойно и уверенно.','Если я ошибаюсь или моё мнение отличается от мнения других, надо мной за это не смеются.','Я считаю, что в школе есть человек, который поймёт меня, когда у меня плохое настроение или проблемы.']],
+ ['II. Jismoniy xavfsizlik','II. Физическая безопасность',
+  ['Maktab hududi (sinf xonalari, yoʻlaklar, sport maydoni va hovli)da oʻzimni jismoniy jihatdan xavfsiz his qilaman.','Favqulodda vaziyatlarda (yongʻin, zilzila yoki boshqa xavfli holatlar) qanday harakat qilishni bilaman.','Tanaffus va darsdan tashqari vaqtlarda oʻquvchilarning xavfsizligini taʼminlash uchun nazorat yetarli deb hisoblayman.'],
+  ['На территории школы (в классах, коридорах, на спортплощадке и во дворе) я чувствую себя физически в безопасности.','Я знаю, как действовать в чрезвычайных ситуациях (пожар, землетрясение или другие опасные случаи).','Я считаю, что на переменах и во внеурочное время присмотр за безопасностью учеников достаточный.']],
+ ['III. Bulling va kamsitish','III. Буллинг и дискриминация',
+  ['Sinfimizda har bir oʻquvchiga teng va hurmat bilan munosabatda boʻlinadi.','Agar bulling yoki kamsitish holati yuz bersa, maktab xodimlari bunga oʻz vaqtida eʼtibor qaratadi.','Maktabda oʻquvchilarni masxara qilish yoki laqab bilan chaqirish holatlari uchraydi.'],
+  ['В нашем классе ко всем ученикам относятся одинаково и с уважением.','Если происходит буллинг или дискриминация, работники школы вовремя обращают на это внимание.','В школе бывают случаи, когда над учениками смеются или называют их прозвищами.']],
+ ['IV. Kiberxavfsizlik','IV. Кибербезопасность',
+  ['Internet yoki ijtimoiy tarmoqlarda haqorat, tahdid yoki bezovta qiluvchi xabarlar olganman.','Internetda shaxsiy maʼlumotlarimni qanday himoya qilishni bilaman.','Notanish insonlar bilan internet orqali muloqot qilish xavfli ekanligini bilaman.'],
+  ['Я получал(а) в интернете или соцсетях оскорбления, угрозы или беспокоящие сообщения.','Я знаю, как защитить свои личные данные в интернете.','Я знаю, что общаться с незнакомыми людьми через интернет опасно.']],
+ ['V. Kattalar bilan munosabat','V. Отношения со взрослыми',
+  ['Oʻqituvchilar menga hurmat bilan munosabatda boʻladi.','Maktabdagi kattalarga muammolarim haqida bemalol murojaat qila olaman.','Maktab psixologiga ishonaman.'],
+  ['Учителя относятся ко мне с уважением.','Я могу спокойно обратиться к взрослым в школе со своими проблемами.','Я доверяю школьному психологу.']],
+ ['VI. Yordam va himoya','VI. Помощь и защита',
+  ['Agar men yoki doʻstim xavfli vaziyatga tushsa, kimga murojaat qilishni bilaman.','Maktabda bolalarni himoya qilish qoidalari haqida maʼlumot berilgan.','Zarurat tugʻilganda yordam soʻrashdan tortinmayman.'],
+  ['Я знаю, к кому обратиться, если я или мой друг попадём в опасную ситуацию.','В школе нам рассказывали о правилах защиты детей.','Я не стесняюсь просить о помощи, когда это нужно.']],
+ ['VII. Umumiy baholash','VII. Общая оценка',
+  ['Maktabdagi psixologik muhit meni qoniqtiradi.','Men maktabni xavfsiz va doʻstona maskan deb hisoblayman.'],
+  ['Психологическая атмосфера в школе меня устраивает.','Я считаю школу безопасным и дружелюбным местом.']]];
 const ANON_REV=[9,10]; // “Ha” here means a problem → points reversed
+const ANON_O=Z(['Ha','Baʼzan','Yoʻq'],['Да','Иногда','Нет']);
 let anonN=0;
-const ANON_SURVEY=[].concat(...ANON_SEC.map(([h,qs],si)=>[uq('h',h),...qs.map(s=>{anonN++;return uq('radio',s,{o:[U('Ha'),U('Baʼzan'),U('Yoʻq')],p:ANON_REV.includes(anonN)?[1,2,3]:[3,2,1],part:'s'+si})})]),
- [uq('text','Qoʻshimcha fikr (ixtiyoriy): sizningcha, maktabda bolalar xavfsizligini yanada yaxshilash uchun nimalarga eʼtibor qaratish kerak?',{opt:true})]);
+const ANON_SURVEY=[].concat(...ANON_SEC.map(([h,hr,qs,qr],si)=>[uq('h',h,hr),...qs.map((s,k)=>{anonN++;return uq('radio',s,qr[k],{o:ANON_O,p:ANON_REV.includes(anonN)?[1,2,3]:[3,2,1],part:'s'+si})})]),
+ [uq('text','Qoʻshimcha fikr (ixtiyoriy): sizningcha, maktabda bolalar xavfsizligini yanada yaxshilash uchun nimalarga eʼtibor qaratish kerak?','Дополнительное мнение (по желанию): на что, по-вашему, нужно обратить внимание, чтобы сделать школу ещё безопаснее для детей?',{opt:true})]);
 
 /* 9 va 11-sinf so‘rovnomalari */
-const SOHA=['Sanoat','Texnika','Qurilish','Qishloq xoʻjaligi','Ishlab chiqarish','Xizmat koʻrsatish','Sanʼat','Taʼlim','AKT','Sogʻliqni saqlash','Harbiy','Moliya'].map(U);
-const FANLAR=['Ona tili','Adabiyot','Rus tili','Chet tili','Tarix','Davlat va huquq','Matematika (Algebra)','Informatika va AT','Kimyo','Fizika (astronomiya)','Biologiya','Geografiya','Musiqa','Tasviriy sanʼat','ChQBT','Jismoniy tarbiya'].map(U);
-const Q_INFL=uq('multi','Kelgusida tanlagan taʼlim muassasangiz yoki faoliyat yoʻnalishingiz boʻyicha kim yordam berdi yoki nima taʼsir koʻrsatdi?',{o:['Oʻzim xohladim','Ota-onam va yaqinlarimning maslahati','Doʻstlarimning maslahati','Oʻqituvchimning maslahati','Boshqa ijobiy sabablar'].map(U)});
+const SOHA=Z(['Sanoat','Texnika','Qurilish','Qishloq xoʻjaligi','Ishlab chiqarish','Xizmat koʻrsatish','Sanʼat','Taʼlim','AKT','Sogʻliqni saqlash','Harbiy','Moliya'],
+ ['Промышленность','Техника','Строительство','Сельское хозяйство','Производство','Сфера услуг','Искусство','Образование','ИКТ','Здравоохранение','Военное дело','Финансы']);
+const FANLAR=Z(['Ona tili','Adabiyot','Rus tili','Chet tili','Tarix','Davlat va huquq','Matematika (Algebra)','Informatika va AT','Kimyo','Fizika (astronomiya)','Biologiya','Geografiya','Musiqa','Tasviriy sanʼat','ChQBT','Jismoniy tarbiya'],
+ ['Родной язык','Литература','Русский язык','Иностранный язык','История','Государство и право','Математика (алгебра)','Информатика и ИТ','Химия','Физика (астрономия)','Биология','География','Музыка','Изобразительное искусство','Начальная допризывная подготовка','Физкультура']);
+const Q_INFL=uq('multi','Kelgusida tanlagan taʼlim muassasangiz yoki faoliyat yoʻnalishingiz boʻyicha kim yordam berdi yoki nima taʼsir koʻrsatdi?','Кто помог или что повлияло на выбор будущего учебного заведения или направления деятельности?',
+ {o:Z(['Oʻzim xohladim','Ota-onam va yaqinlarimning maslahati','Doʻstlarimning maslahati','Oʻqituvchimning maslahati','Boshqa ijobiy sabablar'],['Сам(а) так захотел(а)','Совет родителей и близких','Совет друзей','Совет учителя','Другие положительные причины'])});
 const Q_COMMON=[
- uq('single','Kelajakda qaysi sohada ishlashni istaysiz?',{o:SOHA,other:true}),
- uq('multi','Kelajak kasbingizni tanlashning asosiy sabablari?',{o:['Koʻproq daromad topish uchun','Yaxshi lavozimda ishlash va karyera qilish','Hurmatli va obroʻli boʻlish uchun','Jamiyatga foyda keltirish uchun','Qiziqqan kasbni chuqurroq oʻrganish uchun'].map(U)}),
- uq('multi','Qaysi fanlar sizni qiziqtiradi? (4 tagacha tanlash mumkin)',{o:FANLAR,other:true,max:4}),
- uq('multi','Tanlagan kasbingiz toʻgʻrisida qaysi manbalardan maʼlumotga ega boʻlasiz?',{o:['Maktablarda oʻtkazilgan tadbirlarda','Ijtimoiy tarmoqlardan','Ommaviy axborot vositalaridan','Kasb egalaridan','Oila aʼzolarimdan'].map(U)}),
- uq('multi','Kasb tanlashdagi muhim omillar?',{o:['Oiladagi yoshi kattalarning qarashlari va maslahati','Doʻst (oʻrtoq)larning qarashlari va maslahati','Maktab jamoasi va oʻqituvchilarning qarashlari hamda maslahati','Shaxsiy kasbiy rejalarning mavjudligi','Maʼlum bir kasbga qobiliyat','Jamiyatda oʻz oʻrnini topishi','Kasblar toʻgʻrisida axborotga ega boʻlish','Maʼlum bir kasbga moyillik'].map(U)})];
-const AFTER11=['Oliy taʼlim muassasasiga oʻqishga kirmoqchiman','Texnikumga oʻqishga kirmoqchiman','Kollejga oʻqishga kirmoqchiman','Kasbga tayyorlash markazlarida oʻqib, tadbirkorlik bilan shugʻullanish','Javob berishga qiynalaman'].map(U);
+ uq('single','Kelajakda qaysi sohada ishlashni istaysiz?','В какой сфере вы хотите работать в будущем?',{o:SOHA,other:true}),
+ uq('multi','Kelajak kasbingizni tanlashning asosiy sabablari?','Основные причины выбора будущей профессии?',{o:Z(['Koʻproq daromad topish uchun','Yaxshi lavozimda ishlash va karyera qilish','Hurmatli va obroʻli boʻlish uchun','Jamiyatga foyda keltirish uchun','Qiziqqan kasbni chuqurroq oʻrganish uchun'],
+   ['Чтобы больше зарабатывать','Работать на хорошей должности и сделать карьеру','Чтобы быть уважаемым и авторитетным','Чтобы приносить пользу обществу','Чтобы глубже изучить интересную профессию'])}),
+ uq('multi','Qaysi fanlar sizni qiziqtiradi? (4 tagacha tanlash mumkin)','Какие предметы вас интересуют? (можно выбрать до 4)',{o:FANLAR,other:true,max:4}),
+ uq('multi','Tanlagan kasbingiz toʻgʻrisida qaysi manbalardan maʼlumotga ega boʻlasiz?','Из каких источников вы узнаёте о выбранной профессии?',{o:Z(['Maktablarda oʻtkazilgan tadbirlarda','Ijtimoiy tarmoqlardan','Ommaviy axborot vositalaridan','Kasb egalaridan','Oila aʼzolarimdan'],
+   ['На мероприятиях в школе','Из социальных сетей','Из средств массовой информации','От людей этой профессии','От членов семьи'])}),
+ uq('multi','Kasb tanlashdagi muhim omillar?','Важные факторы при выборе профессии?',{o:Z(['Oiladagi yoshi kattalarning qarashlari va maslahati','Doʻst (oʻrtoq)larning qarashlari va maslahati','Maktab jamoasi va oʻqituvchilarning qarashlari hamda maslahati','Shaxsiy kasbiy rejalarning mavjudligi','Maʼlum bir kasbga qobiliyat','Jamiyatda oʻz oʻrnini topishi','Kasblar toʻgʻrisida axborotga ega boʻlish','Maʼlum bir kasbga moyillik'],
+   ['Мнение и советы старших в семье','Мнение и советы друзей (товарищей)','Мнение и советы школьного коллектива и учителей','Наличие личных профессиональных планов','Способности к определённой профессии','Найти своё место в обществе','Наличие информации о профессиях','Склонность к определённой профессии'])})];
+const AFTER11=Z(['Oliy taʼlim muassasasiga oʻqishga kirmoqchiman','Texnikumga oʻqishga kirmoqchiman','Kollejga oʻqishga kirmoqchiman','Kasbga tayyorlash markazlarida oʻqib, tadbirkorlik bilan shugʻullanish','Javob berishga qiynalaman'],
+ ['Хочу поступить в высшее учебное заведение (вуз)','Хочу поступить в техникум','Хочу поступить в колледж','Учиться в центре профподготовки и заниматься предпринимательством','Затрудняюсь ответить']);
 const Q9_SURVEY=[
- uq('single','Siz maktabning 9-sinfini tamomlagandan soʻng qayerda oʻqishni davom ettirishni istaysiz?',{o:['Maktabning 10-sinfida','Kasb-hunar maktabida','Akademik litseyda'].map(U)}),
- uq('single','Agar siz akademik litseyni tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz?',{o:['Aniq fanlar','Ijtimoiy-gumanitar fanlar','Tabiiy fanlar','Xorijiy filologiya'].map(U),opt:true}),
- uq('text','Agar siz kasb-hunar maktabini tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz? (yoʻnalishni aniq yozing)',{opt:true}),
- uq('single','10-sinfda oʻqishni davom ettirishni tanlashingizdan maqsad?',{o:AFTER11,opt:true}),
+ uq('single','Siz maktabning 9-sinfini tamomlagandan soʻng qayerda oʻqishni davom ettirishni istaysiz?','Где вы хотите продолжить учёбу после окончания 9 класса?',{o:Z(['Maktabning 10-sinfida','Kasb-hunar maktabida','Akademik litseyda'],['В 10 классе школы','В профессиональной школе','В академическом лицее'])}),
+ uq('single','Agar siz akademik litseyni tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz?','Если вы выбрали академический лицей, по какому направлению хотите учиться?',{o:Z(['Aniq fanlar','Ijtimoiy-gumanitar fanlar','Tabiiy fanlar','Xorijiy filologiya'],['Точные науки','Социально-гуманитарные науки','Естественные науки','Иностранная филология']),opt:true}),
+ uq('text','Agar siz kasb-hunar maktabini tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz? (yoʻnalishni aniq yozing)','Если вы выбрали профессиональную школу, по какому направлению хотите учиться? (напишите направление точно)',{opt:true}),
+ uq('single','10-sinfda oʻqishni davom ettirishni tanlashingizdan maqsad?','С какой целью вы выбираете продолжение учёбы в 10 классе?',{o:AFTER11,opt:true}),
  Q_INFL,...Q_COMMON];
 const Q11_SURVEY=[
- uq('single','Siz maktabning 11-sinfini tamomlagandan soʻng qayerda oʻqishni davom ettirishni istaysiz?',{o:AFTER11}),
- uq('text','Agar siz OTMni tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz? (yoʻnalishni aniq yozing)',{opt:true}),
- uq('single','Qayerdagi OTMga kirmoqchisiz?',{o:['Xorijdagi','Xorijiy OTMlarning respublikamizdagi filiallariga','Respublikadagi (markaziy) OTMlarga','Hududdagi OTMlarga'].map(U),opt:true}),
- uq('single','Qaysi idoraviy boʻysunuvi va mulkchilik shaklidagi OTMda oʻqimoqchisiz?',{o:['Davlat','Nodavlat'].map(U),opt:true}),
+ uq('single','Siz maktabning 11-sinfini tamomlagandan soʻng qayerda oʻqishni davom ettirishni istaysiz?','Где вы хотите продолжить учёбу после окончания 11 класса?',{o:AFTER11}),
+ uq('text','Agar siz OTMni tanlagan boʻlsangiz, qaysi yoʻnalishida oʻqimoqchisiz? (yoʻnalishni aniq yozing)','Если вы выбрали вуз, по какому направлению хотите учиться? (напишите направление точно)',{opt:true}),
+ uq('single','Qayerdagi OTMga kirmoqchisiz?','В какой вуз вы хотите поступить?',{o:Z(['Xorijdagi','Xorijiy OTMlarning respublikamizdagi filiallariga','Respublikadagi (markaziy) OTMlarga','Hududdagi OTMlarga'],['В зарубежный вуз','В филиал зарубежного вуза в нашей республике','В центральный вуз республики','В региональный вуз']),opt:true}),
+ uq('single','Qaysi idoraviy boʻysunuvi va mulkchilik shaklidagi OTMda oʻqimoqchisiz?','В вузе какой формы собственности вы хотите учиться?',{o:Z(['Davlat','Nodavlat'],['Государственный','Негосударственный']),opt:true}),
  Q_INFL,...Q_COMMON];
 
 /* scoring of the survey-form methods: answers[i].sel = [option index] */
 const formPts=(t,ans,part)=>{let v=0;t.survey.forEach((q,i)=>{if(q.type==='radio'&&(!part||q.part===part)&&ans[i]&&ans[i].sel.length)v+=(q.p||[0,0,0])[ans[i].sel[0]]});return v};
+const BL=b=>L(b[1],b[2]); // band label in the current interface language
 
 const NEW_TESTS={
- adapt1:{grades:[1],group:'psy',gradeLabel:'1 класс',title:'Мотивация к учёбе (Лусканова)',desc:'Как первоклассник относится к школе: учебная мотивация и адаптация. Вопросы лучше читать ребёнку вслух.',count:10,time:'5 мин',langs:['uz'],kind:'opt',hide:true,
+ adapt1:{grades:[1],group:'psy',gradeLabel:'1 класс',title:'Мотивация к учёбе (Н.Г. Лусканова)',desc:'Как первоклассник относится к школе: учебная мотивация и адаптация. Вопросы лучше читать ребёнку вслух.',count:10,time:'5 мин',langs:['ru','uz'],kind:'opt',hide:true,
    uzT:{title:'Oʻquv motivatsiyasi (N.G. Luskanova)',desc:'Birinchi sinf oʻquvchisining maktabga munosabati va moslashuvi. Savollarni bolaga ovoz chiqarib oʻqib bering.',gradeLabel:'1-sinf',time:'5 daq'},
-   head:{uz:'Javobingni tanla'},items:ADAPT1,
-   evalr(a){const v=sumP(this,a);const b=band(v,[[25,'Oʻquv motivatsiyasi yuqori',0],[20,'Oʻquv motivatsiyasi oʻrtacha',0],[15,'Maktabga munosabat ijobiy, lekin bolani koʻproq oʻqishdan tashqari tomonlar qiziqtiradi',1],[10,'Oʻquv motivatsiyasi past',2],[0,'Maktabga salbiy munosabat, moslashmaganlik',3]]);
-     return{total:v,max:30,level:b[1],lvl:b[2],parts:[{name:'Umumiy ball',v,max:30,level:b[1],lvl:b[2]}]}}},
- adapt5:{grades:[5],group:'psy',gradeLabel:'5 класс',title:'Адаптация в 5 классе',desc:'Тревожность в период перехода в 5 класс, удовлетворённость школьной жизнью и школьные чувства.',count:A5_SURVEY.filter(q=>q.type!=='h').length,time:'10 мин',langs:['uz'],kind:'form',hide:true,
+   head:{uz:'Javobingni tanla',ru:'Выбери свой ответ'},items:ADAPT1,
+   evalr(a){const v=sumP(this,a);const b=band(v,[[25,'Высокая учебная мотивация','Oʻquv motivatsiyasi yuqori',0],[20,'Средняя (нормальная) учебная мотивация','Oʻquv motivatsiyasi oʻrtacha',0],[15,'Положительное отношение к школе, но ребёнка больше привлекают внеучебные стороны','Maktabga munosabat ijobiy, lekin bolani koʻproq oʻqishdan tashqari tomonlar qiziqtiradi',1],[10,'Низкая учебная мотивация','Oʻquv motivatsiyasi past',2],[0,'Негативное отношение к школе, школьная дезадаптация','Maktabga salbiy munosabat, moslashmaganlik',3]]);
+     return{total:v,max:30,level:BL(b),lvl:b[3],parts:[{name:L('Общий балл','Umumiy ball'),ru:'Общий балл',v,max:30,level:BL(b),lvl:b[3]}]}}},
+ adapt5:{grades:[5],group:'psy',gradeLabel:'5 класс',title:'Адаптация в 5 классе',desc:'Тревожность в период перехода в 5 класс, удовлетворённость школьной жизнью и школьные чувства.',count:A5_SURVEY.filter(q=>q.type!=='h').length,time:'10 мин',langs:['ru','uz'],kind:'form',hide:true,
    uzT:{title:'5-sinf oʻquvchisining moslashuvi',desc:'5-sinfga oʻtish davridagi xavotirlanish, maktab hayotidan qoniqish va maktabdagi his-tuygʻular.',gradeLabel:'5-sinf',time:'10 daq'},
-   instr:{uz:'Har bir tasdiqni diqqat bilan oʻqing va oʻzingizga mos javobni belgilang. Toʻgʻri yoki notoʻgʻri javob yoʻq.'},survey:A5_SURVEY,
+   instr:{uz:'Har bir tasdiqni diqqat bilan oʻqing va oʻzingizga mos javobni belgilang. Toʻgʻri yoki notoʻgʻri javob yoʻq.',ru:'Внимательно прочитай каждое утверждение и отметь подходящий тебе ответ. Правильных и неправильных ответов нет.'},survey:A5_SURVEY,
    evalr(a){let anx=0;this.survey.forEach((q,i)=>{if(q.part==='anx'&&a[i]&&a[i].sel.length){const yes=a[i].sel[0]===0;if(A5_KEY_YES.includes(q.n)?yes:!yes)anx++}});
-     const b=band(anx,[[11,'Juda yuqori darajada xavotirlanish',3],[8,'Yuqori darajada xavotirlanish',2],[5,'Oʻrta darajada xavotirlanish',1],[0,'Past darajada xavotirlanish',0]]);
+     const b=band(anx,[[11,'Очень высокий уровень тревожности','Juda yuqori darajada xavotirlanish',3],[8,'Высокий уровень тревожности','Yuqori darajada xavotirlanish',2],[5,'Средний уровень тревожности','Oʻrta darajada xavotirlanish',1],[0,'Низкий уровень тревожности','Past darajada xavotirlanish',0]]);
      const sat=formPts(this,a,'sat');const fi=this.survey.findIndex(q=>q.part==='feel'),fs=(a[fi]&&a[fi].sel)||[],pos=fs.filter(j=>A5_POS.includes(j)).length;
-     return{total:anx,max:15,level:b[1],lvl:b[2],parts:[{name:'Xavotirlanish',v:anx,max:15,level:b[1],lvl:b[2]},{name:'Maktab hayotidan qoniqish',v:sat,max:14,level:sat>=10?'Yuqori':sat>=6?'Oʻrtacha':'Past',lvl:sat>=6?0:1},{name:'Ijobiy tuygʻular (tanlanganlardan)',v:pos,max:fs.length||8,level:`ijobiy ${pos}, salbiy ${fs.length-pos}`,lvl:fs.length&&pos*2<fs.length?1:0}]}}},
- leus:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Особенности личности (Э.В. Леус)',desc:'Склонность к отклоняющемуся поведению: 5 шкал — социально обусловленное, делинквентное, аддиктивное, агрессивное, аутоагрессивное.',count:75,time:'15 мин',langs:['uz'],kind:'opt',hide:true,
+     return{total:anx,max:15,level:BL(b),lvl:b[3],parts:[
+       {name:L('Тревожность','Xavotirlanish'),ru:'Тревожность',v:anx,max:15,level:BL(b),lvl:b[3]},
+       {name:L('Удовлетворённость школьной жизнью','Maktab hayotidan qoniqish'),ru:'Удовлетворённость школьной жизнью',v:sat,max:14,level:sat>=10?L('Высокая','Yuqori'):sat>=6?L('Средняя','Oʻrtacha'):L('Низкая','Past'),lvl:sat>=6?0:1},
+       {name:L('Положительные чувства (из выбранных)','Ijobiy tuygʻular (tanlanganlardan)'),ru:'Положительные чувства (из выбранных)',v:pos,max:fs.length||8,level:L(`положительных ${pos}, отрицательных ${fs.length-pos}`,`ijobiy ${pos}, salbiy ${fs.length-pos}`),lvl:fs.length&&pos*2<fs.length?1:0}]}}},
+ leus:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Особенности личности (Э.В. Леус)',desc:'Склонность к отклоняющемуся поведению: 75 утверждений по 5 шкалам.',count:75,time:'15 мин',langs:['ru','uz'],kind:'opt',hide:true,
    uzT:{title:'Shaxs xususiyatlarini oʻrganish (E.V. Leus)',desc:'Xulq-atvor xususiyatlari: 5 shkala boʻyicha 75 ta tasdiq.',gradeLabel:'5–11-sinflar',time:'15 daq'},
-   head:{uz:'Tasdiqqa qoʻshilsangiz — “Ha”, qoʻshilmasangiz — “Yoʻq”, ishonchingiz komil boʻlmasa — “Baʻzan”'},
-   opts:['Ha','Baʻzan','Yoʻq'],p:[2,1,0],items:LEUS_Q.map(q=>({q})),
-   evalr(a){const parts=LEUS_SC.map((sc,k)=>{const v=sumP(this,a,k*15,k*15+15),x=v>=21?2:v>=11?1:0;return{name:sc.uz,ru:sc.ru,v,max:30,level:sc.lv[x],lvl:sc.info?0:[0,2,3][x]}});
+   head:{uz:'Tasdiqqa qoʻshilsangiz — “Ha”, qoʻshilmasangiz — “Yoʻq”, ishonchingiz komil boʻlmasa — “Baʻzan”',ru:'Если согласен(-на) с утверждением — «Да», не согласен(-на) — «Нет», не уверен(-а) — «Иногда»'},
+   opts:['Ha','Baʻzan','Yoʻq'],optsR:['Да','Иногда','Нет'],p:[2,1,0],items:LEUS_Q.map((q,i)=>({q,qr:LEUS_QR[i]})),
+   evalr(a){const parts=LEUS_SC.map((sc,k)=>{const v=sumP(this,a,k*15,k*15+15),x=v>=21?2:v>=11?1:0;return{name:L(sc.ru,sc.uz),ru:sc.ru,v,max:30,level:L(sc.lr[x],sc.lv[x]),lvl:sc.info?0:[0,2,3][x]}});
      const risk=parts.filter(p=>p.lvl>=2),lvl=Math.max(...parts.map(p=>p.lvl));
-     return{total:null,max:null,level:risk.length?'Diqqat: '+risk.map(p=>`${p.name} ${p.v}/30`).join('; '):'Xavfli shkalalar boʻyicha belgilar yoʻq',lvl,parts}}},
- suic:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Отношение к жизни (склонность к суициду)',desc:'Скрининг эмоционального благополучия: 20 вопросов. Результат видит только психолог.',count:20,time:'7 мин',langs:['uz'],kind:'opt',hide:true,
+     return{total:null,max:null,level:risk.length?L('Внимание: ','Diqqat: ')+risk.map(p=>`${p.name} ${p.v}/30`).join('; '):L('По шкалам риска признаков нет','Xavfli shkalalar boʻyicha belgilar yoʻq'),lvl,parts}}},
+ suic:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Отношение к жизни',desc:'Настроение, отношения в семье и с окружающими: 20 вопросов.',count:20,time:'7 мин',langs:['ru','uz'],kind:'opt',hide:true,
    uzT:{title:'Hayotga munosabat soʻrovnomasi',desc:'Kayfiyat, oila va atrofdagilar bilan munosabat haqida 20 ta savol.',gradeLabel:'5–11-sinflar',time:'7 daq'},
-   head:{uz:'Savolga “Ha”, “Yoʻq” yoki “Bilmayman” deb javob bering'},
-   opts:['Ha','Yoʻq','Bilmayman'],p:[3,1,2],items:SUIC_Q.map(q=>({q})),
-   evalr(a){const v=sumP(this,a);const b=band(v,[[50,'Suitsiddan yiroq',0],[40,'Oʻziga nisbatan biroz eʼtibor talab',1],[30,'Salbiy holatlarga taʼsirchan',2],[0,'Chuqurroq psixologik tashxisdan oʻtkazish tavsiya etiladi',3]]);
-     return{total:v,max:60,level:b[1],lvl:b[2],parts:[{name:'Umumiy ball',v,max:60,level:b[1],lvl:b[2]}]}}},
- anon:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Анонимная анкета: защита детей',desc:'Оценка безопасной образовательной среды. Анкета анонимная — имя не сохраняется.',count:ANON_SURVEY.filter(q=>q.type!=='h').length,time:'7 мин',langs:['uz'],kind:'form',hide:true,anon:true,
+   head:{uz:'Savolga “Ha”, “Yoʻq” yoki “Bilmayman” deb javob bering',ru:'Ответьте на вопрос «Да», «Нет» или «Не знаю»'},
+   opts:['Ha','Yoʻq','Bilmayman'],optsR:['Да','Нет','Не знаю'],p:[3,1,2],items:SUIC_Q.map((q,i)=>({q,qr:SUIC_QR[i]})),
+   evalr(a){const v=sumP(this,a);const b=band(v,[[50,'Далёк от суицида','Suitsiddan yiroq',0],[40,'Требует немного внимания к себе','Oʻziga nisbatan biroz eʼtibor talab',1],[30,'Чувствителен к негативным ситуациям','Salbiy holatlarga taʼsirchan',2],[0,'Рекомендуется углублённая психологическая диагностика','Chuqurroq psixologik tashxisdan oʻtkazish tavsiya etiladi',3]]);
+     return{total:v,max:60,level:BL(b),lvl:b[3],parts:[{name:L('Общий балл','Umumiy ball'),ru:'Общий балл',v,max:60,level:BL(b),lvl:b[3]}]}}},
+ anon:{grades:[5,6,7,8,9,10,11],group:'psy',gradeLabel:'5–11 классы',title:'Анонимная анкета: защита детей',desc:'Оценка безопасной образовательной среды. Анкета анонимная — имя не сохраняется.',count:ANON_SURVEY.filter(q=>q.type!=='h').length,time:'7 мин',langs:['ru','uz'],kind:'form',hide:true,anon:true,
    uzT:{title:'Anonim anketa: bolalarni himoya qilish',desc:'Xavfsiz taʼlim muhitini baholash. Anketa anonim — ismingiz saqlanmaydi.',gradeLabel:'5–11-sinflar',time:'7 daq'},
-   instr:{uz:'Anketa anonim: ismingiz saqlanmaydi. Har bir tasdiqqa “Ha”, “Baʼzan” yoki “Yoʻq” deb javob bering.'},survey:ANON_SURVEY,
-   evalr(a){const v=formPts(this,a);const b=band(v,[[48,'Psixologik va ijtimoiy xavfsizlik muhiti yuqori darajada',0],[35,'Muhit qoniqarli, ayrim yoʻnalishlarda profilaktika tavsiya etiladi',1],[0,'Xavf omillari mavjud, qoʻshimcha monitoring zarur',2]]);
-     const parts=ANON_SEC.map(([h,qs],si)=>{const pv=formPts(this,a,'s'+si),mx=qs.length*3;return{name:h.replace(/^[IVX]+\.\s*/,''),v:pv,max:mx,level:pv>=mx*.8?'yaxshi':pv>=mx*.6?'qoniqarli':'eʼtibor talab',lvl:pv>=mx*.6?0:1}});
-     return{total:v,max:60,level:b[1],lvl:b[2],parts}}},
- q9:{grades:[9],group:'prof',gradeLabel:'9 класс',title:'Анкета для 9 класса',desc:'Где продолжить учёбу после 9 класса, сфера будущей работы, интересные предметы.',count:Q9_SURVEY.length,time:'7 мин',langs:['uz'],kind:'form',hide:true,
+   instr:{uz:'Anketa anonim: ismingiz saqlanmaydi. Har bir tasdiqqa “Ha”, “Baʼzan” yoki “Yoʻq” deb javob bering.',ru:'Анкета анонимная: имя не сохраняется. На каждое утверждение ответьте «Да», «Иногда» или «Нет».'},survey:ANON_SURVEY,
+   evalr(a){const v=formPts(this,a);const b=band(v,[[48,'Высокий уровень психологической и социальной безопасности среды','Psixologik va ijtimoiy xavfsizlik muhiti yuqori darajada',0],[35,'Среда удовлетворительная, по отдельным направлениям рекомендуется профилактика','Muhit qoniqarli, ayrim yoʻnalishlarda profilaktika tavsiya etiladi',1],[0,'Есть факторы риска, нужен дополнительный мониторинг','Xavf omillari mavjud, qoʻshimcha monitoring zarur',2]]);
+     const parts=ANON_SEC.map(([h,hr,qs],si)=>{const pv=formPts(this,a,'s'+si),mx=qs.length*3,nr=hr.replace(/^[IVX]+\.\s*/,'');return{name:L(nr,h.replace(/^[IVX]+\.\s*/,'')),ru:nr,v:pv,max:mx,level:pv>=mx*.8?L('хорошо','yaxshi'):pv>=mx*.6?L('удовлетворительно','qoniqarli'):L('требует внимания','eʼtibor talab'),lvl:pv>=mx*.6?0:1}});
+     return{total:v,max:60,level:BL(b),lvl:b[3],parts}}},
+ q9:{grades:[9],group:'prof',gradeLabel:'9 класс',title:'Анкета для 9 класса',desc:'Где продолжить учёбу после 9 класса, сфера будущей работы, интересные предметы.',count:Q9_SURVEY.length,time:'7 мин',langs:['ru','uz'],kind:'form',hide:true,
    uzT:{title:'9-sinf oʻquvchilari uchun soʻrovnoma',desc:'9-sinfdan keyin qayerda oʻqish, kelajakdagi soha va qiziqarli fanlar.',gradeLabel:'9-sinf',time:'7 daq'},
-   instr:{uz:'Savollarga oʻzingizning haqiqiy fikringiz asosida javob bering.'},survey:Q9_SURVEY},
- q11:{grades:[11],group:'prof',gradeLabel:'11 класс',title:'Анкета для 11 класса',desc:'Планы после школы: вуз, направление, сфера будущей работы.',count:Q11_SURVEY.length,time:'7 мин',langs:['uz'],kind:'form',hide:true,
+   instr:{uz:'Savollarga oʻzingizning haqiqiy fikringiz asosida javob bering.',ru:'Отвечайте на вопросы честно, исходя из своего мнения.'},survey:Q9_SURVEY},
+ q11:{grades:[11],group:'prof',gradeLabel:'11 класс',title:'Анкета для 11 класса',desc:'Планы после школы: вуз, направление, сфера будущей работы.',count:Q11_SURVEY.length,time:'7 мин',langs:['ru','uz'],kind:'form',hide:true,
    uzT:{title:'11-sinf oʻquvchilari uchun soʻrovnoma',desc:'Maktabdan keyingi rejalar: OTM, yoʻnalish, kelajakdagi soha.',gradeLabel:'11-sinf',time:'7 daq'},
-   instr:{uz:'Savollarga oʻzingizning haqiqiy fikringiz asosida javob bering.'},survey:Q11_SURVEY}};
+   instr:{uz:'Savollarga oʻzingizning haqiqiy fikringiz asosida javob bering.',ru:'Отвечайте на вопросы честно, исходя из своего мнения.'},survey:Q11_SURVEY}};
 
 Object.assign(TESTS,NEW_TESTS);
 const ORDER=['adapt1','survey56','adapt5','org7','klimov','abil8','golom','q9','q11','leus','suic','anon'];
-Object.entries(TESTS).forEach(([k,t])=>{t.id=k;if(t.kind==='opt')t.q=i=>t.items[i].q});
+Object.entries(TESTS).forEach(([k,t])=>{t.id=k;if(t.kind==='opt')t.q=(i,l)=>l==='ru'&&t.items[i].qr||t.items[i].q});
 const SV=t=>t.survey||SURVEY;
 /* ================= O‘ZBEK (LOTIN) ================= */
 const KL_Q_UZ=[
@@ -917,7 +964,7 @@ function optionsFor(t,i){
   if(t.kind==='pair'){const q=(S.lang==='uz'?KL_Q_UZ:KL_Q)[i],uz=S.lang==='uz';return[{k:'a',lbl:uz?'A':'А',t:q[0]},{k:'b',lbl:uz?'B':'Б',t:q[1]}]}
   if(t.kind==='yn'){const w=S.lang==='uz'?YN.uz:YN.ru;return[{k:'a',lbl:'1',t:w[0]},{k:'b',lbl:'2',t:w[1]}]}
   if(t.kind==='abc'){const w=t.opts[S.lang];return w.map((x,j)=>({k:'abc'[j],lbl:String(j+1),t:x}))}
-  if(t.kind==='opt'){const w=t.items[i].o||t.opts;return w.map((x,j)=>({k:'abc'[j],lbl:String(j+1),t:x}))}
+  if(t.kind==='opt'){const w=optW(t,i,S.lang);return w.map((x,j)=>({k:'abc'[j],lbl:String(j+1),t:x}))}
 }
 function showQ(){
   const t=TESTS[S.test],i=S.i;S.busy=false;
@@ -1045,7 +1092,7 @@ function renderSurvey(){
   $('sinstr').textContent=t.instr[S.lang];
   let num=0;
   $('sbody').innerHTML=SV(t).map((q,i)=>{
-    if(q.type==='h')return `<div class="sq-h" id="sh${i}"><h3>${esc(q[S.lang]||q.uz)}</h3>${q.note?`<p>${esc(q.note)}</p>`:''}</div>`;
+    if(q.type==='h')return `<div class="sq-h" id="sh${i}"><h3>${esc(q[S.lang]||q.uz)}</h3>${q.note?`<p>${esc(q.note[S.lang]||q.note.uz||q.note)}</p>`:''}</div>`;
     num++;
     const a=S.answers[i],title=`<h3><span>${num}.</span>${esc(q[S.lang]||q.uz)}</h3>`;
     let body='';
@@ -1264,7 +1311,7 @@ function sheetFor(g,s){
     if(s.test==='org7')ex.push(r.total,orgLevel(r.total));
     if(e0){const e=evalOf(r);e0.parts.forEach((_,k)=>ex.push(e?e.parts[k].v:''))}
     if(qs)qs.forEach(([q,i])=>ex.push(surveyCell(q,r.answers&&r.answers[i])));
-    else for(let i=0;i<t.count;i++)ex.push(r.answers?(t.kind==='opt'?((t.items[i].o||t.opts)['abc'.indexOf(r.answers[i])]||''):(ANS_WORD[t.kind][r.answers[i]]||'')):'');
+    else for(let i=0;i<t.count;i++)ex.push(r.answers?(t.kind==='opt'?(optW(t,i,'ru')['abc'.indexOf(r.answers[i])]||''):(ANS_WORD[t.kind][r.answers[i]]||'')):'');
     return base.concat(ex);
   });
   return{name:`${s.cls} ${SHORT[s.test]}`,
@@ -1383,8 +1430,8 @@ function openStudent(id){
         return `<div class="c ${pick?'pick':''}"><span class="m">${pick?'✓':''}</span><span><b>${lbl}.</b> ${esc(txt)}</span><span class="ty" title="${ty.name}">${ty.s}</span></div>`};
       return `<div class="qa"><div class="qn">Вопрос ${i+1}</div>${opt('a',q[0],'А')}${opt('b',q[1],'Б')}</div>`}).join('')+'</div>';
   }else if(t.kind==='opt'){
-    h+='<div class="ans">'+t.items.map((it,i)=>{const j='abc'.indexOf(r.answers[i]),w=it.o||t.opts,pt=(it.p||t.p)[j];
-      return `<div class="qa"><div class="qn">Вопрос ${i+1}</div><div class="yn"><span class="q">${esc(it.q)}</span><span class="a mid">${esc(w[j]??'—')}</span><span class="ty">${pt??''} б.</span></div></div>`}).join('')+'</div>';
+    h+='<div class="ans">'+t.items.map((it,i)=>{const j='abc'.indexOf(r.answers[i]),w=optW(t,i,lang),pt=(it.p||t.p)[j];
+      return `<div class="qa"><div class="qn">Вопрос ${i+1}</div><div class="yn"><span class="q">${esc(lang==='ru'&&it.qr||it.q)}</span><span class="a mid">${esc(w[j]??'—')}</span><span class="ty">${pt??''} б.</span></div></div>`}).join('')+'</div>';
   }else if(t.kind==='yn'||t.kind==='abc'){
     const words=t.kind==='yn'?(lang==='uz'?YN.uz:YN.ru):t.opts[lang];
     h+='<div class="ans">'+r.answers.map((a,i)=>{
@@ -1396,7 +1443,7 @@ function openStudent(id){
   }else{
     let num=0;
     h+='<div class="ans">'+SV(t).map((q,i)=>{
-      if(q.type==='h')return `<h4 class="ans-h">${esc(q.uz)}</h4>`;
+      if(q.type==='h')return `<h4 class="ans-h">${esc(q[lang]||q.uz)}</h4>`;
       num++;
       const a=r.answers[i];let body='';
       if(!a)return'';
